@@ -1,0 +1,29 @@
+package com.course.library.dto;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import com.course.library.entity.*;
+/** 借阅列表查询条件。 */
+public class BorrowQuery {
+    /** 分页 */
+    private PageQuery page = new PageQuery();
+    /** 管理筛选；读者路径由身份覆盖 */
+    private Long readerId;
+    /** 状态 */
+    private BorrowState state;
+    /** 仅当前逾期 */
+    private boolean overdueOnly = false;
+    /** 归档筛选，仅管理员可选 */
+    private boolean archived = false;
+    public PageQuery getPage() { return page; }
+    public void setPage(PageQuery page) { this.page = page; }
+    public Long getReaderId() { return readerId; }
+    public void setReaderId(Long readerId) { this.readerId = readerId; }
+    public BorrowState getState() { return state; }
+    public void setState(BorrowState state) { this.state = state; }
+    public boolean isOverdueOnly() { return overdueOnly; }
+    public void setOverdueOnly(boolean overdueOnly) { this.overdueOnly = overdueOnly; }
+    public boolean isArchived() { return archived; }
+    public void setArchived(boolean archived) { this.archived = archived; }
+}

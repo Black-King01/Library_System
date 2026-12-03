@@ -1,0 +1,7 @@
+# UTF-8模板；复制到config/application.properties后填写，本地文件不提交。
+# runtime.root必须是绝对路径，正斜杠可避免Properties中的反斜杠转义。
+runtime.root=
+db.url=jdbc:mysql://127.0.0.1:3308/library_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+db.username=
+db.password=
+# 当前只建立骨架；启动不连接数据库、不注入业务Service。

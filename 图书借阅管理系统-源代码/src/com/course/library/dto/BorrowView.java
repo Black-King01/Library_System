@@ -1,0 +1,57 @@
+package com.course.library.dto;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.math.BigDecimal;
+import com.course.library.entity.*;
+/** 借阅JSP视图，不新增借阅JSON接口。 */
+public class BorrowView {
+    /** 借阅展示字段 */
+    private long borrowId;
+    /** 借阅展示字段 */
+    private long bookId;
+    /** 借阅展示字段 */
+    private long readerId;
+    /** 借阅展示字段 */
+    private String bookTitle;
+    /** 借阅展示字段 */
+    private String readerName;
+    /** 借阅展示字段 */
+    private LocalDateTime borrowTime;
+    /** 借阅展示字段 */
+    private LocalDate dueDate;
+    /** 借阅展示字段 */
+    private LocalDateTime returnTime;
+    /** 借阅展示字段 */
+    private BorrowState state;
+    /** 借阅展示字段 */
+    private int renewCount;
+    /** 借阅展示字段 */
+    private long overdueDays;
+    /** 借阅展示字段 */
+    private BigDecimal estimatedFine;
+    public long getBorrowId() { return borrowId; }
+    public void setBorrowId(long borrowId) { this.borrowId = borrowId; }
+    public long getBookId() { return bookId; }
+    public void setBookId(long bookId) { this.bookId = bookId; }
+    public long getReaderId() { return readerId; }
+    public void setReaderId(long readerId) { this.readerId = readerId; }
+    public String getBookTitle() { return bookTitle; }
+    public void setBookTitle(String bookTitle) { this.bookTitle = bookTitle; }
+    public String getReaderName() { return readerName; }
+    public void setReaderName(String readerName) { this.readerName = readerName; }
+    public LocalDateTime getBorrowTime() { return borrowTime; }
+    public void setBorrowTime(LocalDateTime borrowTime) { this.borrowTime = borrowTime; }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
+    public LocalDateTime getReturnTime() { return returnTime; }
+    public void setReturnTime(LocalDateTime returnTime) { this.returnTime = returnTime; }
+    public BorrowState getState() { return state; }
+    public void setState(BorrowState state) { this.state = state; }
+    public int getRenewCount() { return renewCount; }
+    public void setRenewCount(int renewCount) { this.renewCount = renewCount; }
+    public long getOverdueDays() { return overdueDays; }
+    public void setOverdueDays(long overdueDays) { this.overdueDays = overdueDays; }
+    public BigDecimal getEstimatedFine() { return estimatedFine; }
+    public void setEstimatedFine(BigDecimal estimatedFine) { this.estimatedFine = estimatedFine; }
+}

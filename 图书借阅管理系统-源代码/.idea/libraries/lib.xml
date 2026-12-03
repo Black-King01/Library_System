@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="lib">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/jackson-core-2.21.7.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/logback-classic-1.5.38.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/slf4j-api-2.0.20.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/logback-core-1.5.38.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/jackson-annotations-2.21.jar!/" />
+      <root url="jar://$PROJECT_DIR$/build/run-0c6d98d09b794386acb03e606613cd49/war/WEB-INF/lib/jackson-databind-2.21.7.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
