@@ -1,0 +1,86 @@
+# Java 编译与打包产物；本项目手动管理依赖，不忽略 *.jar。
+*.class
+*.war
+*.ear
+build/
+out/
+target/
+dist/
+bin/
+
+# JVM 崩溃与性能诊断文件。
+hs_err_pid*
+replay_pid*
+*.hprof
+*.jfr
+
+# 本地运行目录：配置、上传内容、日志和缓存均不作为源码。
+runtime/
+logs/
+temp/
+tmp/
+cache/
+backups/
+**/data/covers/
+**/data/mysql/
+**/data/mysqldata/
+tomcat-base/
+.tomcat/
+*.log
+*.log.*
+*.pid
+
+# 外置私有配置；config 目录顶层的模板与说明仍可提交。
+**/config/*
+!**/config/*.example
+!**/config/*.template
+!**/config/README.md
+!**/config/.gitkeep
+application.properties
+application-test.properties
+*.local.properties
+*.local.xml
+.env
+.env.*
+!.env.example
+!.env.template
+
+# 本地测试产生的报告及覆盖率原始数据；docs 中整理的验收材料保留。
+test-results/
+test-reports/
+coverage/
+*.exec
+
+# IntelliJ IDEA 个人状态与数据库连接；保留共享模块、依赖、Artifact 配置。
+**/.idea/workspace.xml
+**/.idea/tasks.xml
+**/.idea/shelf/
+**/.idea/httpRequests/
+**/.idea/dataSources/
+**/.idea/dataSources*.xml
+**/.idea/dataSources*.xml.*
+**/.idea/usage.statistics.xml
+**/.idea/localHistory/
+
+# Eclipse、VS Code 的可共享工程文件保留，仅忽略本机工作状态。
+.metadata/
+.recommenders/
+**/.vscode/*.local.json
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 自动生成的最终压缩包；outputs 内的 Markdown 等交付文档保留。
+/outputs/*.zip
+/outputs/*.7z
+
+# AI 编制过程的工作笔记，不属于正式需求、设计或考核交付文档。
+/task_plan.md
+/findings.md
+/progress.md
