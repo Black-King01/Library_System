@@ -38,6 +38,7 @@
   <servlet-mapping><servlet-name>UserServlet</servlet-name><url-pattern>/admin/users</url-pattern></servlet-mapping>
   <servlet-mapping><servlet-name>UserServlet</servlet-name><url-pattern>/admin/user/save</url-pattern></servlet-mapping>
   <servlet-mapping><servlet-name>UserServlet</servlet-name><url-pattern>/admin/user/delete</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>UserServlet</servlet-name><url-pattern>/admin/user/status</url-pattern></servlet-mapping>
   <servlet><servlet-name>RuleServlet</servlet-name><servlet-class>com.course.library.servlet.RuleServlet</servlet-class></servlet>
   <servlet-mapping><servlet-name>RuleServlet</servlet-name><url-pattern>/admin/rules</url-pattern></servlet-mapping>
   <servlet-mapping><servlet-name>RuleServlet</servlet-name><url-pattern>/admin/rules/save</url-pattern></servlet-mapping>

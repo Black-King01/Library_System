@@ -8,7 +8,7 @@ import javax.servlet.*;
 import javax.servlet.http.*;
 import java.io.IOException;
 
-/** 登录入口校验；未接入UserService时不信任任何伪造或过期的Session。 */
+/** 受保护请求重查账号及角色；账号失效注销Session，数据库失败安全拒绝访问。 */
 public final class LoginFilter implements Filter {
     @Override public void doFilter(ServletRequest raw, ServletResponse output, FilterChain chain)
             throws IOException, ServletException {
@@ -25,9 +25,15 @@ public final class LoginFilter implements Filter {
         Object value = session == null ? null : session.getAttribute("principal");
         Object service = request.getServletContext().getAttribute(UserService.class.getName());
         if (value instanceof SessionPrincipal principal && service instanceof UserService users) {
-            var current = users.findActivePrincipal(principal.getUserId());
+            java.util.Optional<SessionPrincipal> current;
+            try { current=users.findActivePrincipal(principal.getUserId()); }
+            catch (RuntimeException ex) {
+                HttpResponses.error(request,response,500,"INTERNAL_ERROR","服务暂时不可用，请稍后重试"); return;
+            }
             if (current.isPresent()) {
+                session.setAttribute("principal",current.get());
                 request.setAttribute("principal", current.get());
+                response.setHeader("Cache-Control","no-store");
                 chain.doFilter(request, response); return;
             }
         }

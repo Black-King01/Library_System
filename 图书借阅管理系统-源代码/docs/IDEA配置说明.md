@@ -39,7 +39,13 @@ Tomcat API由容器提供，不能为解决编辑器报红而放进WEB-INF/lib�
 -Dfile.encoding=UTF-8 -Dlibrary.config="C:/code/00_Agent_共同工作区/项目开发/主开发/JavaEE项目/图书借阅管理系统-源代码/config/application.properties"
 ```
 
-该配置文件是本机私有配置，已由Git忽略。当前骨架只需runtime.root，已指向工作区outputs/runtime；数据库用户名和密码保持空值，后续JDBC业务接入前再填写。首次业务启动前仍需要数据库初始化数据，这不由监听器自动执行。
+该配置文件是本机私有配置，已由Git忽略。`runtime.root` 指向本源码工程目录下的 `runtime/`，用于保存日志、上传封面、临时文件和备份；该目录已由Git忽略，不作为源码提交。本机配置如下：
+
+```properties
+runtime.root=C:/code/00_Agent_共同工作区/项目开发/主开发/JavaEE项目/图书借阅管理系统-源代码/runtime
+```
+
+数据库连接信息按本机实际配置填写，不写入共享文档。应用启动前必须完成数据库初始化；启动监听器只读检查连接及唯一规则，不自动初始化或迁移。修改 `runtime.root` 后停止并重新运行Tomcat，新进程才会使用新目录。
 
 缺少library.config、文件不存在或runtime.root无效时，AppStartupListener会拒绝应用启动。Tomcat进程启动成功不等于应用部署成功；TldScanner提示不含TLD的JAR是信息日志，不是本次失败原因。
 

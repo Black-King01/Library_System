@@ -1,0 +1,76 @@
+<style>
+#reader-home-sketch { color-scheme:light dark; --rp:light-dark(#fff,#232323); --rb:light-dark(#f5f5f5,#191919); --rt:light-dark(#303030,#e6e6e6); --rm:light-dark(#696969,#b8b8b8); --rl:light-dark(#d3d3d3,#555); --ra:light-dark(#ededed,#373737); color:var(--rt);font:14px/1.6 "Microsoft YaHei",sans-serif; }
+#reader-home-sketch *{box-sizing:border-box} #reader-home-sketch [hidden]{display:none!important}
+#reader-home-sketch .rs-preview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-right:90px;color:var(--rm);font-size:12px}
+#reader-home-sketch .rs-page{background:var(--rb);border:1px solid var(--rl)}
+#reader-home-sketch .rs-header{padding:17px 24px;background:var(--rp);border-bottom:1px solid var(--rl);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#reader-home-sketch .rs-brand{font-weight:500;flex:1;min-width:180px} #reader-home-sketch .rs-account{font-size:12px;color:var(--rm)}
+#reader-home-sketch button,#reader-home-sketch select,#reader-home-sketch input{font:inherit;color:var(--rt);border:1px solid var(--rl);border-radius:3px;background:var(--rp);padding:7px 11px;max-width:100%}
+#reader-home-sketch button{cursor:pointer} #reader-home-sketch button:disabled{opacity:.45;cursor:not-allowed}
+#reader-home-sketch .rs-tabs{display:flex;gap:22px;padding:0 24px;background:var(--rp);border-bottom:1px solid var(--rl)}
+#reader-home-sketch .rs-tab{border:0;border-bottom:2px solid transparent;border-radius:0;padding:13px 2px}
+#reader-home-sketch .rs-tab[aria-selected=true]{border-bottom-color:var(--rt);font-weight:500}
+#reader-home-sketch .rs-main{padding:24px;display:grid;gap:18px} #reader-home-sketch h2{font-size:21px;font-weight:500;margin:0} #reader-home-sketch p{margin:0}
+#reader-home-sketch .rs-profile{display:flex;gap:14px;flex-wrap:wrap;color:var(--rm);font-size:12px;margin-top:7px}
+#reader-home-sketch .rs-tag{padding:1px 7px;background:var(--ra);color:var(--rt)}
+#reader-home-sketch .rs-notice{padding:11px 14px;border-left:3px solid var(--rm);background:var(--rp)}
+#reader-home-sketch .rs-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0 13px}
+#reader-home-sketch .rs-filters label{display:grid;gap:5px;font-size:12px} #reader-home-sketch .rs-filters .rs-check{display:flex;align-items:center;gap:6px;padding-bottom:7px}
+#reader-home-sketch .rs-table-scroll{overflow-x:auto;border:1px solid var(--rl);background:var(--rp)}
+#reader-home-sketch table{border-collapse:collapse;width:100%;text-align:left;font-size:12px} #reader-home-sketch th,#reader-home-sketch td{padding:12px;border-bottom:1px solid var(--rl);vertical-align:top} #reader-home-sketch th{background:var(--ra);font-weight:500;white-space:nowrap}
+#reader-home-sketch .rs-actions{display:flex;gap:7px;flex-wrap:wrap;min-width:123px} #reader-home-sketch .rs-sub{display:block;font-size:12px;color:var(--rm)}
+#reader-home-sketch .rs-pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--rm)}
+#reader-home-sketch .rs-book-search{flex:1;min-width:160px} #reader-home-sketch .rs-foot{padding:0 24px 18px;color:var(--rm);font-size:12px}
+@media(max-width:560px){#reader-home-sketch .rs-header,#reader-home-sketch .rs-main{padding:16px}#reader-home-sketch .rs-tabs{padding:0 16px}#reader-home-sketch .rs-account{width:100%}#reader-home-sketch .rs-preview{padding-right:0}#reader-home-sketch input,#reader-home-sketch select{font-size:16px}#reader-home-sketch .rs-filters>label{flex:1 1 120px}}
+</style>
+<div id="reader-home-sketch">
+  <div class="rs-preview"><span>读者首页草图</span><label>资格预览 <select id="rs-qualification" aria-label="切换读者资格"><option value="approved">审核通过</option><option value="pending">待审核</option><option value="rejected">审核拒绝</option><option value="disabled">档案停用</option></select></label></div>
+  <section class="rs-page" aria-label="读者登录后的首页草图">
+    <header class="rs-header"><span class="rs-brand">图书借阅管理系统 · 读者端</span><span class="rs-account">陈思远 · R4</span><button type="button" data-rs-action="退出登录">退出登录</button></header>
+    <nav class="rs-tabs" role="tablist" aria-label="读者功能"><button class="rs-tab" id="rs-tab-borrows" type="button" role="tab" aria-selected="true" aria-controls="rs-borrows" data-rs-view="borrows">我的借阅</button><button class="rs-tab" id="rs-tab-books" type="button" role="tab" aria-selected="false" aria-controls="rs-books" data-rs-view="books">图书检索</button></nav>
+    <main class="rs-main">
+      <div><h2 id="rs-title">我的借阅</h2><div class="rs-profile"><span class="rs-tag" id="rs-approval">审核通过</span><span id="rs-archive-status">档案启用</span><span>当前借阅 2 / 额度 5</span></div></div>
+      <div class="rs-notice" id="rs-notice" aria-live="polite">有1本图书已逾期。当前规则禁止新借；已有图书仍可归还。</div>
+      <section id="rs-borrows" role="tabpanel" aria-labelledby="rs-tab-borrows">
+        <div class="rs-filters"><label>借阅状态<select id="rs-state"><option value="all">全部</option><option value="BORROWING">未归还</option><option value="RETURNED">已归还</option></select></label><label class="rs-check"><input id="rs-overdue" type="checkbox">只看当前逾期</label></div>
+        <div class="rs-table-scroll"><table><thead><tr><th>图书 / 借出日期</th><th>应还日期</th><th>状态</th><th>操作</th></tr></thead><tbody>
+          <tr data-rs-state="BORROWING" data-rs-overdue="true"><td>Java程序设计<span class="rs-sub">借出：11-03</span></td><td>12-03</td><td>逾期1天<span class="rs-sub">估算金额 ¥0.20</span></td><td><div class="rs-actions"><button type="button" disabled>续借</button><button type="button" data-rs-action="归还《Java程序设计》">归还</button></div><span class="rs-sub">当前规则不允许逾期续借</span></td></tr>
+          <tr data-rs-state="BORROWING" data-rs-overdue="false"><td>MySQL数据库应用<span class="rs-sub">借出：11-18</span></td><td>12-18</td><td>未到期<span class="rs-sub">已续借 0 / 1 次</span></td><td><div class="rs-actions"><button type="button" id="rs-renew" data-rs-action="续借《MySQL数据库应用》">续借</button><button type="button" data-rs-action="归还《MySQL数据库应用》">归还</button></div></td></tr>
+          <tr data-rs-state="RETURNED" data-rs-overdue="false"><td>数据结构基础<span class="rs-sub">借出：10-15</span></td><td>11-14</td><td>已归还<span class="rs-sub">归还：11-10</span></td><td>查看记录</td></tr>
+        </tbody></table></div><div class="rs-pager"><span id="rs-record-count">共3条 · 第1页 / 共1页</span><button type="button" disabled>上一页</button><button type="button" disabled>下一页</button></div>
+      </section>
+      <section id="rs-books" role="tabpanel" aria-labelledby="rs-tab-books" hidden>
+        <form id="rs-search-form" class="rs-filters"><label class="rs-book-search">关键词<input id="rs-book-keyword" placeholder="书名、作者或ISBN"></label><label>分类<select id="rs-category"><option value="all">全部分类</option><option value="computer">计算机</option><option value="literature">文学</option></select></label><button type="submit">查询</button></form>
+        <div class="rs-table-scroll"><table><thead><tr><th>图书</th><th>作者 / 分类</th><th>可借库存</th><th>操作</th></tr></thead><tbody>
+        <tr data-rs-book="Java程序设计 陈明 计算机" data-rs-category="computer"><td>Java程序设计</td><td>陈明 / 计算机</td><td>3</td><td><button type="button" disabled>借阅</button></td></tr>
+        <tr data-rs-book="文学阅读入门 林知远 文学" data-rs-category="literature"><td>文学阅读入门</td><td>林知远 / 文学</td><td>0</td><td><button type="button" disabled>无可借库存</button></td></tr>
+        <tr id="rs-no-books" hidden><td colspan="4">没有符合条件的图书。</td></tr>
+        </tbody></table></div><p class="rs-sub" style="margin-top:12px">有逾期或资格不足时禁用新借，原因显示在上方。</p>
+      </section>
+    </main>
+    <footer class="rs-foot" id="rs-feedback" aria-live="polite">草图 · 示例数据（以12月4日为例） · 仅展示本人未归档记录</footer>
+  </section>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('reader-home-sketch');
+ const byId=id=>root.querySelector('#'+id);
+ root.querySelectorAll('[data-rs-view]').forEach(button=>button.addEventListener('click',()=>{
+   const view=button.dataset.rsView;
+   root.querySelectorAll('[data-rs-view]').forEach(b=>b.setAttribute('aria-selected',b===button?'true':'false'));
+   byId('rs-borrows').hidden=view!=='borrows';byId('rs-books').hidden=view!=='books';
+   byId('rs-title').textContent=view==='borrows'?'我的借阅':'图书检索';
+ }));
+ byId('rs-qualification').addEventListener('change',event=>{
+   const value=event.target.value;
+   byId('rs-approval').textContent={approved:'审核通过',pending:'待审核',rejected:'审核拒绝',disabled:'审核通过'}[value];
+   byId('rs-archive-status').textContent=value==='disabled'?'档案停用':'档案启用';
+   byId('rs-renew').disabled=value!=='approved';
+   byId('rs-notice').textContent={approved:'有1本图书已逾期。当前规则禁止新借；已有图书仍可归还。',pending:'申请正在审核中：可浏览图书、查看本人记录；不能新借或续借，已有借阅仍可归还。',rejected:'审核未通过：请核实注册资料。可查看本人记录、归还已有图书，不能新借或续借。',disabled:'读者档案已停用：可登录查看本人记录并归还，不能新借或续借。'}[value];
+ });
+ function filter(){let count=0;root.querySelectorAll('tr[data-rs-state]').forEach(row=>{row.hidden=(byId('rs-state').value!=='all'&&row.dataset.rsState!==byId('rs-state').value)||(byId('rs-overdue').checked&&row.dataset.rsOverdue!=='true');if(!row.hidden)count++;});byId('rs-record-count').textContent=`共${count}条 · 第1页 / 共${count?1:0}页`;}
+ byId('rs-state').addEventListener('change',filter);byId('rs-overdue').addEventListener('change',filter);
+ byId('rs-search-form').addEventListener('submit',event=>{event.preventDefault();let count=0;const keyword=byId('rs-book-keyword').value.trim().toLowerCase();root.querySelectorAll('[data-rs-book]').forEach(row=>{row.hidden=!row.dataset.rsBook.toLowerCase().includes(keyword)||(byId('rs-category').value!=='all'&&row.dataset.rsCategory!==byId('rs-category').value);if(!row.hidden)count++;});byId('rs-no-books').hidden=count>0;});
+ root.querySelectorAll('[data-rs-action]').forEach(button=>button.addEventListener('click',()=>{byId('rs-feedback').textContent='操作预览：'+button.dataset.rsAction+'；草图不提交数据。';}));
+})();
+</script>

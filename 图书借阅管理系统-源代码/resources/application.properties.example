@@ -4,4 +4,4 @@ runtime.root=
 db.url=jdbc:mysql://127.0.0.1:3308/library_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
 db.username=
 db.password=
-# 当前只建立骨架；启动不连接数据库、不注入业务Service。
+# 启动将只读检查数据库连接和borrow_rule.id=1，并注入登录服务；不会自动初始化或迁移。

@@ -14,6 +14,10 @@ public class BookQuery {
     private Long categoryId;
     /** 状态 */
     private BookStatus status;
+    /** 服务端目录可见性约束，绝不从客户端绑定。 */
+    private boolean onShelfOnly;
+    public boolean isOnShelfOnly() { return onShelfOnly; }
+    public void setOnShelfOnly(boolean onShelfOnly) { this.onShelfOnly = onShelfOnly; }
     public PageQuery getPage() { return page; }
     public void setPage(PageQuery page) { this.page = page; }
     public String getKeyword() { return keyword; }

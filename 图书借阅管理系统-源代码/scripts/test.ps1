@@ -4,7 +4,7 @@ param(
     [switch]$IncludeIntegration
 )
 $ErrorActionPreference = 'Stop'
-if ($IncludeIntegration) { throw 'Database integration tests are not implemented in the skeleton; no database connection was opened.' }
+if ($IncludeIntegration) { throw 'This script runs offline tests only. Use smoke-test.py with an explicit local private config for read-only authentication integration tests.' }
 $build = & (Join-Path $PSScriptRoot 'build.ps1') -TomcatHome $TomcatHome -JdkHome $JdkHome
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $projectRoot 'docs/dependencies.json') -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -30,5 +30,5 @@ $classPath = $build.ClassesPath + ';' + $build.ServletApi + ';' + $runtimeLibs +
 if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed.' }
 & (Join-Path $build.JavaBin 'java.exe') '-Dfile.encoding=UTF-8' '-classpath' ($testClasses + ';' + $classPath) 'com.course.library.CoreContractTest' $build.RunDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Skeleton contract tests failed.' }
-& (Join-Path $build.JavaBin 'java.exe') '-Dfile.encoding=UTF-8' ("-Dlibrary.log.dir=" + (Join-Path $build.RunDirectory 'test-logs')) '-classpath' ($testClasses + ';' + $classPath) 'org.junit.runner.JUnitCore' 'com.course.library.DependencySmokeTest'
-if ($LASTEXITCODE -ne 0) { throw 'JUnit dependency compatibility tests failed.' }
+& (Join-Path $build.JavaBin 'java.exe') '-Dfile.encoding=UTF-8' ("-Dlibrary.log.dir=" + (Join-Path $build.RunDirectory 'test-logs')) '-classpath' ($testClasses + ';' + $classPath) 'org.junit.runner.JUnitCore' 'com.course.library.DependencySmokeTest' 'com.course.library.AuthenticationTest' 'com.course.library.SessionSecurityTest' 'com.course.library.JdbcClassLoaderTest' 'com.course.library.RegistrationValidationTest' 'com.course.library.BookValidationTest' 'com.course.library.CategoryValidationTest'
+if ($LASTEXITCODE -ne 0) { throw 'JUnit dependency, authentication or session-security tests failed.' }

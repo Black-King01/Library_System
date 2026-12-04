@@ -2,7 +2,7 @@ package com.course.library.service;
 
 import com.course.library.dto.*;
 import com.course.library.entity.*;
-import java.util.Optional;
+import java.util.List;
 /** 业务层协作契约；实现须校验身份、对象权限与事务，骨架阶段没有默认成功实现。 */
 public interface BorrowService {
     /**
@@ -38,4 +38,13 @@ public interface BorrowService {
      * @throws IllegalArgumentException 参数不满足契约；业务实现还须定义规则冲突处理
      */
     PageResult<BorrowView> search(SessionPrincipal actor, BorrowQuery query);
+
+    /** 管理借阅列表的单条详情，管理员可查看归档历史。 */
+    BorrowView detail(SessionPrincipal actor, long borrowId);
+
+    /** 新建借阅表单只展示当前有资格借阅的读者。 */
+    List<ReaderAccountView> eligibleReaders(SessionPrincipal actor);
+
+    /** 新建借阅表单只展示当前上架且有可借库存的图书。 */
+    List<BookView> borrowableBooks(SessionPrincipal actor);
 }

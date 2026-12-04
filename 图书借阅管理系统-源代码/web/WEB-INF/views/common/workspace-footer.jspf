@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+    <footer class="workspace-footer">图书借阅管理系统 · JavaEE课程项目</footer>
+  </div>
+</div>

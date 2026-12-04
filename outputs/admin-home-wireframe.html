@@ -1,0 +1,77 @@
+<style>
+#admin-home-sketch{color-scheme:light dark;--ap:light-dark(#fff,#232323);--ab:light-dark(#f5f5f5,#191919);--at:light-dark(#303030,#e6e6e6);--am:light-dark(#696969,#b8b8b8);--al:light-dark(#d3d3d3,#555);--aa:light-dark(#ededed,#373737);color:var(--at);font:14px/1.6 "Microsoft YaHei",sans-serif}
+#admin-home-sketch *{box-sizing:border-box}#admin-home-sketch [hidden]{display:none!important}#admin-home-sketch .as-page{border:1px solid var(--al);background:var(--ab)}
+#admin-home-sketch .as-header{padding:17px 22px;background:var(--ap);border-bottom:1px solid var(--al);display:flex;align-items:center;gap:16px;flex-wrap:wrap}#admin-home-sketch .as-brand{flex:1;font-weight:500;min-width:190px}#admin-home-sketch .as-user{font-size:12px;color:var(--am)}
+#admin-home-sketch button,#admin-home-sketch input,#admin-home-sketch select,#admin-home-sketch textarea{font:inherit;padding:7px 10px;color:var(--at);background:var(--ap);border:1px solid var(--al);border-radius:3px;max-width:100%;min-width:0}#admin-home-sketch button{cursor:pointer}#admin-home-sketch button:disabled{opacity:.45;cursor:not-allowed}
+#admin-home-sketch .as-layout{display:grid;grid-template-columns:152px minmax(0,1fr);min-height:475px}
+#admin-home-sketch .as-sidebar{background:var(--ap);padding:15px 10px;border-right:1px solid var(--al);display:flex;flex-direction:column;gap:5px}
+#admin-home-sketch .as-menu{text-align:left;border:0;background:transparent;padding:10px 12px}#admin-home-sketch .as-menu[aria-current=page]{background:var(--aa);font-weight:500}
+#admin-home-sketch .as-main{padding:23px;min-width:0}#admin-home-sketch h2{font-size:21px;font-weight:500;margin:0 0 7px}#admin-home-sketch h3{font-size:14px;font-weight:500;margin:0 0 12px}#admin-home-sketch p{margin:0}
+#admin-home-sketch .as-description{color:var(--am);font-size:12px;margin-bottom:20px}
+#admin-home-sketch .as-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+#admin-home-sketch .as-metric{padding:14px;background:var(--ap);border:1px solid var(--al);text-align:left}#admin-home-sketch .as-metric span{display:block;color:var(--am);font-size:12px}#admin-home-sketch .as-metric strong{display:block;font-size:25px;font-weight:500;margin-top:4px}
+#admin-home-sketch .as-table-wrap{overflow-x:auto;background:var(--ap);border:1px solid var(--al)}#admin-home-sketch table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}#admin-home-sketch th,#admin-home-sketch td{padding:10px 12px;border-bottom:1px solid var(--al);vertical-align:top}#admin-home-sketch th{font-weight:500;background:var(--aa);white-space:nowrap}
+#admin-home-sketch .as-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:15px 0}#admin-home-sketch label{display:grid;gap:5px;font-size:12px}
+#admin-home-sketch .as-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:125px}#admin-home-sketch .as-note{font-size:12px;color:var(--am);margin-top:12px}
+#admin-home-sketch .as-quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#admin-home-sketch .as-foot{padding:12px 20px;border-top:1px solid var(--al);color:var(--am);font-size:12px}
+#admin-home-sketch .as-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}#admin-home-sketch .as-rule-grid input,#admin-home-sketch .as-rule-grid select{width:100%}#admin-home-sketch textarea{width:100%;min-height:62px}
+#admin-home-sketch .as-editor{padding:16px;margin-top:16px;border:1px solid var(--al);background:var(--ap)}#admin-home-sketch .as-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:650px){#admin-home-sketch .as-layout{grid-template-columns:minmax(0,1fr)}#admin-home-sketch .as-sidebar{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--al);padding:10px}#admin-home-sketch .as-menu{font-size:12px;padding:8px}#admin-home-sketch .as-main{padding:16px}#admin-home-sketch .as-header{padding:16px}#admin-home-sketch .as-metrics{gap:7px}#admin-home-sketch .as-metric{padding:10px}#admin-home-sketch .as-metric strong{font-size:21px}#admin-home-sketch input,#admin-home-sketch select,#admin-home-sketch textarea{font-size:16px}}
+@media(max-width:390px){#admin-home-sketch .as-rule-grid,#admin-home-sketch .as-editor-grid{grid-template-columns:1fr}}
+</style>
+<div id="admin-home-sketch">
+<section class="as-page" aria-label="管理员登录后的首页草图">
+ <header class="as-header"><span class="as-brand">图书借阅管理系统 · 管理端</span><span class="as-user">admin · 管理员</span><button type="button" data-as-action="退出登录">退出登录</button></header>
+ <div class="as-layout">
+  <nav class="as-sidebar" aria-label="管理员功能菜单">
+   <button class="as-menu" type="button" data-as-view="overview" aria-current="page">统计首页</button>
+   <button class="as-menu" type="button" data-as-view="books">图书管理</button>
+   <button class="as-menu" type="button" data-as-view="categories">分类管理</button>
+   <button class="as-menu" type="button" data-as-view="reviews">读者审核</button>
+   <button class="as-menu" type="button" data-as-view="accounts">读者账号管理</button>
+   <button class="as-menu" type="button" data-as-view="borrows">借阅管理</button>
+   <button class="as-menu" type="button" data-as-view="rules">借阅规则</button>
+  </nav>
+  <main class="as-main">
+   <section id="as-overview" data-as-panel="overview"><h2>统计首页</h2><p class="as-description">查看全局借阅情况，进入待办与管理模块。</p>
+    <div class="as-metrics"><button class="as-metric" type="button" data-as-jump="borrows"><span>当前借出</span><strong>12</strong></button><button class="as-metric" type="button" data-as-jump="borrows"><span>当前逾期</span><strong>3</strong></button><div class="as-metric"><span>累计借阅</span><strong>286</strong></div></div>
+    <h3>热门图书 · 累计借阅前5名</h3><div class="as-table-wrap"><table><thead><tr><th>排名</th><th>图书</th><th>累计借阅次数</th></tr></thead><tbody><tr><td>1</td><td>Java程序设计</td><td>42</td></tr><tr><td>2</td><td>MySQL数据库应用</td><td>36</td></tr><tr><td>3</td><td>数据结构基础</td><td>28</td></tr><tr><td>4</td><td>计算机网络</td><td>21</td></tr><tr><td>5</td><td>文学阅读入门</td><td>16</td></tr></tbody></table></div>
+    <div class="as-quick"><button type="button" data-as-jump="reviews">审核读者申请</button><button type="button" data-as-jump="borrows">办理借还</button></div>
+   </section>
+   <section data-as-panel="books" hidden><h2>图书管理</h2><p class="as-description">书目、分类、库存、上下架与封面维护。</p>
+    <div class="as-toolbar"><label>关键词<input placeholder="书名、作者或ISBN"></label><label>分类<select><option>全部分类</option><option>计算机</option><option>文学</option></select></label><label>状态<select><option>全部状态</option><option>上架</option><option>下架</option></select></label><button type="button" data-as-action="按关键词、分类和状态分页查询图书">查询</button><button type="button" data-as-action="新增图书：ISBN、书名、作者、出版社、分类、总库存">新增图书</button></div>
+    <div class="as-table-wrap"><table><thead><tr><th>书名 / 分类</th><th>可借 / 总库存</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>Java程序设计<br>计算机</td><td>3 / 5</td><td>上架</td><td><div class="as-actions"><button type="button" data-as-action="编辑图书及总库存">编辑</button><button type="button" data-as-action="上传JPEG或PNG封面">封面</button><button type="button" data-as-action="下架图书；不阻止已有借阅归还">下架</button><button type="button" data-as-action="受控删除；有当前借阅时拒绝删除">删除</button></div></td></tr></tbody></table></div>
+   </section>
+   <section data-as-panel="categories" hidden><h2>分类管理</h2><p class="as-description">分类名称、启停及受控删除。</p><div class="as-toolbar"><label>分类名称<input placeholder="输入分类名称"></label><button type="button" data-as-action="新增图书分类">新增分类</button></div>
+    <div class="as-table-wrap"><table><thead><tr><th>分类名称</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>计算机</td><td>启用</td><td><div class="as-actions"><button type="button" data-as-action="编辑分类名称与启停">编辑</button><button type="button" data-as-action="分类存在图书引用时不允许删除">删除</button></div></td></tr></tbody></table></div>
+   </section>
+   <section data-as-panel="reviews" hidden><h2>读者审核</h2><p class="as-description">审批读者借阅资格；拒绝须填写原因。</p><div class="as-toolbar"><label>审核状态<select><option>待审核</option><option>审核通过</option><option>审核拒绝</option></select></label><button type="button" data-as-action="按审核状态检索读者申请">查询</button></div>
+    <div class="as-table-wrap"><table><thead><tr><th>账号 / 姓名</th><th>审核原因</th><th>操作</th></tr></thead><tbody><tr><td>reader0002<br>林知远</td><td><input placeholder="拒绝时必填" aria-label="审核原因"></td><td><div class="as-actions"><button type="button" data-as-action="审核通过读者申请">通过</button><button type="button" data-as-action="填写原因后拒绝读者申请">拒绝</button></div></td></tr></tbody></table></div>
+    <div class="as-toolbar"><button type="button" id="as-edit-reader">编辑读者资料与额度</button></div>
+    <div class="as-editor" id="as-reader-editor" hidden><h3>林知远 · R5</h3><div class="as-editor-grid"><label>姓名<input value="林知远"></label><label>个人借阅额度<input type="number" min="1" max="50" placeholder="留空沿用全局值"></label></div><div class="as-toolbar"><button type="button" data-as-action="保存读者姓名与个人额度；留空恢复全局额度">保存</button></div></div>
+   </section>
+   <section data-as-panel="accounts" hidden><h2>读者账号管理</h2><p class="as-description">所有读者账号的启停、删除恢复及审核状态。</p>
+    <div class="as-toolbar"><label>检索<input placeholder="用户名、姓名或读者号"></label><label>删除状态<select><option>全部</option><option>未删除</option><option>已删除</option></select></label><button type="button" data-as-action="分页筛选读者账号">查询</button></div>
+    <div class="as-table-wrap"><table><thead><tr><th>账号</th><th>账号 / 档案</th><th>审核 / 删除</th><th>操作</th></tr></thead><tbody><tr><td>reader0002</td><td>启用 / 启用</td><td>待审核 / 未删除</td><td><button type="button" id="as-edit-account">管理状态</button></td></tr></tbody></table></div>
+    <div class="as-editor" id="as-account-editor" hidden><h3>读者状态</h3><div class="as-editor-grid"><label>账号状态<select><option>启用</option><option>停用</option></select></label><label>档案状态<select><option>启用</option><option>停用</option></select></label><label>删除状态<select><option>未删除 / 恢复</option><option>逻辑删除</option></select></label><label>审核状态<select><option>待审核</option><option>审核通过</option><option>审核拒绝</option></select></label></div><div class="as-toolbar"><button type="button" data-as-action="保存读者状态；逻辑删除配套停用，恢复须明确选择状态">保存状态</button></div></div>
+   </section>
+   <section data-as-panel="borrows" hidden><h2>借阅管理</h2><p class="as-description">全馆借阅、代办借还续借、逾期及已还归档。</p><div class="as-toolbar"><label>目标读者<input placeholder="选择读者"></label><label>记录筛选<select><option>全部未归档</option><option>当前逾期</option><option>已归还</option><option>已归档</option></select></label><button type="button" data-as-action="按读者、借阅状态、逾期和归档条件分页查询">查询</button><button type="button" data-as-action="选择读者与图书，办理借出">办理借书</button></div>
+    <div class="as-table-wrap"><table><thead><tr><th>读者 / 图书</th><th>应还日</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>陈思远 / Java程序设计</td><td>12-03</td><td>逾期1天</td><td><div class="as-actions"><button type="button" data-as-action="管理员代还已有借阅">归还</button><button type="button" disabled>续借</button></div></td></tr><tr><td>林知远 / 数据结构基础</td><td>11-14</td><td>已归还</td><td><button type="button" data-as-action="归档已还记录；不删除历史或减少累计统计">归档</button></td></tr></tbody></table></div>
+   </section>
+   <section data-as-panel="rules" hidden><h2>借阅规则</h2><p class="as-description">维护统一规则，单个读者可另设额度。</p><div class="as-rule-grid"><label>最多借阅 / 本<input type="number" value="5" min="1" max="50"></label><label>初始借期 / 天<input type="number" value="30" min="1" max="180"></label><label>每次续借 / 天<input type="number" value="15" min="1" max="90"></label><label>最多续借 / 次<input type="number" value="1" min="0" max="5"></label><label>有逾期禁止新借<select><option>是</option><option>否</option></select></label><label>允许逾期续借<select><option>否</option><option>是</option></select></label><label>启用金额估算<select><option>否</option><option>是</option></select></label><label>每日估算费率 / 元<input type="number" value="0.20" step="0.01" min="0" max="100"></label></div><div class="as-actions"><button type="button" data-as-action="保存唯一全局规则；比较版本后更新">保存规则</button><button type="button" data-as-action="恢复默认规则；保留既有借阅快照">恢复默认</button></div><p class="as-note">仅作金额估算，不涉及收费；保存不会重算旧借阅的应还日期与快照。</p></section>
+  </main>
+ </div>
+ <footer class="as-foot" id="as-feedback" aria-live="polite">草图 · 示例数据 · 可点击左侧菜单查看各模块组件</footer>
+</section>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('admin-home-sketch');
+ function navigate(view){root.querySelectorAll('[data-as-panel]').forEach(panel=>panel.hidden=panel.dataset.asPanel!==view);root.querySelectorAll('[data-as-view]').forEach(button=>{if(button.dataset.asView===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});}
+ root.querySelectorAll('[data-as-view]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.asView)));
+ root.querySelectorAll('[data-as-jump]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.asJump)));
+ root.querySelectorAll('[data-as-action]').forEach(button=>button.addEventListener('click',()=>{root.querySelector('#as-feedback').textContent='操作预览：'+button.dataset.asAction+'；草图不提交数据。';}));
+ root.querySelector('#as-edit-account').addEventListener('click',()=>{const editor=root.querySelector('#as-account-editor');editor.hidden=!editor.hidden;});
+ root.querySelector('#as-edit-reader').addEventListener('click',()=>{const editor=root.querySelector('#as-reader-editor');editor.hidden=!editor.hidden;});
+})();
+</script>

@@ -1,0 +1,6 @@
+.stats-note { margin-top: 14px !important; line-height: 1.7; }
+.stats-feedback[hidden] { display: none; }
+.stats-feedback[role="status"] { border-left-color: var(--workspace-accent); }
+[data-stats-top] td:nth-child(2) { overflow-wrap: anywhere; }
+[data-stats-top] .workspace-empty-cell { padding: 30px 20px; text-align: center; }
+@media(max-width:480px) { [data-stats-panel] .workspace-metric strong { font-size: 22px; overflow-wrap: anywhere; } }

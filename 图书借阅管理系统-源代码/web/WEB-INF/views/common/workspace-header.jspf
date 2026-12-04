@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="workspace-topbar">
+  <a class="workspace-brand" href="${pageContext.request.contextPath}${principal.role == 'ADMIN' ? '/admin/stats' : '/reader/borrows'}"><span class="workspace-logo" aria-hidden="true">阅</span><span>图书借阅管理系统<small>${principal.role == 'ADMIN' ? '管理工作台' : '读者中心'}</small></span></a>
+  <div class="workspace-account"><span><c:out value="${principal.username}"/></span><span class="workspace-role">${principal.role == 'ADMIN' ? '管理员' : '读者'}</span>
+    <form method="post" action="${pageContext.request.contextPath}/logout"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><button type="submit" class="workspace-logout">退出登录</button></form>
+  </div>
+</header>
+<div class="workspace-layout">
+  <aside class="workspace-sidebar"><div class="workspace-nav-title">功能导航 <button type="button" id="workspace-menu-toggle" aria-expanded="true" aria-controls="workspace-navigation">收起菜单</button></div>
+    <nav id="workspace-navigation" aria-label="${principal.role == 'ADMIN' ? '管理员' : '读者'}功能导航">
+      <c:choose><c:when test="${principal.role == 'ADMIN'}">
+        <a class="workspace-nav-link" data-workspace-section="overview" href="${pageContext.request.contextPath}/admin/stats#overview"><span>统计首页</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="books" href="${pageContext.request.contextPath}/admin/books" ${workspaceSection == 'books' ? 'aria-current="page"' : ''}><span>图书管理</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="categories" href="${pageContext.request.contextPath}/admin/categories" ${workspaceSection == 'categories' ? 'aria-current="page"' : ''}><span>分类管理</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="reviews" href="${pageContext.request.contextPath}/admin/readers?approvalStatus=PENDING" ${workspaceSection == 'reviews' ? 'aria-current="page"' : ''}><span>读者审核</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="accounts" href="${pageContext.request.contextPath}/admin/users?deleted=all" ${workspaceSection == 'accounts' ? 'aria-current="page"' : ''}><span>读者账号管理</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="borrows" href="${pageContext.request.contextPath}/admin/borrows" ${workspaceSection == 'borrows' ? 'aria-current="page"' : ''}><span>借阅管理</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="rules" href="${pageContext.request.contextPath}/admin/rules" ${workspaceSection == 'rules' ? 'aria-current="page"' : ''}><span>借阅规则</span><small class="is-connected">已接入</small></a>
+      </c:when><c:otherwise>
+        <a class="workspace-nav-link" data-workspace-section="borrows" href="${pageContext.request.contextPath}/reader/borrows"><span>我的借阅</span><small class="is-connected">已接入</small></a>
+        <a class="workspace-nav-link" data-workspace-section="catalog" href="${pageContext.request.contextPath}/books" ${workspaceSection == 'catalog' ? 'aria-current="page"' : ''}><span>图书检索</span><small class="is-connected">已接入</small></a>
+      </c:otherwise></c:choose>
+    </nav>
+  </aside>
+  <div class="workspace-content">

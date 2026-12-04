@@ -3,9 +3,11 @@ package com.course.library.dto;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
+import java.time.format.DateTimeFormatter;
 import com.course.library.entity.*;
 /** 借阅JSP视图，不新增借阅JSON接口。 */
 public class BorrowView {
+    private static final DateTimeFormatter DISPLAY_TIME=DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     /** 借阅展示字段 */
     private long borrowId;
     /** 借阅展示字段 */
@@ -30,6 +32,8 @@ public class BorrowView {
     private long overdueDays;
     /** 借阅展示字段 */
     private BigDecimal estimatedFine;
+    /** 管理员列表可查看历史归档标记 */
+    private boolean archived;
     public long getBorrowId() { return borrowId; }
     public void setBorrowId(long borrowId) { this.borrowId = borrowId; }
     public long getBookId() { return bookId; }
@@ -42,10 +46,12 @@ public class BorrowView {
     public void setReaderName(String readerName) { this.readerName = readerName; }
     public LocalDateTime getBorrowTime() { return borrowTime; }
     public void setBorrowTime(LocalDateTime borrowTime) { this.borrowTime = borrowTime; }
+    public String getBorrowTimeText() { return borrowTime==null?"":DISPLAY_TIME.format(borrowTime); }
     public LocalDate getDueDate() { return dueDate; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
     public LocalDateTime getReturnTime() { return returnTime; }
     public void setReturnTime(LocalDateTime returnTime) { this.returnTime = returnTime; }
+    public String getReturnTimeText() { return returnTime==null?"":DISPLAY_TIME.format(returnTime); }
     public BorrowState getState() { return state; }
     public void setState(BorrowState state) { this.state = state; }
     public int getRenewCount() { return renewCount; }
@@ -54,4 +60,6 @@ public class BorrowView {
     public void setOverdueDays(long overdueDays) { this.overdueDays = overdueDays; }
     public BigDecimal getEstimatedFine() { return estimatedFine; }
     public void setEstimatedFine(BigDecimal estimatedFine) { this.estimatedFine = estimatedFine; }
+    public boolean isArchived() { return archived; }
+    public void setArchived(boolean archived) { this.archived = archived; }
 }

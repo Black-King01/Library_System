@@ -1,0 +1,17 @@
+<%@ page pageEncoding="UTF-8" %>
+<section data-stats-panel data-stats-api="${pageContext.request.contextPath}/api/admin/stats">
+<div class="workspace-heading"><div><h1>统计首页</h1><p class="workspace-subtitle">全局借阅统计与热门图书</p></div><button type="button" class="workspace-button" data-refresh-stats>刷新统计</button></div>
+<div class="workspace-metrics" aria-label="借阅统计">
+<section class="workspace-metric"><span>当前借出</span><strong data-stat="currentBorrowed"><c:out value="${summary.currentBorrowed}"/></strong></section>
+<section class="workspace-metric"><span>当前逾期</span><strong data-stat="overdueCount"><c:out value="${summary.overdueCount}"/></strong></section>
+<section class="workspace-metric"><span>累计借阅</span><strong data-stat="totalBorrowCount"><c:out value="${summary.totalBorrowCount}"/></strong></section>
+</div>
+<h2>热门图书 · 累计借阅前5名</h2>
+<div class="workspace-table-scroll"><table class="workspace-table"><thead><tr><th scope="col">排名</th><th scope="col">图书名称</th><th scope="col">累计借阅次数</th></tr></thead><tbody data-stats-top>
+<c:forEach var="book" items="${summary.topBooks}" varStatus="rank"><tr data-stat-book-id="${book.bookId}"><td>${rank.count}</td><td><c:out value="${book.title}"/></td><td>${book.borrowCount}</td></tr></c:forEach>
+<c:if test="${empty summary.topBooks}"><tr><td colspan="3" class="workspace-empty-cell"><div class="workspace-empty">暂无借阅记录</div></td></tr></c:if>
+</tbody></table></div>
+<p class="workspace-help stats-note">逾期按上海日期计算，应还当天不逾期；累计借阅与排行包含归档、下架及逻辑删除图书的历史。</p>
+<p class="workspace-banner stats-feedback" data-stats-feedback hidden role="status" aria-live="polite"></p>
+<div class="workspace-actions"><a class="workspace-button primary" href="${pageContext.request.contextPath}/admin/readers?approvalStatus=PENDING">审核读者申请</a><a class="workspace-button" href="${pageContext.request.contextPath}/admin/users?deleted=all">读者账号管理</a></div>
+</section>

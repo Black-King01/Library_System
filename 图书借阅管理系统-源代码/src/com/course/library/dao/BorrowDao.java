@@ -16,6 +16,12 @@ public interface BorrowDao {
      * @throws SQLException 数据访问失败，事务由Service回滚
      */
     Optional<BorrowRecord> findById(Connection connection, long id, boolean forUpdate) throws SQLException;
+    /** 查询借阅记录中不可变的读者ID和图书ID，用于按固定顺序加锁。 */
+    Optional<BorrowRecord> findLockTargets(Connection connection, long id) throws SQLException;
+    Optional<BorrowView> findViewById(Connection connection, long id, java.time.LocalDate today) throws SQLException;
+    /** 查询读者关联的账号ID；只用于后续按用户ID升序加锁。 */
+    Optional<Long> findReaderUserId(Connection connection, long readerId) throws SQLException;
+    Optional<Long> findReaderIdByUserId(Connection connection, long userId) throws SQLException;
     /**
      * @param connection Service拥有的事务连接；DAO不得提交或关闭
      * @param entity 经过Service校验的持久化实体
@@ -45,4 +51,6 @@ public interface BorrowDao {
      * @throws SQLException 数据访问失败，事务由Service回滚
      */
     PageResult<BorrowView> search(Connection connection, BorrowQuery query) throws SQLException;
+    List<ReaderAccountView> eligibleReaders(Connection connection) throws SQLException;
+    List<BookView> borrowableBooks(Connection connection) throws SQLException;
 }

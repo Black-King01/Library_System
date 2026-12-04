@@ -18,6 +18,7 @@ public final class Routes {
         Map.entry("/admin/reader/quota", Set.of("POST")), Map.entry("/admin/reader/delete", Set.of("POST")),
         Map.entry("/admin/users", Set.of("GET")), Map.entry("/admin/user/save", Set.of("POST")),
         Map.entry("/admin/user/delete", Set.of("POST")), Map.entry("/admin/rules", Set.of("GET")),
+        Map.entry("/admin/user/status", Set.of("POST")),
         Map.entry("/admin/rules/save", Set.of("POST")), Map.entry("/admin/rules/reset", Set.of("POST")),
         Map.entry("/reader/borrows", Set.of("GET")), Map.entry("/admin/borrows", Set.of("GET")),
         Map.entry("/reader/borrow", Set.of("POST")), Map.entry("/admin/borrow", Set.of("POST")),

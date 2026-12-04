@@ -1,0 +1,163 @@
+<style>
+  #library-login-sketch { color-scheme: light dark; color: light-dark(#303030,#e3e3e3); font: 14px/1.6 "Microsoft YaHei",sans-serif; }
+  #library-login-sketch * { box-sizing: border-box; }
+  #library-login-sketch [hidden] { display: none !important; }
+  #library-login-sketch .preview-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; padding-right: 90px; }
+  #library-login-sketch .preview-label { font-size: 12px; color: light-dark(#686868,#b8b8b8); }
+  #library-login-sketch .preview-select { max-width: 100%; font: inherit; padding: 5px 10px; color: inherit; background: light-dark(#fff,#262626); border: 1px solid light-dark(#c9c9c9,#666); border-radius: 4px; }
+  #library-login-sketch .page { background: light-dark(#f6f6f6,#181818); border: 1px solid light-dark(#d5d5d5,#555); }
+  #library-login-sketch .page-header { display: flex; align-items: center; gap: 10px; padding: 17px 23px; border-bottom: 1px solid light-dark(#d8d8d8,#444); background: light-dark(#fff,#222); }
+  #library-login-sketch .page-header strong { font-size: 15px; font-weight: 500; }
+  #library-login-sketch .page-main { padding: 42px 20px 38px; }
+  #library-login-sketch .login-panel { max-width: 352px; margin: 0 auto; padding: 27px; background: light-dark(#fff,#252525); border: 1px solid light-dark(#cfcfcf,#555); }
+  #library-login-sketch h2 { font-size: 23px; font-weight: 500; margin: 0 0 5px; }
+  #library-login-sketch p { margin: 0; }
+  #library-login-sketch .subline { color: light-dark(#6c6c6c,#b9b9b9); font-size: 12px; margin-bottom: 25px; }
+  #library-login-sketch .field { display: grid; gap: 6px; margin-bottom: 18px; }
+  #library-login-sketch input { width: 100%; min-width: 0; font: inherit; padding: 9px 10px; color: inherit; background: light-dark(#fff,#1b1b1b); border: 1px solid light-dark(#aaa,#777); border-radius: 3px; }
+  #library-login-sketch input::placeholder { color: light-dark(#858585,#aaa); }
+  #library-login-sketch input[aria-invalid="true"] { border-color: light-dark(#ab3030,#f19393); }
+  #library-login-sketch .field-error { color: light-dark(#a12d2d,#f1a0a0); font-size: 12px; }
+  #library-login-sketch .message { margin: 17px 0; padding: 9px 10px; border-left: 3px solid light-dark(#8c3a3a,#d79898); background: light-dark(#f8eeee,#362828); }
+  #library-login-sketch .login-button { width: 100%; padding: 10px; font: inherit; color: light-dark(#fff,#171717); background: light-dark(#3b3b3b,#dedede); border: 1px solid light-dark(#3b3b3b,#dedede); border-radius: 3px; cursor: pointer; }
+  #library-login-sketch .register-row { text-align: center; margin-top: 20px; font-size: 12px; }
+  #library-login-sketch .text-link { font: inherit; padding: 0; color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #library-login-sketch .page-footer { padding: 0 18px 20px; text-align: center; font-size: 12px; color: light-dark(#707070,#b5b5b5); }
+  #library-login-sketch .destination { margin: 16px 0 22px; padding: 12px 0; border-top: 1px solid light-dark(#d0d0d0,#666); border-bottom: 1px solid light-dark(#d0d0d0,#666); }
+  #library-login-sketch .preview-note { margin-top: 10px; font-size: 12px; color: light-dark(#666,#bdbdbd); }
+  @media(max-width: 420px) {
+    #library-login-sketch .page-main { padding: 27px 15px; }
+    #library-login-sketch .login-panel { padding: 22px; }
+    #library-login-sketch input { font-size: 16px; }
+    #library-login-sketch .preview-bar { padding-right: 0; }
+  }
+</style>
+<div id="library-login-sketch">
+  <div class="preview-bar">
+    <span class="preview-label">登录原型 · 状态预览</span>
+    <select class="preview-select" id="login-sketch-state" aria-label="切换登录原型状态">
+      <option value="initial">默认页面</option>
+      <option value="fields">字段校验</option>
+      <option value="credentials">认证失败</option>
+      <option value="expired">页面过期</option>
+      <option value="server">服务异常</option>
+      <option value="reader">读者登录后</option>
+      <option value="admin">管理员登录后</option>
+    </select>
+  </div>
+  <section class="page" aria-label="图书借阅管理系统登录页面草图">
+    <header class="page-header"><i data-lucide="book-open" aria-hidden="true"></i><strong>图书借阅管理系统</strong></header>
+    <main class="page-main">
+      <div class="login-panel">
+        <div id="login-sketch-form-view">
+          <h2>欢迎登录</h2>
+          <p class="subline">登录后，开启你的阅读之旅</p>
+          <form id="login-sketch-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="login-sketch-username">用户名</label>
+              <input id="login-sketch-username" type="text" placeholder="请输入用户名" maxlength="50" aria-describedby="login-sketch-username-error" autocapitalize="none" spellcheck="false">
+              <span class="field-error" id="login-sketch-username-error" hidden></span>
+            </div>
+            <div class="field">
+              <label for="login-sketch-password">密码</label>
+              <input id="login-sketch-password" type="password" placeholder="请输入密码" maxlength="64" aria-describedby="login-sketch-password-error">
+              <span class="field-error" id="login-sketch-password-error" hidden></span>
+            </div>
+            <div class="message" id="login-sketch-message" role="alert" hidden></div>
+            <button type="submit" class="login-button">登录</button>
+          </form>
+          <p class="register-row">还没有账号？ <button type="button" class="text-link" id="login-sketch-register">注册读者账号</button></p>
+        </div>
+        <div id="login-sketch-success-view" hidden aria-live="polite">
+          <h2 id="login-sketch-success-title">登录成功</h2>
+          <p class="subline" id="login-sketch-success-role"></p>
+          <div class="destination" id="login-sketch-destination"></div>
+          <p id="login-sketch-review-note" class="subline" hidden>待审核或未通过审核的读者，也可登录查看本人资格。</p>
+        </div>
+      </div>
+    </main>
+    <footer class="page-footer">图书借阅管理系统 · JavaEE课程项目</footer>
+  </section>
+  <p class="preview-note" id="login-sketch-note" aria-live="polite">草图预览：可试填虚构内容；不会发送或保存账号密码。</p>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('library-login-sketch');
+  const pick = id => root.querySelector('#login-sketch-' + id);
+  const selector = pick('state');
+  const username = pick('username');
+  const password = pick('password');
+  const message = pick('message');
+  const note = pick('note');
+  function fieldError(field, text) {
+    const input = pick(field);
+    const output = pick(field + '-error');
+    input.setAttribute('aria-invalid', text ? 'true' : 'false');
+    output.hidden = !text;
+    output.textContent = text;
+  }
+  function renderState(state) {
+    fieldError('username', '');
+    fieldError('password', '');
+    message.hidden = true;
+    message.textContent = '';
+    password.value = '';
+    const success = state === 'reader' || state === 'admin';
+    pick('form-view').hidden = success;
+    pick('success-view').hidden = !success;
+    note.textContent = '草图预览：可试填虚构内容；不会发送或保存账号密码。';
+    if (state === 'fields') {
+      username.value = '';
+      fieldError('username', '请输入用户名');
+      fieldError('password', '请输入密码');
+    } else if (['credentials', 'expired', 'server'].includes(state)) {
+      if (state === 'credentials') username.value = 'reader0001';
+      const messages = {
+        credentials: '用户名或密码错误',
+        expired: '页面已过期，请刷新后重新登录',
+        server: '登录暂时不可用，请稍后重试'
+      };
+      message.hidden = false;
+      message.textContent = messages[state];
+    } else if (success) {
+      pick('success-role').textContent = state === 'admin' ? '管理员账号' : '读者账号';
+      pick('destination').textContent = state === 'admin' ? '进入管理端 · 统计首页' : '进入读者端 · 我的借阅';
+      pick('review-note').hidden = state !== 'reader';
+      note.textContent = state === 'admin'
+        ? '跳转预览：认证成功后进入 /admin/stats。此处未建立真实登录状态。'
+        : '跳转预览：认证成功后进入 /reader/borrows。此处未建立真实登录状态。';
+    }
+  }
+  selector.addEventListener('change', () => renderState(selector.value));
+  pick('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = username.value.trim();
+    let bad = false;
+    fieldError('username', '');
+    fieldError('password', '');
+    message.hidden = true;
+    if (!name) {
+      fieldError('username', '请输入用户名'); bad = true;
+    } else if (!/^[A-Za-z0-9_]{4,50}$/.test(name)) {
+      fieldError('username', '用户名为4—50位字母、数字或下划线'); bad = true;
+    }
+    if (!password.value) {
+      fieldError('password', '请输入密码'); bad = true;
+    } else if (!/^[\x20-\x7E]{1,64}$/.test(password.value)) {
+      fieldError('password', '密码最多64个可打印ASCII字符'); bad = true;
+    }
+    if (bad) {
+      selector.value = 'fields';
+      note.textContent = '正在预览字段校验；认证结果可通过上方状态菜单切换。';
+    } else {
+      password.value = '';
+      selector.value = 'initial';
+      note.textContent = '字段格式已通过预览检查；此草图不执行登录认证，可在上方切换成功或失败反馈。';
+    }
+  });
+  pick('register').addEventListener('click', () => {
+    note.textContent = '注册入口预览：正式页面将进入 /register，本次只绘制登录草图。';
+  });
+  renderState('initial');
+})();
+</script>

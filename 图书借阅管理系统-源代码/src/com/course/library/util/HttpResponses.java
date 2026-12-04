@@ -21,6 +21,7 @@ public final class HttpResponses {
             response.setContentType("application/json;charset=UTF-8");
             JSON.writeValue(response.getWriter(), ApiResponse.error(code, message));
         } else {
+            request.setAttribute("errorMessage",message);
             response.setContentType("text/html;charset=UTF-8");
             request.getRequestDispatcher("/WEB-INF/views/error/status.jsp").forward(request, response);
         }
@@ -47,6 +48,6 @@ public final class HttpResponses {
                 error(request, response, 403, "FORBIDDEN", "CSRF校验失败"); return;
             }
         }
-        error(request, response, 501, "INTERNAL_ERROR", "业务功能尚未接入");
+        error(request, response, 501, "INTERNAL_ERROR", "该功能接口尚未实现");
     }
 }
