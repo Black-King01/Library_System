@@ -1,17 +1,120 @@
 <%@ page pageEncoding="UTF-8" %>
-<section data-stats-panel data-stats-api="${pageContext.request.contextPath}/api/admin/stats">
-<div class="workspace-heading"><div><h1>统计首页</h1><p class="workspace-subtitle">全局借阅统计与热门图书</p></div><button type="button" class="workspace-button" data-refresh-stats>刷新统计</button></div>
-<div class="workspace-metrics" aria-label="借阅统计">
-<section class="workspace-metric"><span>当前借出</span><strong data-stat="currentBorrowed"><c:out value="${summary.currentBorrowed}"/></strong></section>
-<section class="workspace-metric"><span>当前逾期</span><strong data-stat="overdueCount"><c:out value="${summary.overdueCount}"/></strong></section>
-<section class="workspace-metric"><span>累计借阅</span><strong data-stat="totalBorrowCount"><c:out value="${summary.totalBorrowCount}"/></strong></section>
-</div>
-<h2>热门图书 · 累计借阅前5名</h2>
-<div class="workspace-table-scroll"><table class="workspace-table"><thead><tr><th scope="col">排名</th><th scope="col">图书名称</th><th scope="col">累计借阅次数</th></tr></thead><tbody data-stats-top>
-<c:forEach var="book" items="${summary.topBooks}" varStatus="rank"><tr data-stat-book-id="${book.bookId}"><td>${rank.count}</td><td><c:out value="${book.title}"/></td><td>${book.borrowCount}</td></tr></c:forEach>
-<c:if test="${empty summary.topBooks}"><tr><td colspan="3" class="workspace-empty-cell"><div class="workspace-empty">暂无借阅记录</div></td></tr></c:if>
-</tbody></table></div>
-<p class="workspace-help stats-note">逾期按上海日期计算，应还当天不逾期；累计借阅与排行包含归档、下架及逻辑删除图书的历史。</p>
-<p class="workspace-banner stats-feedback" data-stats-feedback hidden role="status" aria-live="polite"></p>
-<div class="workspace-actions"><a class="workspace-button primary" href="${pageContext.request.contextPath}/admin/readers?approvalStatus=PENDING">审核读者申请</a><a class="workspace-button" href="${pageContext.request.contextPath}/admin/users?deleted=all">读者账号管理</a></div>
+<c:set var="normalCount" value="${summary.currentBorrowed - summary.overdueCount}"/>
+<c:set var="normalPct" value="${summary.currentBorrowed > 0 ? normalCount * 100 / summary.currentBorrowed : 0}"/>
+<c:set var="topBorrow" value="${empty summary.topBooks ? 0 : summary.topBooks[0].borrowCount}"/>
+<c:set var="maxCount" value="1"/>
+<c:forEach var="book" items="${summary.topBooks}">
+  <c:if test="${book.borrowCount > maxCount}"><c:set var="maxCount" value="${book.borrowCount}"/></c:if>
+</c:forEach>
+<section class="stats-panel" data-stats-panel data-stats-api="${pageContext.request.contextPath}/api/admin/stats">
+  <header class="stats-head">
+    <div class="stats-head-copy">
+      <h1>统计首页</h1>
+      <p>全馆借阅数据概览与趋势</p>
+    </div>
+    <div class="stats-head-actions">
+      <div class="stats-filters" aria-hidden="true"><span class="is-active">本月</span></div>
+      <button type="button" class="stats-refresh" data-refresh-stats>刷新统计</button>
+    </div>
+  </header>
+
+  <div class="stats-kpis" aria-label="借阅统计">
+    <article class="stats-kpi">
+      <span class="stats-kpi-icon is-teal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
+      </span>
+      <div class="stats-kpi-copy"><span>累计借阅</span><strong data-stat="totalBorrowCount"><c:out value="${summary.totalBorrowCount}"/></strong><small>全部历史借阅记录</small></div>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-icon is-blue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M16 8h4v11h-4"/><path d="M8 9h4"/></svg>
+      </span>
+      <div class="stats-kpi-copy"><span>在借图书</span><strong data-stat="currentBorrowed"><c:out value="${summary.currentBorrowed}"/></strong><small>当前未归还图书</small></div>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-icon is-orange" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16h.01"/></svg>
+      </span>
+      <div class="stats-kpi-copy"><span>逾期图书</span><strong data-stat="overdueCount"><c:out value="${summary.overdueCount}"/></strong><small>需要及时处理</small></div>
+    </article>
+    <article class="stats-kpi">
+      <span class="stats-kpi-icon is-gold" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+      </span>
+      <div class="stats-kpi-copy"><span>最高借阅</span><strong data-stat="topBorrowCount">${topBorrow}</strong><small>热门排行第一</small></div>
+    </article>
+  </div>
+
+  <div class="stats-grid stats-grid-top">
+    <section class="stats-card stats-bars-card">
+      <header class="stats-card-head"><div><h2>热门图书借阅量</h2><p>按累计借阅次数</p></div></header>
+      <div class="stats-bars" data-stats-bars>
+        <c:forEach var="book" items="${summary.topBooks}">
+          <div class="stats-bar-item">
+            <span class="stats-bar-value">${book.borrowCount}</span>
+            <div class="stats-bar-track"><i style="height:${book.borrowCount * 100 / maxCount}%"></i></div>
+            <small title="<c:out value='${book.title}'/>"><c:out value="${book.title}"/></small>
+          </div>
+        </c:forEach>
+        <c:if test="${empty summary.topBooks}"><div class="stats-chart-empty">暂无借阅记录</div></c:if>
+      </div>
+    </section>
+
+    <section class="stats-card stats-donut-card">
+      <header class="stats-card-head"><div><h2>图书状态分布</h2><p>当前借阅中的图书</p></div></header>
+      <div class="stats-donut-wrap">
+        <c:choose>
+          <c:when test="${summary.currentBorrowed > 0}">
+            <div class="stats-donut" data-stats-donut style="--normal:${normalPct}%">
+              <div><strong data-stat="currentBorrowed"><c:out value="${summary.currentBorrowed}"/></strong><small>当前借出</small></div>
+            </div>
+          </c:when>
+          <c:otherwise>
+            <div class="stats-donut is-empty" data-stats-donut>
+              <div><strong>0</strong><small>当前借出</small></div>
+            </div>
+          </c:otherwise>
+        </c:choose>
+        <ul class="stats-legend">
+          <li><i class="is-teal"></i><span>正常借阅</span><strong data-stat="normalCount">${normalCount}</strong></li>
+          <li><i class="is-orange"></i><span>逾期</span><strong data-stat="overdueCount"><c:out value="${summary.overdueCount}"/></strong></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="stats-grid stats-grid-bottom">
+    <section class="stats-card">
+      <header class="stats-card-head"><div><h2>借阅状态明细</h2><p>正常借阅与逾期占比</p></div></header>
+      <div class="stats-progress-list">
+        <div class="stats-progress-row">
+          <div class="stats-progress-label"><span>正常借阅</span><strong data-stat="normalCount">${normalCount}</strong></div>
+          <div class="stats-progress-track"><i class="is-teal" data-stats-progress="normal" style="width:${normalPct}%"></i></div>
+        </div>
+        <div class="stats-progress-row">
+          <div class="stats-progress-label"><span>逾期</span><strong data-stat="overdueCount"><c:out value="${summary.overdueCount}"/></strong></div>
+          <div class="stats-progress-track"><i class="is-orange" data-stats-progress="overdue" style="width:${summary.currentBorrowed > 0 ? 100 - normalPct : 0}%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-card stats-top-card">
+      <header class="stats-card-head"><div><h2>热门图书 TOP 5</h2><p>累计借阅次数排行</p></div></header>
+      <div class="stats-table-scroll">
+        <table class="stats-table">
+          <thead><tr><th scope="col">排名</th><th scope="col">图书名称</th><th scope="col">借阅次数</th></tr></thead>
+          <tbody data-stats-top>
+          <c:forEach var="book" items="${summary.topBooks}" varStatus="rank">
+            <tr data-stat-book-id="${book.bookId}"><td><span class="stats-rank">${rank.count}</span></td><td><span class="stats-book-cover" aria-hidden="true">书</span><span class="stats-book-title"><c:out value="${book.title}"/></span></td><td>${book.borrowCount}</td></tr>
+          </c:forEach>
+          <c:if test="${empty summary.topBooks}"><tr><td colspan="3" class="stats-empty-cell">暂无借阅记录</td></tr></c:if>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <p class="stats-note">逾期按上海日期计算，应还当天不逾期；累计借阅与排行包含归档、下架及逻辑删除图书的历史。</p>
+  <p class="stats-feedback" data-stats-feedback hidden role="status" aria-live="polite"></p>
+  <div class="stats-actions"><a class="stats-action primary" href="${pageContext.request.contextPath}/admin/readers?approvalStatus=PENDING">审核读者申请</a><a class="stats-action" href="${pageContext.request.contextPath}/admin/users?deleted=all">读者账号管理</a></div>
 </section>

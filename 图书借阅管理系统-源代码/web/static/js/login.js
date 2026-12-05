@@ -5,6 +5,7 @@
   const username = document.getElementById('username');
   const password = document.getElementById('password');
   const button = document.getElementById('login-button');
+  const idleButtonHtml = button.innerHTML;
   form.noValidate = true;
   function error(input, text) {
     document.getElementById(input.id + '-error').textContent = text;
@@ -28,6 +29,6 @@
   });
   window.addEventListener('pageshow', () => {
     button.disabled = false;
-    button.textContent = '登录';
+    button.innerHTML = idleButtonHtml;
   });
 })();

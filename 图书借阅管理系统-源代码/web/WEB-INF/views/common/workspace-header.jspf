@@ -1,12 +1,34 @@
 <%@ page pageEncoding="UTF-8" %>
 <header class="workspace-topbar">
   <a class="workspace-brand" href="${pageContext.request.contextPath}${principal.role == 'ADMIN' ? '/admin/stats' : '/reader/borrows'}"><span class="workspace-logo" aria-hidden="true">阅</span><span>图书借阅管理系统<small>${principal.role == 'ADMIN' ? '管理工作台' : '读者中心'}</small></span></a>
-  <div class="workspace-account"><span><c:out value="${principal.username}"/></span><span class="workspace-role">${principal.role == 'ADMIN' ? '管理员' : '读者'}</span>
-    <form method="post" action="${pageContext.request.contextPath}/logout"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><button type="submit" class="workspace-logout">退出登录</button></form>
-  </div>
+  <c:if test="${principal.role == 'ADMIN' && not empty summary}">
+    <nav class="workspace-topnav" aria-label="快捷导航">
+      <a class="${empty workspaceSection and not empty summary ? 'is-active' : ''}" href="${pageContext.request.contextPath}/admin/stats" ${empty workspaceSection and not empty summary ? 'aria-current="page"' : ''}>首页概览</a>
+      <a class="${workspaceSection == 'books' ? 'is-active' : ''}" href="${pageContext.request.contextPath}/admin/books" ${workspaceSection == 'books' ? 'aria-current="page"' : ''}>图书管理</a>
+      <a class="${workspaceSection == 'reviews' or workspaceSection == 'accounts' ? 'is-active' : ''}" href="${pageContext.request.contextPath}/admin/readers">读者管理</a>
+      <a class="${workspaceSection == 'borrows' ? 'is-active' : ''}" href="${pageContext.request.contextPath}/admin/borrows">借阅管理</a>
+      <a href="${pageContext.request.contextPath}/admin/stats">统计中心</a>
+    </nav>
+  </c:if>
+  <c:choose>
+    <c:when test="${not empty summary or showTopnav}">
+      <div class="workspace-account">
+        <span class="workspace-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span>
+        <span class="workspace-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>
+        <span class="workspace-account-name"><small>当前用户</small><c:out value="${principal.username}"/></span>
+        <span class="workspace-role">${principal.role == 'ADMIN' ? '管理员' : '读者'}</span>
+        <form method="post" action="${pageContext.request.contextPath}/logout"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><button type="submit" class="workspace-logout">退出登录</button></form>
+      </div>
+    </c:when>
+    <c:otherwise>
+      <div class="workspace-account"><span><c:out value="${principal.username}"/></span><span class="workspace-role">${principal.role == 'ADMIN' ? '管理员' : '读者'}</span>
+        <form method="post" action="${pageContext.request.contextPath}/logout"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><button type="submit" class="workspace-logout">退出登录</button></form>
+      </div>
+    </c:otherwise>
+  </c:choose>
 </header>
 <div class="workspace-layout">
-  <aside class="workspace-sidebar"><div class="workspace-nav-title">功能导航 <button type="button" id="workspace-menu-toggle" aria-expanded="true" aria-controls="workspace-navigation">收起菜单</button></div>
+  <aside class="workspace-sidebar"><div class="workspace-nav-title">${not empty summary or showTopnav ? '业务中心' : '功能导航'} <button type="button" id="workspace-menu-toggle" aria-expanded="true" aria-controls="workspace-navigation">收起菜单</button></div>
     <nav id="workspace-navigation" aria-label="${principal.role == 'ADMIN' ? '管理员' : '读者'}功能导航">
       <c:choose><c:when test="${principal.role == 'ADMIN'}">
         <a class="workspace-nav-link" data-workspace-section="overview" href="${pageContext.request.contextPath}/admin/stats#overview"><span>统计首页</span><small class="is-connected">已接入</small></a>

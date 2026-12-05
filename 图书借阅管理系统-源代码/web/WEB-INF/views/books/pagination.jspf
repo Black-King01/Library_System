@@ -1,6 +1,50 @@
 <%@ page pageEncoding="UTF-8" %>
+<c:choose>
+<c:when test="${adminBooks}">
+<nav class="books-pagination" aria-label="图书分页">
+  <span class="books-total">共 ${result.total} 条记录</span>
+  <div class="books-pager">
+    <c:choose>
+      <c:when test="${result.page > 1 and result.totalPages > 0}"><c:url var="previous" value="${basePath}"><c:param name="page" value="${result.page - 1}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a href="<c:out value='${previous}'/>">上一页</a></c:when>
+      <c:otherwise><span class="books-page is-disabled">上一页</span></c:otherwise>
+    </c:choose>
+    <c:set var="pageTotal" value="${result.totalPages}"/>
+    <c:set var="pageCurrent" value="${result.page}"/>
+    <c:if test="${pageTotal > 0}">
+      <c:set var="windowStart" value="${pageCurrent - 2 < 1 ? 1 : pageCurrent - 2}"/>
+      <c:set var="windowEnd" value="${windowStart + 4 > pageTotal ? pageTotal : windowStart + 4}"/>
+      <c:if test="${windowEnd - windowStart < 4 and pageTotal >= 5}"><c:set var="windowStart" value="${windowEnd - 4}"/></c:if>
+      <c:forEach var="pageNo" begin="${windowStart}" end="${windowEnd}">
+        <c:choose>
+          <c:when test="${pageNo == pageCurrent}"><span class="books-page is-current" aria-current="page">${pageNo}</span></c:when>
+          <c:otherwise><c:url var="pageUrl" value="${basePath}"><c:param name="page" value="${pageNo}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a class="books-page" href="<c:out value='${pageUrl}'/>">${pageNo}</a></c:otherwise>
+        </c:choose>
+      </c:forEach>
+    </c:if>
+    <c:choose>
+      <c:when test="${result.page < result.totalPages}"><c:url var="next" value="${basePath}"><c:param name="page" value="${result.page + 1}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a href="<c:out value='${next}'/>">下一页</a></c:when>
+      <c:otherwise><span class="books-page is-disabled">下一页</span></c:otherwise>
+    </c:choose>
+  </div>
+  <form class="books-page-size" method="get" action="${pageContext.request.contextPath}${basePath}">
+    <input type="hidden" name="keyword" value="<c:out value='${query.keyword}'/>">
+    <input type="hidden" name="categoryId" value="${query.categoryId}">
+    <input type="hidden" name="status" value="${query.status}">
+    <label>每页
+      <select name="pageSize" onchange="this.form.submit()">
+        <option value="5" ${result.pageSize == 5 ? 'selected' : ''}>5</option>
+        <option value="10" ${result.pageSize == 10 ? 'selected' : ''}>10</option>
+        <option value="20" ${result.pageSize == 20 ? 'selected' : ''}>20</option>
+      </select> 条
+    </label>
+  </form>
+</nav>
+</c:when>
+<c:otherwise>
 <nav class="pagination" aria-label="图书分页"><span>共 ${result.total} 条 · 第 ${result.page} 页 / 共 ${result.totalPages} 页</span>
 <c:if test="${result.page > 1 and result.totalPages > 0}"><c:url var="previous" value="${basePath}"><c:param name="page" value="${result.page - 1}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a href="<c:out value='${previous}'/>">上一页</a></c:if>
 <c:if test="${result.page < result.totalPages}"><c:url var="next" value="${basePath}"><c:param name="page" value="${result.page + 1}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a href="<c:out value='${next}'/>">下一页</a></c:if>
 <c:if test="${result.totalPages > 0 and result.page != result.totalPages}"><c:url var="last" value="${basePath}"><c:param name="page" value="${result.totalPages}"/><c:param name="pageSize" value="${result.pageSize}"/><c:param name="keyword" value="${query.keyword}"/><c:param name="categoryId" value="${query.categoryId}"/><c:param name="status" value="${query.status}"/></c:url><a href="<c:out value='${last}'/>">末页</a></c:if>
 </nav>
+</c:otherwise>
+</c:choose>
