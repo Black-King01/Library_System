@@ -3,9 +3,9 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>图书借阅管理系统 · <c:out value="${homeTitle}"/></title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css?v=20261205e">
-<c:if test="${not empty summary}"><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/stats.css?v=20261205e"><script defer src="${pageContext.request.contextPath}/static/js/stats.js?v=20261205e"></script></c:if>
-<script defer src="${pageContext.request.contextPath}/static/js/workspace.js?v=20261205e"></script><script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js?v=20261205e"></script></head>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css?v=20261205k">
+<c:if test="${not empty summary}"><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/stats.css?v=20261205k"><script defer src="${pageContext.request.contextPath}/static/js/stats.js?v=20261205k"></script></c:if>
+<script defer src="${pageContext.request.contextPath}/static/js/workspace.js?v=20261205k"></script><script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js?v=20261205k"></script></head>
 <body class="workspace-body${not empty summary ? ' stats-dashboard' : ''}">
 <%@ include file="workspace-header.jspf" %>
 <main class="workspace-main" id="workspace-preview" data-role="${principal.role}">

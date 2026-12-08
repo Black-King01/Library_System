@@ -55,3 +55,43 @@ th { background: #efefef; font-weight: 500; white-space: nowrap; }
 .rule-defaults dd { margin: 3px 0 0; }
 .footer { text-align: center; color: #666; font-size: 12px; padding: 0 20px 24px; }
 @media(max-width:600px) { .management-main { padding: 24px 16px; } .management-header { padding: 16px; gap: 12px; } .filters > label { flex: 1 1 140px; } input,select,textarea { font-size: 16px; } .edit-card { padding: 20px; } .borrow-detail,.rule-grid { grid-template-columns: minmax(0,1fr); gap: 13px; } .rule-defaults dl { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* 读者“我的借阅”字号调大 */
+body.workspace-body .management-main { font-size: 16px; }
+.management-main .workspace-heading h1, .management-main h1 { font-size: 30px; }
+.management-main .workspace-subtitle { font-size: 16px; }
+.management-main .workspace-toolbar label, .management-main .workspace-toolbar select, .management-main .workspace-toolbar input, .management-main .workspace-toolbar button, .management-main .workspace-toolbar a { font-size: 16px; }
+.management-main .workspace-table th { font-size: 15px; }
+.management-main .workspace-table td { font-size: 16px; }
+.management-main .borrow-table td small { font-size: 13px; }
+.management-main .status-label { font-size: 14px; }
+.management-main .workspace-pagination { font-size: 15px; }
+.management-main .borrow-row-actions a, .management-main .borrow-row-actions button { font-size: 15px; }
+.management-main .borrow-detail dt { font-size: 15px; }
+.management-main .borrow-detail dd { font-size: 16px; }
+.management-main .workspace-qualification { font-size: 15px; }
+
+/* 读者“我的借阅”卡片式布局 */
+.reader-filter { background: #fff; border: 1px solid #e7ecea; border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(31, 43, 44, .05); }
+.reader-card { margin-top: 18px; border: 1px solid #e7ecea; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(31, 43, 44, .05); overflow: hidden; }
+.reader-card-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #eef3f1; }
+.reader-card-head h2 { margin: 0; color: #23302f; font-size: 20px; font-weight: 600; }
+.reader-card-head span { color: #7a8889; font-size: 15px; }
+.reader-card .workspace-pagination { padding: 12px 18px 16px; }
+
+/* 适老化大字号：我的借阅等管理页 */
+body.workspace-body .management-main { font-size: 18px; }
+.management-main .workspace-heading h1, .management-main h1 { font-size: 34px; }
+.management-main .workspace-subtitle { font-size: 17px; }
+.management-main .workspace-toolbar label, .management-main .workspace-toolbar select, .management-main .workspace-toolbar input, .management-main .workspace-toolbar button, .management-main .workspace-toolbar a { font-size: 17px; }
+.management-main .workspace-table th { font-size: 16px; }
+.management-main .workspace-table td { font-size: 18px; }
+.management-main .borrow-table td small { font-size: 15px; }
+.management-main .status-label { font-size: 16px; }
+.management-main .workspace-pagination { font-size: 17px; }
+.management-main .borrow-row-actions a, .management-main .borrow-row-actions button { font-size: 17px; }
+.management-main .borrow-detail dt { font-size: 17px; }
+.management-main .borrow-detail dd { font-size: 18px; }
+.management-main .workspace-qualification { font-size: 17px; }
+.reader-card-head h2 { font-size: 22px; }
+.reader-card-head span { font-size: 17px; }

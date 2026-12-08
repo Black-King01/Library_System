@@ -55,7 +55,7 @@ body.books-admin { background: #f3f6f5; }
 .books-admin .workspace-nav-link small { display: none; }
 
 /* 主区域 */
-.books-admin .books-main { width: 100%; max-width: 1500px; margin: 0 auto; padding: 24px 28px 34px; flex: 1; }
+.books-admin .books-main { width: 100%; max-width: none; margin: 0; padding: 20px 18px 30px; flex: 1; }
 .books-admin .books-page-head { margin-bottom: 16px; }
 .books-admin .books-page-head h1 { margin: 0; color: #23302f; font-size: 22px; font-weight: 600; }
 .books-admin .books-page-head p { margin: 4px 0 0; color: #7a8889; font-size: 13px; }
@@ -359,3 +359,120 @@ body.books-admin { background: #f3f6f5; }
 .confirm-ok:hover { background: #0a4b49; }
 .confirm-dialog.is-danger .confirm-ok { border-color: #c0392b; background: #c0392b; }
 .confirm-dialog.is-danger .confirm-ok:hover { background: #a5322a; }
+
+/* 图书管理列表字号调大 */
+.books-admin .books-page-head h1 { font-size: 25px; }
+.books-admin .books-page-head p { font-size: 15px; }
+.books-admin .books-search input { font-size: 15px; }
+.books-admin .books-select { font-size: 15px; }
+.books-admin .books-query { font-size: 15px; }
+.books-admin .books-new { font-size: 15px; }
+.books-admin .books-table thead th { font-size: 13px; }
+.books-admin .books-table tbody td { font-size: 15px; }
+.books-admin .books-cat { font-size: 13px; }
+.books-admin .books-status { font-size: 13px; }
+.books-admin .books-link { font-size: 14px; }
+.books-admin .books-pagination { font-size: 14px; }
+.books-admin .books-pager a, .books-admin .books-page { font-size: 14px; }
+.books-admin .books-page-size label { font-size: 14px; }
+.books-admin .books-page-size select { font-size: 14px; }
+.books-admin .books-flash { font-size: 15px; }
+
+/* 图书管理页壳层与列表字号统一调大 */
+.books-admin { font-size: 15px; }
+.books-admin .workspace-brand { font-size: 18px; }
+.books-admin .workspace-nav-title { font-size: 15px; }
+.books-admin .workspace-nav-link { font-size: 15px; }
+.books-admin .workspace-account-name { font-size: 15px; }
+.books-admin .workspace-account-name small { font-size: 12px; }
+.books-admin .workspace-role { font-size: 12px; }
+.books-admin .workspace-logout { font-size: 14px; }
+.books-admin .workspace-footer { font-size: 13px; }
+.books-admin .books-page-head h1 { font-size: 27px; }
+.books-admin .books-table thead th { font-size: 14px; }
+.books-admin .books-table tbody td { font-size: 16px; }
+.books-admin .books-cat, .books-admin .books-status { font-size: 14px; }
+.books-admin .books-link { font-size: 15px; }
+.books-admin .books-pagination, .books-admin .books-pager a, .books-admin .books-page, .books-admin .books-page-size label, .books-admin .books-page-size select { font-size: 15px; }
+
+/* 图书管理大号字号比例 */
+.books-admin { font-size: 16px; }
+.books-admin .workspace-brand { font-size: 20px; }
+.books-admin .workspace-nav-title, .books-admin .workspace-nav-link { font-size: 16px; }
+.books-admin .workspace-account-name { font-size: 16px; }
+.books-admin .workspace-account-name small { font-size: 13px; }
+.books-admin .workspace-role { font-size: 13px; }
+.books-admin .workspace-logout { font-size: 15px; }
+.books-admin .workspace-footer { font-size: 14px; }
+.books-admin .books-page-head h1 { font-size: 30px; }
+.books-admin .books-page-head p { font-size: 16px; }
+.books-admin .books-search input, .books-admin .books-select, .books-admin .books-query, .books-admin .books-new { font-size: 16px; }
+.books-admin .books-table thead th { font-size: 15px; }
+.books-admin .books-table tbody td { font-size: 17px; }
+.books-admin .books-cat, .books-admin .books-status { font-size: 15px; }
+.books-admin .books-link { font-size: 16px; }
+.books-admin .books-pagination, .books-admin .books-pager a, .books-admin .books-page, .books-admin .books-page-size label, .books-admin .books-page-size select { font-size: 16px; }
+
+/* 读者图书检索 卡片式布局 */
+.reader-search { width: 100%; max-width: none; margin: 0; padding: 20px 18px 30px; flex: 1; }
+.search-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 18px 20px; background: #fff; border: 1px solid #e7ecea; border-radius: 12px; box-shadow: 0 10px 30px rgba(31, 43, 44, .05); }
+.search-hero-copy h1 { margin: 0; color: #23302f; font-size: 30px; font-weight: 700; }
+.search-hero-copy p { margin: 6px 0 0; color: #7a8889; font-size: 15px; }
+.search-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.search-bar input[name="keyword"] { width: 320px; max-width: 100%; padding: 10px 14px; border: 1px solid #dbe4e2; border-radius: 9px; background: #fff; color: #2f3d3e; font-size: 15px; }
+.search-bar select { padding: 10px 12px; border: 1px solid #dbe4e2; border-radius: 9px; background: #fff; color: #4d5d5e; font-size: 15px; }
+.search-bar .primary { padding: 10px 22px; border: 1px solid #0d5c5a; border-radius: 9px; background: #0d5c5a; color: #fff; font-size: 15px; cursor: pointer; }
+.search-bar a { padding: 10px 18px; border: 1px solid #d7e0de; border-radius: 9px; background: #fff; color: #5d6b6c; font-size: 15px; text-decoration: none; }
+.search-bar label { display: flex; align-items: center; gap: 8px; color: #5d6b6c; font-size: 14px; }
+.search-chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+.search-chips .chip { padding: 8px 18px; border: 1px solid #e0e8e6; border-radius: 8px; background: #fff; color: #4d5d5e; font-size: 15px; text-decoration: none; }
+.search-chips .chip.is-on { background: #0d5c5a; border-color: #0d5c5a; color: #fff; font-weight: 600; }
+.search-results { margin-top: 16px; background: #fff; border: 1px solid #e7ecea; border-radius: 12px; box-shadow: 0 10px 30px rgba(31, 43, 44, .05); overflow: hidden; }
+.search-results-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #eef3f1; }
+.search-results-head h2 { margin: 0; color: #23302f; font-size: 20px; font-weight: 600; }
+.search-results-head span { color: #7a8889; font-size: 15px; }
+.search-results .workspace-pagination, .search-results .pagination { padding: 12px 18px 16px; }
+
+/* 适老化大字号：图书管理与图书检索 */
+.books-admin { font-size: 18px; }
+.books-admin .workspace-brand { font-size: 22px; }
+.books-admin .workspace-nav-title, .books-admin .workspace-nav-link { font-size: 18px; }
+.books-admin .workspace-account-name { font-size: 18px; }
+.books-admin .workspace-logout { font-size: 17px; }
+.books-admin .workspace-footer { font-size: 15px; }
+.books-admin .books-page-head h1 { font-size: 34px; }
+.books-admin .books-page-head p { font-size: 17px; }
+.books-admin .books-search input, .books-admin .books-select, .books-admin .books-query, .books-admin .books-new { font-size: 17px; }
+.books-admin .books-table thead th { font-size: 16px; }
+.books-admin .books-table tbody td { font-size: 18px; }
+.books-admin .books-cat, .books-admin .books-status { font-size: 16px; }
+.books-admin .books-link { font-size: 17px; }
+.books-admin .books-pagination, .books-admin .books-pager a, .books-admin .books-page, .books-admin .books-page-size label, .books-admin .books-page-size select { font-size: 17px; }
+.reader-search { font-size: 18px; }
+.search-hero-copy h1 { font-size: 34px; }
+.search-hero-copy p { font-size: 17px; }
+.search-bar input[name="keyword"], .search-bar select, .search-bar .primary, .search-bar a { font-size: 17px; }
+.search-bar label { font-size: 16px; }
+.search-chips .chip { font-size: 17px; }
+.search-results-head h2 { font-size: 22px; }
+.search-results-head span { font-size: 17px; }
+.book-table th { font-size: 16px; }
+.book-table td { font-size: 18px; }
+
+/* 适老化：分类/审核/账号/借阅（.categories-admin 系列） */
+.categories-admin .cat-head h1 { font-size: 34px; }
+.categories-admin .cat-head p { font-size: 17px; }
+.categories-admin .cat-primary { font-size: 17px; }
+.categories-admin .cat-page-size { font-size: 17px; }
+.categories-admin .cat-page-size select { font-size: 17px; }
+.categories-admin .cat-btn-query, .categories-admin .cat-btn-reset { font-size: 17px; }
+.categories-admin .cat-search input { font-size: 17px; }
+.categories-admin .cat-filter { font-size: 17px; }
+.categories-admin .cat-reader { font-size: 16px; }
+.categories-admin .cat-reader input { font-size: 17px; }
+.categories-admin .cat-table th { font-size: 16px; }
+.categories-admin .cat-table td { font-size: 18px; }
+.categories-admin .cat-badge { font-size: 16px; }
+.categories-admin .cat-act { font-size: 16px; }
+.categories-admin .cat-foot { font-size: 17px; }
+.categories-admin .cat-pager a, .categories-admin .cat-pager span { font-size: 17px; }

@@ -1,8 +1,8 @@
 <%@ page pageEncoding="UTF-8" %>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/management.css?v=20261205o">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css?v=20261205o">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/books.css?v=20261205o">
-<script defer src="${pageContext.request.contextPath}/static/js/workspace.js?v=20261205o"></script>
-<script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js?v=20261205o"></script>
-<script defer src="${pageContext.request.contextPath}/static/js/books.js?v=20261205o"></script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/management.css?v=20261205u">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css?v=20261205u">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/books.css?v=20261205u">
+<script defer src="${pageContext.request.contextPath}/static/js/workspace.js?v=20261205u"></script>
+<script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js?v=20261205u"></script>
+<script defer src="${pageContext.request.contextPath}/static/js/books.js?v=20261205u"></script>

@@ -85,3 +85,42 @@ body.workspace-body { margin: 0; color: var(--workspace-text); background: var(-
   .workspace-toolbar > label { flex: 1 1 130px; } .workspace-body input, .workspace-body select, .workspace-body textarea { font-size: 16px; }
 }
 @media(max-width:480px) { .workspace-grid { grid-template-columns: minmax(0,1fr); } .workspace-account { width: 100%; } .workspace-qualification { padding: 15px; } .workspace-dialog { padding: 20px; } }
+
+/* 全站壳层字号调大 */
+.workspace-body { font-size: 16px; }
+.workspace-brand { font-size: 18px; }
+.workspace-nav-title { font-size: 15px; }
+.workspace-nav-link { font-size: 15px; }
+.workspace-account-name { font-size: 15px; }
+.workspace-account-name small { font-size: 12px; }
+.workspace-role { font-size: 12px; }
+.workspace-logout { font-size: 14px; }
+.workspace-footer { font-size: 13px; }
+
+/* 大号字号比例 */
+.workspace-body { font-size: 17px; }
+.workspace-brand { font-size: 20px; }
+.workspace-nav-title { font-size: 16px; }
+.workspace-nav-link { font-size: 16px; }
+.workspace-account-name { font-size: 16px; }
+.workspace-account-name small { font-size: 13px; }
+.workspace-role { font-size: 13px; }
+.workspace-logout { font-size: 15px; }
+.workspace-footer { font-size: 14px; }
+.workspace-body h1 { font-size: 30px; }
+.workspace-body h2 { font-size: 20px; }
+
+/* 适老化大字号 */
+.workspace-body { font-size: 18px; }
+.workspace-brand { font-size: 22px; }
+.workspace-nav-title { font-size: 18px; }
+.workspace-nav-link { font-size: 18px; }
+.workspace-account-name { font-size: 18px; }
+.workspace-account-name small { font-size: 15px; }
+.workspace-role { font-size: 15px; }
+.workspace-logout { font-size: 17px; }
+.workspace-footer { font-size: 15px; }
+.workspace-body h1 { font-size: 34px; }
+.workspace-body h2 { font-size: 22px; }
+.workspace-body input, .workspace-body select, .workspace-body textarea, .workspace-body button, .workspace-button { font-size: 17px; }
+.management-main { font-size: 18px; }

@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<!doctype html><html lang="zh-CN"><head><title>图书借阅管理系统 · <c:out value="${homeTitle}"/></title><%@ include file="../books/head.jspf" %><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/management.css"></head>
+<!doctype html><html lang="zh-CN"><head><title>图书借阅管理系统 · <c:out value="${homeTitle}"/></title><%@ include file="../books/head.jspf" %></head>
 <body class="workspace-body books-admin ${not empty borrow ? 'detail-admin' : 'categories-admin'}"><c:set var="workspaceSection" value="borrows"/><c:set var="showTopnav" value="true"/><%@ include file="../common/workspace-header.jspf" %>
 <main class="${not empty borrow ? 'detail-page' : (borrowCreate ? 'management-main' : 'cat-page')}">
 <c:if test="${not empty sessionScope.flash}"><div class="notice" role="status"><c:out value="${sessionScope.flash}"/></div><c:remove var="flash" scope="session"/></c:if>

@@ -146,12 +146,12 @@
 }
 .stats-dashboard .workspace-nav-link small { display: none; }
 
-.stats-dashboard .workspace-main { padding: 24px 28px 30px; }
+.stats-dashboard .workspace-main { padding: 20px 18px 26px; }
 .stats-dashboard .workspace-footer { padding: 14px; font-size: 11px; color: #93a0a0; }
 
 .stats-panel {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   display: grid;
   gap: 18px;
 }
@@ -437,7 +437,7 @@
 }
 @media (max-width: 760px) {
   .stats-dashboard .workspace-topbar { height: auto; min-height: 64px; padding: 12px 16px; flex-wrap: wrap; }
-  .stats-dashboard .workspace-main { padding: 20px 16px 26px; }
+  .stats-dashboard .workspace-main { padding: 16px 12px 22px; }
   .stats-head { align-items: flex-start; }
   .stats-head-actions { width: 100%; }
   .stats-filters { flex: 1; justify-content: space-between; }
@@ -447,3 +447,65 @@
   .stats-donut-wrap { min-height: 190px; }
   .stats-book-title { max-width: 120px; }
 }
+
+/* 字号整体调大 */
+.stats-dashboard .stats-head-copy h1 { font-size: 28px; }
+.stats-dashboard .stats-head-copy p { font-size: 15px; }
+.stats-dashboard .stats-kpi-copy > span { font-size: 14px; }
+.stats-dashboard .stats-kpi-copy strong { font-size: 32px; }
+.stats-dashboard .stats-kpi-copy small { font-size: 12px; }
+.stats-dashboard .stats-card-head h2 { font-size: 17px; }
+.stats-dashboard .stats-card-head p { font-size: 13px; }
+.stats-dashboard .stats-bar-value { font-size: 12px; }
+.stats-dashboard .stats-donut strong { font-size: 28px; }
+.stats-dashboard .stats-donut small { font-size: 12px; }
+.stats-dashboard .stats-legend li { font-size: 14px; }
+.stats-dashboard .stats-table { font-size: 14px; }
+.stats-dashboard .stats-table th { font-size: 13px; }
+.stats-dashboard .stats-table td { font-size: 14px; }
+.stats-dashboard .stats-note { font-size: 13px; }
+.stats-dashboard .workspace-footer { font-size: 12px; }
+
+/* 统计页壳层字号调大 */
+.stats-dashboard .workspace-nav-title { font-size: 15px; }
+.stats-dashboard .workspace-nav-link { font-size: 15px; }
+.stats-dashboard .workspace-account-name { font-size: 15px; }
+.stats-dashboard .workspace-account-name small { font-size: 12px; }
+.stats-dashboard .workspace-logout { font-size: 14px; }
+
+/* 统计首页大号字号比例 */
+.stats-dashboard .workspace-brand { font-size: 20px; }
+.stats-dashboard .workspace-nav-title, .stats-dashboard .workspace-nav-link { font-size: 16px; }
+.stats-dashboard .workspace-account-name { font-size: 16px; }
+.stats-dashboard .workspace-account-name small { font-size: 13px; }
+.stats-dashboard .workspace-logout { font-size: 15px; }
+.stats-dashboard .stats-head-copy h1 { font-size: 30px; }
+.stats-dashboard .stats-head-copy p { font-size: 16px; }
+.stats-dashboard .stats-kpi-copy > span { font-size: 16px; }
+.stats-dashboard .stats-kpi-copy strong { font-size: 38px; }
+.stats-dashboard .stats-kpi-copy small { font-size: 13px; }
+.stats-dashboard .stats-card-head h2 { font-size: 19px; }
+.stats-dashboard .stats-card-head p { font-size: 14px; }
+.stats-dashboard .stats-donut strong { font-size: 32px; }
+.stats-dashboard .stats-legend li { font-size: 15px; }
+.stats-dashboard .stats-table { font-size: 16px; }
+.stats-dashboard .stats-table th { font-size: 15px; }
+.stats-dashboard .stats-note { font-size: 14px; }
+
+/* 适老化大字号：统计首页 */
+.stats-dashboard .workspace-brand { font-size: 22px; }
+.stats-dashboard .workspace-nav-title, .stats-dashboard .workspace-nav-link { font-size: 18px; }
+.stats-dashboard .workspace-account-name { font-size: 18px; }
+.stats-dashboard .workspace-logout { font-size: 17px; }
+.stats-dashboard .stats-head-copy h1 { font-size: 34px; }
+.stats-dashboard .stats-head-copy p { font-size: 17px; }
+.stats-dashboard .stats-kpi-copy > span { font-size: 18px; }
+.stats-dashboard .stats-kpi-copy strong { font-size: 44px; }
+.stats-dashboard .stats-kpi-copy small { font-size: 15px; }
+.stats-dashboard .stats-card-head h2 { font-size: 22px; }
+.stats-dashboard .stats-card-head p { font-size: 16px; }
+.stats-dashboard .stats-donut strong { font-size: 36px; }
+.stats-dashboard .stats-legend li { font-size: 17px; }
+.stats-dashboard .stats-table { font-size: 18px; }
+.stats-dashboard .stats-table th { font-size: 16px; }
+.stats-dashboard .stats-note { font-size: 16px; }

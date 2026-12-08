@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>图书借阅管理系统 · 管理读者状态</title><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/management.css"><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css"><script defer src="${pageContext.request.contextPath}/static/js/workspace.js"></script><script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js"></script></head>
+<title>图书借阅管理系统 · 管理读者状态</title><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/management.css?v=20261205t"><link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/workspace.css?v=20261205t"><script defer src="${pageContext.request.contextPath}/static/js/workspace.js"></script><script defer data-hierarchy-navigation data-context="${pageContext.request.contextPath}" src="${pageContext.request.contextPath}/static/js/hierarchy-navigation.js"></script></head>
 <body class="workspace-body"><c:set var="workspaceSection" value="accounts"/><%@ include file="../common/workspace-header.jspf" %>
 <main class="management-main"><h1>管理读者状态</h1><p><c:out value="${target.username}"/> · <c:out value="${target.name}"/> · <c:out value="${target.readerNo}"/></p>
 <section class="edit-card"><c:if test="${not empty message}"><div class="notice error" role="alert"><c:out value="${message}"/></div></c:if>
