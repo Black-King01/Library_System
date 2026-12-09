@@ -30,6 +30,10 @@ tomcat-base/
 *.log.*
 *.pid
 
+# IDEA 模块与工程配置：机器绑定（含本机 JDK/Tomcat 绝对路径），各人本地保留、不进版本库
+*.iml
+**/.idea/
+
 # 外置私有配置；config 目录顶层的模板与说明仍可提交。
 **/config/*
 !**/config/*.example
