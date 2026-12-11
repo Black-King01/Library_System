@@ -71,9 +71,9 @@
 </form>
 <section class="rb-card">
 <div class="rb-card-head"><h2>借阅记录</h2><span>共 <c:out value="${result.total}"/> 条</span></div>
-<div class="rb-table-wrap"><table class="rb-table"><thead><tr><th>书名</th><th>借阅日期</th><th>应还日期</th><th>归还日期</th><th>状态</th><th>操作</th></tr></thead><tbody>
+<div class="rb-table-wrap"><table class="rb-table"><thead><tr><th>书名</th><th>借阅日期</th><th>应还日期</th><th>归还日期</th><th>状态</th><th>操作</th><th>罚金估算</th></tr></thead><tbody>
 <c:forEach var="item" items="${result.items}"><tr>
-<td><strong><c:out value="${item.bookTitle}"/></strong><small class="rb-meta">图书 #<c:out value="${item.bookId}"/> · 续借 <c:out value="${item.renewCount}"/> 次 · 罚金 ¥<c:out value="${item.estimatedFine}"/></small></td>
+<td><strong><c:out value="${item.bookTitle}"/></strong><small class="rb-meta">图书 #<c:out value="${item.bookId}"/> · 续借 <c:out value="${item.renewCount}"/> 次</small></td>
 <td><c:out value="${item.borrowTimeText}"/></td>
 <td><c:out value="${item.dueDate}"/></td>
 <td><c:choose><c:when test="${not empty item.returnTime}"><c:out value="${item.returnTimeText}"/></c:when><c:otherwise>—</c:otherwise></c:choose></td>
@@ -82,8 +82,9 @@
 <c:if test="${item.state == 'BORROWING'}"><form method="post" action="${pageContext.request.contextPath}/reader/return"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link return" type="submit">归还登记</button></form>
 <c:if test="${canRenew}"><form method="post" action="${pageContext.request.contextPath}/reader/renew"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link renew" type="submit">续借</button></form></c:if>
 </c:if></div></td>
+<td><c:choose><c:when test="${item.overdueDays gt 0}"><strong style="color:#b45309">¥<c:out value="${item.estimatedFine}"/></strong></c:when><c:otherwise>—</c:otherwise></c:choose></td>
 </tr></c:forEach>
-<c:if test="${empty result.items}"><tr><td class="rb-empty" colspan="6"><div><strong>当前筛选下没有借阅记录</strong><p>可前往图书检索查看上架图书。</p><a class="rb-btn primary" href="${pageContext.request.contextPath}/books">图书检索</a></div></td></tr></c:if>
+<c:if test="${empty result.items}"><tr><td class="rb-empty" colspan="7"><div><strong>当前筛选下没有借阅记录</strong><p>可前往图书检索查看上架图书。</p><a class="rb-btn primary" href="${pageContext.request.contextPath}/books">图书检索</a></div></td></tr></c:if>
 </tbody></table></div>
 <nav class="rb-pagination" aria-label="我的借阅分页"><span>共 <c:out value="${result.total}"/> 条，第 <c:out value="${result.page}"/> / <c:out value="${result.totalPages}"/> 页</span>
 <c:if test="${result.page gt 1}"><a href="${pageContext.request.contextPath}/reader/borrows?page=${result.page - 1}&amp;pageSize=${result.pageSize}&amp;state=${query.state}&amp;overdueOnly=${query.overdueOnly}">上一页</a></c:if>
