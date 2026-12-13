@@ -80,7 +80,7 @@
   </form>
   <div class="cat-table-wrap">
     <table class="cat-table">
-      <thead><tr><th>借阅编号</th><th>读者</th><th>图书</th><th>借出时间</th><th>应还日期</th><th>归还时间</th><th>逾期天数</th><th>状态</th><th>操作</th></tr></thead>
+      <thead><tr><th>借阅编号</th><th>读者</th><th>图书</th><th>借出时间</th><th>应还日期</th><th>归还时间</th><th>逾期天数</th><th>状态</th><th>操作</th><th>罚金估算</th></tr></thead>
       <tbody>
         <c:forEach var="item" items="${result.items}">
         <tr>
@@ -100,9 +100,10 @@
             </c:if>
             <c:if test="${item.state == 'RETURNED' and not item.archived}"><form method="post" action="${pageContext.request.contextPath}/admin/borrow/archive"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="cat-act" type="submit">归档</button></form></c:if>
           </div></td>
+          <td><c:choose><c:when test="${item.overdueDays gt 0}"><strong style="color:#b45309">¥<c:out value="${item.estimatedFine}"/></strong></c:when><c:otherwise>—</c:otherwise></c:choose></td>
         </tr>
         </c:forEach>
-        <c:if test="${empty result.items}"><tr><td class="cat-empty" colspan="9">没有符合条件的借阅记录。</td></tr></c:if>
+        <c:if test="${empty result.items}"><tr><td class="cat-empty" colspan="10">没有符合条件的借阅记录。</td></tr></c:if>
       </tbody>
     </table>
   </div>
