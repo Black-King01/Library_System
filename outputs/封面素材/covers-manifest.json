@@ -1,0 +1,3842 @@
+[
+  {
+    "id": 1,
+    "title": "Java语言基础",
+    "author": "陈可欣",
+    "category": "Java与Web开发",
+    "cover_name": "9331e784a3d14ef39b6d03432f44044d.jpg",
+    "bytes": 26375
+  },
+  {
+    "id": 2,
+    "title": "关系数据库基础",
+    "author": "林可欣",
+    "category": "数据库与数据管理",
+    "cover_name": "9ecee96237b79be1244146fe1a0a69de.jpg",
+    "bytes": 31014
+  },
+  {
+    "id": 3,
+    "title": "数据结构基础",
+    "author": "黄可欣",
+    "category": "算法与数据结构",
+    "cover_name": "d3425cc156bddd1c5411e282795b7584.jpg",
+    "bytes": 27288
+  },
+  {
+    "id": 4,
+    "title": "计算机网络基础",
+    "author": "张可欣",
+    "category": "计算机网络",
+    "cover_name": "18dd266d5da6b4830c7e546c3b329a1d.jpg",
+    "bytes": 26572
+  },
+  {
+    "id": 5,
+    "title": "操作系统原理",
+    "author": "李可欣",
+    "category": "Java与Web开发",
+    "cover_name": "961e03df0fbdf62c390296c9729a9664.jpg",
+    "bytes": 28778
+  },
+  {
+    "id": 6,
+    "title": "HTML与CSS基础",
+    "author": "王可欣",
+    "category": "Java与Web开发",
+    "cover_name": "e23d0c117a9b1dc77e2eff4379ff0199.jpg",
+    "bytes": 27363
+  },
+  {
+    "id": 7,
+    "title": "Python程序设计",
+    "author": "刘可欣",
+    "category": "Java与Web开发",
+    "cover_name": "f1740e628f5c4a59bf44914bc1fd2818.jpg",
+    "bytes": 28594
+  },
+  {
+    "id": 8,
+    "title": "软件工程导论",
+    "author": "吴可欣",
+    "category": "软件工程",
+    "cover_name": "40cd69419a73e1a091e1e0a3d240fd0d.jpg",
+    "bytes": 25310
+  },
+  {
+    "id": 9,
+    "title": "高等数学基础",
+    "author": "赵可欣",
+    "category": "数学与统计",
+    "cover_name": "76788bc9c9d0f65fa3ab0e8a36832078.jpg",
+    "bytes": 26876
+  },
+  {
+    "id": 10,
+    "title": "大学物理导论",
+    "author": "周可欣",
+    "category": "物理与天文",
+    "cover_name": "36a186f343f34d14de7639ccfb690442.jpg",
+    "bytes": 25222
+  },
+  {
+    "id": 11,
+    "title": "普通化学",
+    "author": "徐可欣",
+    "category": "化学与材料",
+    "cover_name": "439593bf5976dea6760d2b7e7994e65a.jpg",
+    "bytes": 23210
+  },
+  {
+    "id": 12,
+    "title": "普通生物学",
+    "author": "孙可欣",
+    "category": "生命与环境",
+    "cover_name": "9961e39a288b44b4cc7404b6004eb5ba.jpg",
+    "bytes": 24596
+  },
+  {
+    "id": 13,
+    "title": "中国文学导读",
+    "author": "胡可欣",
+    "category": "中国文学",
+    "cover_name": "96de1df44952d12eb5e56d99fd9f5ec2.jpg",
+    "bytes": 24619
+  },
+  {
+    "id": 14,
+    "title": "世界文学概论",
+    "author": "朱可欣",
+    "category": "世界文学",
+    "cover_name": "94b395fc507ef0536319868612213ef6.jpg",
+    "bytes": 25613
+  },
+  {
+    "id": 15,
+    "title": "中国通史读本",
+    "author": "高可欣",
+    "category": "历史与文化",
+    "cover_name": "db61ac8b5b7b2c31ee9e098a38c400cd.jpg",
+    "bytes": 25509
+  },
+  {
+    "id": 16,
+    "title": "哲学导论",
+    "author": "梁可欣",
+    "category": "哲学与心理",
+    "cover_name": "e7d654040a449cf5bc1abd407ba75a3d.jpg",
+    "bytes": 22052
+  },
+  {
+    "id": 17,
+    "title": "经济学原理",
+    "author": "何可欣",
+    "category": "经济与金融",
+    "cover_name": "3d6a8e304c76108f629d6476fdd7c853.jpg",
+    "bytes": 24755
+  },
+  {
+    "id": 18,
+    "title": "管理学基础",
+    "author": "郭可欣",
+    "category": "管理与公共服务",
+    "cover_name": "419cfdd42487749412d084f2743aae9c.jpg",
+    "bytes": 25078
+  },
+  {
+    "id": 19,
+    "title": "大学英语阅读",
+    "author": "马可欣",
+    "category": "外语学习",
+    "cover_name": "1d37dcebca468e45fc08520fd0bd1a5d.jpg",
+    "bytes": 26776
+  },
+  {
+    "id": 20,
+    "title": "艺术概论",
+    "author": "罗可欣",
+    "category": "艺术与体育",
+    "cover_name": "ba55fcf85d32ccb805a9acc4369744d1.jpg",
+    "bytes": 22852
+  },
+  {
+    "id": 21,
+    "title": "科学阅读方法",
+    "author": "郑可欣",
+    "category": "Java与Web开发",
+    "cover_name": "51ebfd5777c2770bed190fd9632d40d9.jpg",
+    "bytes": 28116
+  },
+  {
+    "id": 22,
+    "title": "馆藏整理手册",
+    "author": "谢可欣",
+    "category": "旧版文献",
+    "cover_name": "c817aaca07f153cabc777b0d55c5e8aa.jpg",
+    "bytes": 24572
+  },
+  {
+    "id": 23,
+    "title": "Java Web程序设计",
+    "author": "宋可欣",
+    "category": "Java与Web开发",
+    "cover_name": "2107788264b353e9c9e804e96c3fab93.jpg",
+    "bytes": 28660
+  },
+  {
+    "id": 24,
+    "title": "MySQL数据库应用",
+    "author": "唐可欣",
+    "category": "计算机网络",
+    "cover_name": "89782bb2eabdf2d0acc55352e3e99c06.jpg",
+    "bytes": 27194
+  },
+  {
+    "id": 25,
+    "title": "算法设计与分析",
+    "author": "许可欣",
+    "category": "操作系统与Linux",
+    "cover_name": "4d275ab174b943d1bc8f7b1f6aa90cd1.jpg",
+    "bytes": 28238
+  },
+  {
+    "id": 26,
+    "title": "书",
+    "author": "邓可欣",
+    "category": "前端与交互设计",
+    "cover_name": "5d65d48407af4b910b2caf673961f920.jpg",
+    "bytes": 19058
+  },
+  {
+    "id": 27,
+    "title": "数据库工程边界测试：数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据治理实践数据",
+    "author": "边界作者甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲",
+    "category": "Python与人工智能",
+    "cover_name": "337abf97862260c36d9f638e031b787d.jpg",
+    "bytes": 40495
+  },
+  {
+    "id": 28,
+    "title": "教师的笔记：O'Reilly风格案例",
+    "author": "韩可欣",
+    "category": "软件工程",
+    "cover_name": "3cd11f0094c03700004649338397d6ed.jpg",
+    "bytes": 35262
+  },
+  {
+    "id": 29,
+    "title": "机器学习基础",
+    "author": "曹可欣",
+    "category": "Python与人工智能",
+    "cover_name": "5d7299ed2cafdde3a9e642f12c14ad81.jpg",
+    "bytes": 26951
+  },
+  {
+    "id": 30,
+    "title": "数字阅读📚：C++ / SQL 100% 实践_案例",
+    "author": "曾可欣",
+    "category": "物理与天文",
+    "cover_name": "be1a886c8a8607827c8ff036d6a83319.jpg",
+    "bytes": 34442
+  },
+  {
+    "id": 31,
+    "title": "线性代数应用",
+    "author": "陈泽宇",
+    "category": "数学与统计",
+    "cover_name": "bba34982e661a351afc345d93f3e2153.jpg",
+    "bytes": 27690
+  },
+  {
+    "id": 32,
+    "title": "力学基础",
+    "author": "林泽宇",
+    "category": "物理与天文",
+    "cover_name": "cbb98ff7eec9fd88d4b138bf1f3685f7.jpg",
+    "bytes": 21044
+  },
+  {
+    "id": 33,
+    "title": "有机化学基础",
+    "author": "黄泽宇",
+    "category": "中国文学",
+    "cover_name": "512b9380db2e88c023a69aacd617ac67.jpg",
+    "bytes": 24905
+  },
+  {
+    "id": 34,
+    "title": "生态学导论",
+    "author": "张泽宇",
+    "category": "世界文学",
+    "cover_name": "c5b6903513601ce3354a522d595caceb.jpg",
+    "bytes": 23770
+  },
+  {
+    "id": 35,
+    "title": "古典诗词赏读",
+    "author": "李泽宇",
+    "category": "历史与文化",
+    "cover_name": "1d53acaca0fb275be0975e8addca5bca.jpg",
+    "bytes": 26540
+  },
+  {
+    "id": 36,
+    "title": "欧洲小说导读",
+    "author": "王泽宇",
+    "category": "哲学与心理",
+    "cover_name": "cb9fb855125f60a7dd586acc667af3c9.jpg",
+    "bytes": 25674
+  },
+  {
+    "id": 37,
+    "title": "世界历史概览",
+    "author": "刘泽宇",
+    "category": "经济与金融",
+    "cover_name": "ad39f992f39faefb552d184c1f86c31a.jpg",
+    "bytes": 26026
+  },
+  {
+    "id": 38,
+    "title": "逻辑学基础",
+    "author": "吴泽宇",
+    "category": "管理与公共服务",
+    "cover_name": "d463b46987ce4e442200637b1c30aec8.jpg",
+    "bytes": 25197
+  },
+  {
+    "id": 39,
+    "title": "宏观经济学入门",
+    "author": "赵泽宇",
+    "category": "外语学习",
+    "cover_name": "c9bab24596bcf2dd3882a5e0d3ed022a.jpg",
+    "bytes": 28064
+  },
+  {
+    "id": 40,
+    "title": "组织行为学",
+    "author": "周泽宇",
+    "category": "艺术与体育",
+    "cover_name": "1a379ebcff6f2d3a13b9f0930f60ecf0.jpg",
+    "bytes": 24111
+  },
+  {
+    "id": 41,
+    "title": "英语写作训练",
+    "author": "徐泽宇",
+    "category": "Java与Web开发",
+    "cover_name": "c2a8afc8af857050fb6ad4003f752b25.jpg",
+    "bytes": 27526
+  },
+  {
+    "id": 42,
+    "title": "美术鉴赏基础",
+    "author": "孙泽宇",
+    "category": "艺术与体育",
+    "cover_name": "da5ec7220b9a7dd36e055b315918f884.jpg",
+    "bytes": 26245
+  },
+  {
+    "id": 43,
+    "title": "技术与社会",
+    "author": "胡泽宇",
+    "category": "综合科普",
+    "cover_name": "622347c24bcc8b68f03e1573bee9243b.jpg",
+    "bytes": 22225
+  },
+  {
+    "id": 44,
+    "title": "历史期刊选编",
+    "author": "朱泽宇",
+    "category": "旧版文献",
+    "cover_name": "1fbd3ca4ff0dd54b603fa47df45eea18.jpg",
+    "bytes": 24349
+  },
+  {
+    "id": 45,
+    "title": "Servlet与JSP实战",
+    "author": "高泽宇",
+    "category": "Java与Web开发",
+    "cover_name": "af0967ff90537e4bbdabec7c0ba17357.jpg",
+    "bytes": 28547
+  },
+  {
+    "id": 46,
+    "title": "SQL查询与优化",
+    "author": "梁泽宇",
+    "category": "数据库与数据管理",
+    "cover_name": "14a37e5c0c0f0268c63b785ed09058af.jpg",
+    "bytes": 28945
+  },
+  {
+    "id": 47,
+    "title": "图论算法入门",
+    "author": "何泽宇",
+    "category": "算法与数据结构",
+    "cover_name": "b45b0797c1893d002d4cb01f25109998.jpg",
+    "bytes": 26040
+  },
+  {
+    "id": 48,
+    "title": "网络编程实践",
+    "author": "郭泽宇",
+    "category": "计算机网络",
+    "cover_name": "fd45616af9052a7224c652f3407d7c1d.jpg",
+    "bytes": 27060
+  },
+  {
+    "id": 49,
+    "title": "Shell脚本编程",
+    "author": "马泽宇",
+    "category": "操作系统与Linux",
+    "cover_name": "a104cf8a532bc8e7f0dca692bb19a275.jpg",
+    "bytes": 27215
+  },
+  {
+    "id": 50,
+    "title": "响应式页面设计",
+    "author": "罗泽宇",
+    "category": "前端与交互设计",
+    "cover_name": "49ccb1d5cc2c9f8a84f9098496d43348.jpg",
+    "bytes": 29091
+  },
+  {
+    "id": 51,
+    "title": "人工智能导论",
+    "author": "郑泽宇",
+    "category": "Python与人工智能",
+    "cover_name": "8ed1ab22a2586e06c004ed6c449f7fa4.jpg",
+    "bytes": 26036
+  },
+  {
+    "id": 52,
+    "title": "系统架构设计",
+    "author": "谢泽宇",
+    "category": "软件工程",
+    "cover_name": "5a06e9d90cd15414079f43f9833ff3bb.jpg",
+    "bytes": 26702
+  },
+  {
+    "id": 53,
+    "title": "概率论入门",
+    "author": "宋泽宇",
+    "category": "数学与统计",
+    "cover_name": "187727f80683c3977d7517394d96f60e.jpg",
+    "bytes": 24652
+  },
+  {
+    "id": 54,
+    "title": "电磁学入门",
+    "author": "唐泽宇",
+    "category": "物理与天文",
+    "cover_name": "0a5659da41518b253588c897a6be890a.jpg",
+    "bytes": 22857
+  },
+  {
+    "id": 55,
+    "title": "无机化学实验",
+    "author": "许泽宇",
+    "category": "化学与材料",
+    "cover_name": "91fae789320988c85a454f5af929949c.jpg",
+    "bytes": 26660
+  },
+  {
+    "id": 56,
+    "title": "遗传学基础",
+    "author": "邓泽宇",
+    "category": "生命与环境",
+    "cover_name": "35bbb2ce11c2b4da5164c724364fe80e.jpg",
+    "bytes": 24451
+  },
+  {
+    "id": 57,
+    "title": "现代散文选读",
+    "author": "冯泽宇",
+    "category": "中国文学",
+    "cover_name": "67539c5c449b5374f2abb38d8266114a.jpg",
+    "bytes": 26607
+  },
+  {
+    "id": 58,
+    "title": "外国诗歌赏读",
+    "author": "韩泽宇",
+    "category": "世界文学",
+    "cover_name": "d834664704f57b5721ebd8f1017eb280.jpg",
+    "bytes": 26330
+  },
+  {
+    "id": 59,
+    "title": "地方文化研究",
+    "author": "曹泽宇",
+    "category": "历史与文化",
+    "cover_name": "add22f055a7495547fd3193683ec3ed2.jpg",
+    "bytes": 25994
+  },
+  {
+    "id": 60,
+    "title": "伦理学通识",
+    "author": "曾泽宇",
+    "category": "哲学与心理",
+    "cover_name": "2349888861a4ebf2bed717cecea8a40b.jpg",
+    "bytes": 24163
+  },
+  {
+    "id": 61,
+    "title": "微观经济学案例",
+    "author": "陈语彤",
+    "category": "经济与金融",
+    "cover_name": "30c64efd0b2e8bf8004fd62626b1701d.jpg",
+    "bytes": 28706
+  },
+  {
+    "id": 62,
+    "title": "公共管理导论",
+    "author": "林语彤",
+    "category": "管理与公共服务",
+    "cover_name": "12173e496e236c8e441421c710f51f60.jpg",
+    "bytes": 27364
+  },
+  {
+    "id": 63,
+    "title": "学术英语基础",
+    "author": "黄语彤",
+    "category": "外语学习",
+    "cover_name": "d7eef7dc95b84518b611989ec25144fc.jpg",
+    "bytes": 26764
+  },
+  {
+    "id": 64,
+    "title": "音乐欣赏",
+    "author": "张语彤",
+    "category": "艺术与体育",
+    "cover_name": "0f7db4ffd41a370e79e5e78a79015e0a.jpg",
+    "bytes": 22644
+  },
+  {
+    "id": 65,
+    "title": "信息素养基础",
+    "author": "李语彤",
+    "category": "综合科普",
+    "cover_name": "a8e86fb8a3a836c535b62adbc4a1b073.jpg",
+    "bytes": 24544
+  },
+  {
+    "id": 66,
+    "title": "旧版技术读本",
+    "author": "王语彤",
+    "category": "旧版文献",
+    "cover_name": "593c1d2d0b530080d6794401c41762f1.jpg",
+    "bytes": 24076
+  },
+  {
+    "id": 67,
+    "title": "Java面向对象设计",
+    "author": "刘语彤",
+    "category": "Java与Web开发",
+    "cover_name": "f58c8641c2c7aa4b1980d722470d5801.jpg",
+    "bytes": 29708
+  },
+  {
+    "id": 68,
+    "title": "数据库设计方法",
+    "author": "吴语彤",
+    "category": "数据库与数据管理",
+    "cover_name": "b2969dc42fd2b7942d77b2f599e20694.jpg",
+    "bytes": 31010
+  },
+  {
+    "id": 69,
+    "title": "程序设计竞赛训练",
+    "author": "赵语彤",
+    "category": "算法与数据结构",
+    "cover_name": "567cd6d1c40d6478d2a676138a702f28.jpg",
+    "bytes": 30119
+  },
+  {
+    "id": 70,
+    "title": "网络安全基础",
+    "author": "周语彤",
+    "category": "计算机网络",
+    "cover_name": "df8213be6bf159b5fba7562fd6b50538.jpg",
+    "bytes": 25678
+  },
+  {
+    "id": 71,
+    "title": "进程与线程实践",
+    "author": "徐语彤",
+    "category": "操作系统与Linux",
+    "cover_name": "71ebc4a0d04a2b01842c9734f6c04b71.jpg",
+    "bytes": 30005
+  },
+  {
+    "id": 72,
+    "title": "浏览器工作原理",
+    "author": "孙语彤",
+    "category": "前端与交互设计",
+    "cover_name": "d1beace93bbb1a72d143fad3e337e3ea.jpg",
+    "bytes": 29787
+  },
+  {
+    "id": 73,
+    "title": "数据分析实践",
+    "author": "胡语彤",
+    "category": "Python与人工智能",
+    "cover_name": "b5da7ad9991352def07cd9fb00a8315c.jpg",
+    "bytes": 28723
+  },
+  {
+    "id": 74,
+    "title": "软件测试技术",
+    "author": "朱语彤",
+    "category": "软件工程",
+    "cover_name": "5dedcb2b906fa5ccdb8fc813190827c6.jpg",
+    "bytes": 26521
+  },
+  {
+    "id": 75,
+    "title": "数理统计实践",
+    "author": "高语彤",
+    "category": "数学与统计",
+    "cover_name": "aa420d3d563320cd682894dad0d8886d.jpg",
+    "bytes": 28134
+  },
+  {
+    "id": 76,
+    "title": "光学实验",
+    "author": "梁语彤",
+    "category": "物理与天文",
+    "cover_name": "d229b2ae8da55a29b9fd554e450f1180.jpg",
+    "bytes": 22504
+  },
+  {
+    "id": 77,
+    "title": "分析化学方法",
+    "author": "何语彤",
+    "category": "化学与材料",
+    "cover_name": "d6c896fc45b05ff22ce2acd5e85b8b73.jpg",
+    "bytes": 26370
+  },
+  {
+    "id": 78,
+    "title": "生命科学通识",
+    "author": "郭语彤",
+    "category": "生命与环境",
+    "cover_name": "37a14bb263af5f62f496410a34bf509c.jpg",
+    "bytes": 25763
+  },
+  {
+    "id": 79,
+    "title": "小说阅读方法",
+    "author": "马语彤",
+    "category": "中国文学",
+    "cover_name": "4a95274d5bb8d58c85470489d95e3059.jpg",
+    "bytes": 25323
+  },
+  {
+    "id": 80,
+    "title": "戏剧阅读基础",
+    "author": "罗语彤",
+    "category": "世界文学",
+    "cover_name": "990d5f4be1b57ca9f6e945783d81cd4e.jpg",
+    "bytes": 26406
+  },
+  {
+    "id": 81,
+    "title": "历史文献阅读",
+    "author": "郑语彤",
+    "category": "历史与文化",
+    "cover_name": "13c832a38b9e386ebcaee4817b208629.jpg",
+    "bytes": 26552
+  },
+  {
+    "id": 82,
+    "title": "心理学入门",
+    "author": "谢语彤",
+    "category": "哲学与心理",
+    "cover_name": "b710f7d134801075c093a8129748d300.jpg",
+    "bytes": 22768
+  },
+  {
+    "id": 83,
+    "title": "金融学基础",
+    "author": "宋语彤",
+    "category": "经济与金融",
+    "cover_name": "2d54d67e1c382727368c059bb58f527e.jpg",
+    "bytes": 24283
+  },
+  {
+    "id": 84,
+    "title": "人力资源管理",
+    "author": "唐语彤",
+    "category": "管理与公共服务",
+    "cover_name": "048f82e84db5b0bd95b8e72285bf9c94.jpg",
+    "bytes": 26478
+  },
+  {
+    "id": 85,
+    "title": "英语听说实践",
+    "author": "许语彤",
+    "category": "外语学习",
+    "cover_name": "605c3f6e2c8425a89718e62f515f0c5c.jpg",
+    "bytes": 27235
+  },
+  {
+    "id": 86,
+    "title": "摄影构图方法",
+    "author": "邓语彤",
+    "category": "艺术与体育",
+    "cover_name": "968b9e3186e1e13d8ecfae69372662d0.jpg",
+    "bytes": 26931
+  },
+  {
+    "id": 87,
+    "title": "图书馆利用指南",
+    "author": "冯语彤",
+    "category": "综合科普",
+    "cover_name": "51dcfddc00a831954a3b79b25c1b96e2.jpg",
+    "bytes": 25826
+  },
+  {
+    "id": 88,
+    "title": "文献修复基础",
+    "author": "韩语彤",
+    "category": "旧版文献",
+    "cover_name": "40c0c6782ef6ef8f0a4dbb978dddd096.jpg",
+    "bytes": 24537
+  },
+  {
+    "id": 89,
+    "title": "Web应用安全入门",
+    "author": "曹语彤",
+    "category": "Java与Web开发",
+    "cover_name": "a213e894a2783c64293bdcc82c27d328.jpg",
+    "bytes": 28708
+  },
+  {
+    "id": 90,
+    "title": "事务与并发控制",
+    "author": "曾语彤",
+    "category": "数据库与数据管理",
+    "cover_name": "55bc18757257cb8f5be156b7133ffdc1.jpg",
+    "bytes": 30552
+  },
+  {
+    "id": 91,
+    "title": "动态规划方法",
+    "author": "陈佳宁",
+    "category": "算法与数据结构",
+    "cover_name": "9b7fd2a3cc1c62aec0b823bba2b9a55c.jpg",
+    "bytes": 27063
+  },
+  {
+    "id": 92,
+    "title": "局域网建设与维护",
+    "author": "林佳宁",
+    "category": "计算机网络",
+    "cover_name": "077b47f10f69a7373b6d5fc3b5a8a386.jpg",
+    "bytes": 28585
+  },
+  {
+    "id": 93,
+    "title": "文件系统原理",
+    "author": "黄佳宁",
+    "category": "操作系统与Linux",
+    "cover_name": "67694f7e8fa71e2088ca07ade1276de4.jpg",
+    "bytes": 27445
+  },
+  {
+    "id": 94,
+    "title": "前端工程实践",
+    "author": "张佳宁",
+    "category": "前端与交互设计",
+    "cover_name": "e1f5aa57cbb6b2912a915b769d00d9c5.jpg",
+    "bytes": 28347
+  },
+  {
+    "id": 95,
+    "title": "自然语言处理入门",
+    "author": "李佳宁",
+    "category": "Python与人工智能",
+    "cover_name": "a7ca5606bd0b64d4154bc5a3c8fb26b7.jpg",
+    "bytes": 29273
+  },
+  {
+    "id": 96,
+    "title": "面向对象分析",
+    "author": "王佳宁",
+    "category": "软件工程",
+    "cover_name": "5415d83595daf60d7d02bead4614a4e9.jpg",
+    "bytes": 25697
+  },
+  {
+    "id": 97,
+    "title": "离散数学",
+    "author": "刘佳宁",
+    "category": "数学与统计",
+    "cover_name": "463f63190c5e7fe95bd43131b5f81a63.jpg",
+    "bytes": 24014
+  },
+  {
+    "id": 98,
+    "title": "热学与统计物理",
+    "author": "吴佳宁",
+    "category": "物理与天文",
+    "cover_name": "63e4b5f7692178de4a7c53bebe529495.jpg",
+    "bytes": 27245
+  },
+  {
+    "id": 99,
+    "title": "材料科学导论",
+    "author": "赵佳宁",
+    "category": "化学与材料",
+    "cover_name": "7dc33ed4ee6c58b01ae891e224781b27.jpg",
+    "bytes": 26585
+  },
+  {
+    "id": 100,
+    "title": "环境保护概论",
+    "author": "周佳宁",
+    "category": "生命与环境",
+    "cover_name": "46337607a60626faf7b495735a226b81.jpg",
+    "bytes": 26949
+  },
+  {
+    "id": 101,
+    "title": "唐诗文化讲义",
+    "author": "徐佳宁",
+    "category": "中国文学",
+    "cover_name": "8dbe0d3eeccfff47c13f08cce977a434.jpg",
+    "bytes": 25687
+  },
+  {
+    "id": 102,
+    "title": "比较文学入门",
+    "author": "孙佳宁",
+    "category": "世界文学",
+    "cover_name": "44efd8e63fc27c43fd4dbf23cd010e44.jpg",
+    "bytes": 24588
+  },
+  {
+    "id": 103,
+    "title": "考古学通识",
+    "author": "胡佳宁",
+    "category": "历史与文化",
+    "cover_name": "3cdd1ad52f5871e8b952cc6eef5c27a1.jpg",
+    "bytes": 23831
+  },
+  {
+    "id": 104,
+    "title": "认知心理学",
+    "author": "朱佳宁",
+    "category": "哲学与心理",
+    "cover_name": "d610ed373a9a574eafe641b3ec31d4a3.jpg",
+    "bytes": 23124
+  },
+  {
+    "id": 105,
+    "title": "会计学通识",
+    "author": "高佳宁",
+    "category": "经济与金融",
+    "cover_name": "4a73d10816a902a8198a33738bd49855.jpg",
+    "bytes": 23529
+  },
+  {
+    "id": 106,
+    "title": "市场营销案例",
+    "author": "梁佳宁",
+    "category": "管理与公共服务",
+    "cover_name": "84530550b05ad8bcaf186feb40172676.jpg",
+    "bytes": 27308
+  },
+  {
+    "id": 107,
+    "title": "翻译方法入门",
+    "author": "何佳宁",
+    "category": "外语学习",
+    "cover_name": "633c4fe024710ed35a43e7fbb21c8d14.jpg",
+    "bytes": 26333
+  },
+  {
+    "id": 108,
+    "title": "设计史导读",
+    "author": "郭佳宁",
+    "category": "艺术与体育",
+    "cover_name": "473a3399ee9087f59cb3d13fef4b21e7.jpg",
+    "bytes": 23998
+  },
+  {
+    "id": 109,
+    "title": "学术规范入门",
+    "author": "马佳宁",
+    "category": "综合科普",
+    "cover_name": "81bb90db1b7673142b9e4720bc235fbf.jpg",
+    "bytes": 23428
+  },
+  {
+    "id": 110,
+    "title": "地方资料汇编",
+    "author": "罗佳宁",
+    "category": "旧版文献",
+    "cover_name": "f4b25e7168ca80edf14b4057046056a1.jpg",
+    "bytes": 24125
+  },
+  {
+    "id": 111,
+    "title": "JDBC数据访问技术",
+    "author": "郑佳宁",
+    "category": "Java与Web开发",
+    "cover_name": "d5c83a242added8f6d864d40ca83eca7.jpg",
+    "bytes": 29982
+  },
+  {
+    "id": 112,
+    "title": "数据建模实践",
+    "author": "谢佳宁",
+    "category": "数据库与数据管理",
+    "cover_name": "e1fbbbbcf7e2d5cec1e67e86cc39e476.jpg",
+    "bytes": 30434
+  },
+  {
+    "id": 113,
+    "title": "算法复杂度分析",
+    "author": "宋佳宁",
+    "category": "算法与数据结构",
+    "cover_name": "e7cb80501859d95e710b45b06a9cd252.jpg",
+    "bytes": 28333
+  },
+  {
+    "id": 114,
+    "title": "HTTP协议应用",
+    "author": "唐佳宁",
+    "category": "计算机网络",
+    "cover_name": "94163408d041ffefda17b7a517ac60f8.jpg",
+    "bytes": 23998
+  },
+  {
+    "id": 115,
+    "title": "Linux网络服务",
+    "author": "许佳宁",
+    "category": "操作系统与Linux",
+    "cover_name": "b39dc52abdd20b1561b54ea1718983d2.jpg",
+    "bytes": 27142
+  },
+  {
+    "id": 116,
+    "title": "交互设计基础",
+    "author": "邓佳宁",
+    "category": "前端与交互设计",
+    "cover_name": "fa4f97e8808df989e41a23e98dd81c6a.jpg",
+    "bytes": 27804
+  },
+  {
+    "id": 117,
+    "title": "计算机视觉基础",
+    "author": "冯佳宁",
+    "category": "Python与人工智能",
+    "cover_name": "bc60ee6ed1811cf04bc169265938e7f6.jpg",
+    "bytes": 28676
+  },
+  {
+    "id": 118,
+    "title": "项目管理实践",
+    "author": "韩佳宁",
+    "category": "软件工程",
+    "cover_name": "f487ccb24ebfd79881cb1dc7b0dd594f.jpg",
+    "bytes": 26268
+  },
+  {
+    "id": 119,
+    "title": "数学建模案例",
+    "author": "曹佳宁",
+    "category": "数学与统计",
+    "cover_name": "1b64a6a335e1c109821745c74b4fced9.jpg",
+    "bytes": 27793
+  },
+  {
+    "id": 120,
+    "title": "天文学通识",
+    "author": "曾佳宁",
+    "category": "物理与天文",
+    "cover_name": "20af328cd6670fae51e79f7a55da13a4.jpg",
+    "bytes": 23357
+  },
+  {
+    "id": 121,
+    "title": "高分子材料基础",
+    "author": "陈嘉禾",
+    "category": "化学与材料",
+    "cover_name": "d87b1681e42d30eb62acf65ac39d7309.jpg",
+    "bytes": 27926
+  },
+  {
+    "id": 122,
+    "title": "植物观察手册",
+    "author": "林嘉禾",
+    "category": "生命与环境",
+    "cover_name": "e949ca4417c67bc22996067a67f3a4b5.jpg",
+    "bytes": 26600
+  },
+  {
+    "id": 123,
+    "title": "宋词赏析",
+    "author": "黄嘉禾",
+    "category": "中国文学",
+    "cover_name": "8428873c9dbe132210bc9e1426bb1b12.jpg",
+    "bytes": 22327
+  },
+  {
+    "id": 124,
+    "title": "文学翻译赏析",
+    "author": "张嘉禾",
+    "category": "世界文学",
+    "cover_name": "879b2b33bd842bf5401dee5f6e917c0c.jpg",
+    "bytes": 26121
+  },
+  {
+    "id": 125,
+    "title": "文明交流史",
+    "author": "李嘉禾",
+    "category": "历史与文化",
+    "cover_name": "7917b610e3577401c056e8851f6c9e65.jpg",
+    "bytes": 24706
+  },
+  {
+    "id": 126,
+    "title": "教育心理学",
+    "author": "王嘉禾",
+    "category": "哲学与心理",
+    "cover_name": "92758c3c75e107b2900c7706ed8ece18.jpg",
+    "bytes": 23805
+  },
+  {
+    "id": 127,
+    "title": "经济统计应用",
+    "author": "刘嘉禾",
+    "category": "经济与金融",
+    "cover_name": "96763340b17720fd632d3a109635dd9b.jpg",
+    "bytes": 26439
+  },
+  {
+    "id": 128,
+    "title": "服务管理实践",
+    "author": "吴嘉禾",
+    "category": "管理与公共服务",
+    "cover_name": "cc34105d90766a24d4155f314d0cd227.jpg",
+    "bytes": 28149
+  },
+  {
+    "id": 129,
+    "title": "跨文化交际",
+    "author": "赵嘉禾",
+    "category": "外语学习",
+    "cover_name": "5760ca7fbc891a584ff9b43d60890af0.jpg",
+    "bytes": 25514
+  },
+  {
+    "id": 130,
+    "title": "体育与健康",
+    "author": "周嘉禾",
+    "category": "艺术与体育",
+    "cover_name": "473f8d02a944f85a01d1abb743282d68.jpg",
+    "bytes": 24279
+  },
+  {
+    "id": 131,
+    "title": "科学史故事",
+    "author": "徐嘉禾",
+    "category": "综合科普",
+    "cover_name": "c24f36b7ae6e77c4c8a8715b8e9d544b.jpg",
+    "bytes": 22916
+  },
+  {
+    "id": 132,
+    "title": "早期课程讲义",
+    "author": "孙嘉禾",
+    "category": "旧版文献",
+    "cover_name": "c054a2879f9f6f7f2ed50bb3e6cb98ea.jpg",
+    "bytes": 24569
+  },
+  {
+    "id": 133,
+    "title": "Java并发编程基础",
+    "author": "胡嘉禾",
+    "category": "Java与Web开发",
+    "cover_name": "773f94084f6f1fc7123b3353ef8a2821.jpg",
+    "bytes": 30517
+  },
+  {
+    "id": 134,
+    "title": "数据库运维入门",
+    "author": "朱嘉禾",
+    "category": "数据库与数据管理",
+    "cover_name": "a65b0b93733bf50ceb7eefccd1cd65d4.jpg",
+    "bytes": 30436
+  },
+  {
+    "id": 135,
+    "title": "字符串算法实践",
+    "author": "高嘉禾",
+    "category": "算法与数据结构",
+    "cover_name": "2a5f56c1f7bcec41990ca6054ab8d9c5.jpg",
+    "bytes": 28661
+  },
+  {
+    "id": 136,
+    "title": "网络故障排查",
+    "author": "梁嘉禾",
+    "category": "计算机网络",
+    "cover_name": "2dfa69fcca3867d8d2dc28d46667d181.jpg",
+    "bytes": 26221
+  },
+  {
+    "id": 137,
+    "title": "计算机系统基础",
+    "author": "何嘉禾",
+    "category": "操作系统与Linux",
+    "cover_name": "40caeb3a485f0eb3c05e368f85407975.jpg",
+    "bytes": 28653
+  },
+  {
+    "id": 138,
+    "title": "网页可访问性",
+    "author": "郭嘉禾",
+    "category": "前端与交互设计",
+    "cover_name": "c0c2bb6051505b45cd4a8f13ff431d7e.jpg",
+    "bytes": 27399
+  },
+  {
+    "id": 139,
+    "title": "Python自动化案例",
+    "author": "马嘉禾",
+    "category": "Python与人工智能",
+    "cover_name": "d65c00a4534545845cc56187662a4d6d.jpg",
+    "bytes": 28108
+  },
+  {
+    "id": 140,
+    "title": "软件质量保障",
+    "author": "罗嘉禾",
+    "category": "软件工程",
+    "cover_name": "b65cf29b8398caf0c24fa78373f84259.jpg",
+    "bytes": 26364
+  },
+  {
+    "id": 141,
+    "title": "微积分方法",
+    "author": "郑嘉禾",
+    "category": "数学与统计",
+    "cover_name": "1559b45dbe528748f23004d9123fb085.jpg",
+    "bytes": 25467
+  },
+  {
+    "id": 142,
+    "title": "现代物理概论",
+    "author": "谢嘉禾",
+    "category": "物理与天文",
+    "cover_name": "fe113e00b40f0812efef3dd0744bd906.jpg",
+    "bytes": 26649
+  },
+  {
+    "id": 143,
+    "title": "环境化学入门",
+    "author": "宋嘉禾",
+    "category": "化学与材料",
+    "cover_name": "b5ebed8459fe3ebb03390aac9e613fb7.jpg",
+    "bytes": 25691
+  },
+  {
+    "id": 144,
+    "title": "动物行为导读",
+    "author": "唐嘉禾",
+    "category": "生命与环境",
+    "cover_name": "06a701feeef8e696ac22c66899dbe9a9.jpg",
+    "bytes": 26261
+  },
+  {
+    "id": 145,
+    "title": "文学写作基础",
+    "author": "许嘉禾",
+    "category": "中国文学",
+    "cover_name": "ad63a6bc5c5a83cdea11aa1af206977d.jpg",
+    "bytes": 24779
+  },
+  {
+    "id": 146,
+    "title": "世界短篇小说选读",
+    "author": "邓嘉禾",
+    "category": "世界文学",
+    "cover_name": "4a08a3bbce6cb2ed461e1f3377d285f0.jpg",
+    "bytes": 29482
+  },
+  {
+    "id": 147,
+    "title": "近现代社会变迁",
+    "author": "冯嘉禾",
+    "category": "历史与文化",
+    "cover_name": "0120585e87dc92fcf39728c8672c1030.jpg",
+    "bytes": 27899
+  },
+  {
+    "id": 148,
+    "title": "思维与表达",
+    "author": "韩嘉禾",
+    "category": "哲学与心理",
+    "cover_name": "40c8778ea71ccd91546fe8c55ceb9d56.jpg",
+    "bytes": 23769
+  },
+  {
+    "id": 149,
+    "title": "公共财政导读",
+    "author": "曹嘉禾",
+    "category": "经济与金融",
+    "cover_name": "cfa75b821eb27080f862ad747fb76e2d.jpg",
+    "bytes": 26319
+  },
+  {
+    "id": 150,
+    "title": "校园治理研究",
+    "author": "曾嘉禾",
+    "category": "管理与公共服务",
+    "cover_name": "acb17535e489f43b94dcb131d74a27fc.jpg",
+    "bytes": 27729
+  },
+  {
+    "id": 151,
+    "title": "商务英语案例",
+    "author": "陈书瑶",
+    "category": "外语学习",
+    "cover_name": "38184c979967453d956163249a099bd5.jpg",
+    "bytes": 27571
+  },
+  {
+    "id": 152,
+    "title": "运动训练基础",
+    "author": "林书瑶",
+    "category": "艺术与体育",
+    "cover_name": "74ca13c512d63e25f4d60df4703262df.jpg",
+    "bytes": 26287
+  },
+  {
+    "id": 153,
+    "title": "数字生活指南",
+    "author": "黄书瑶",
+    "category": "综合科普",
+    "cover_name": "4d8a761662d282abed154ed9467b4bd9.jpg",
+    "bytes": 24848
+  },
+  {
+    "id": 154,
+    "title": "年度资料索引",
+    "author": "张书瑶",
+    "category": "旧版文献",
+    "cover_name": "65277bafa81ba566f854fbd17fedaea2.jpg",
+    "bytes": 24279
+  },
+  {
+    "id": 155,
+    "title": "企业应用开发案例",
+    "author": "李书瑶",
+    "category": "Java与Web开发",
+    "cover_name": "4976b4f0a6237509b2f44650403d12ef.jpg",
+    "bytes": 30995
+  },
+  {
+    "id": 156,
+    "title": "数据仓库基础",
+    "author": "王书瑶",
+    "category": "数据库与数据管理",
+    "cover_name": "0a13c863d94318610db844049e2f560d.jpg",
+    "bytes": 29054
+  },
+  {
+    "id": 157,
+    "title": "计算思维训练",
+    "author": "刘书瑶",
+    "category": "算法与数据结构",
+    "cover_name": "f1fe21653827d22c20045457690f8b81.jpg",
+    "bytes": 26491
+  },
+  {
+    "id": 158,
+    "title": "路由与交换技术",
+    "author": "吴书瑶",
+    "category": "计算机网络",
+    "cover_name": "84010a8edb8ff12e2c6aab04a6996da7.jpg",
+    "bytes": 27047
+  },
+  {
+    "id": 159,
+    "title": "服务器运维案例",
+    "author": "赵书瑶",
+    "category": "操作系统与Linux",
+    "cover_name": "51cbd38d4a23108dbb7406bb594dbf5f.jpg",
+    "bytes": 29802
+  },
+  {
+    "id": 160,
+    "title": "CSS布局案例",
+    "author": "周书瑶",
+    "category": "前端与交互设计",
+    "cover_name": "13f8eca2f63763a435828b1cf33a362b.jpg",
+    "bytes": 27326
+  },
+  {
+    "id": 161,
+    "title": "统计学习方法导读",
+    "author": "徐书瑶",
+    "category": "Python与人工智能",
+    "cover_name": "5a2b473f9e6dc797ff2d8aa553eeefcd.jpg",
+    "bytes": 30636
+  },
+  {
+    "id": 162,
+    "title": "设计模式入门",
+    "author": "孙书瑶",
+    "category": "软件工程",
+    "cover_name": "f4c162289e8e7b66bc98305ad5c5cac5.jpg",
+    "bytes": 25112
+  },
+  {
+    "id": 163,
+    "title": "应用回归分析",
+    "author": "胡书瑶",
+    "category": "数学与统计",
+    "cover_name": "7a3858315a3b78391d99378f2ac0e9fa.jpg",
+    "bytes": 25651
+  },
+  {
+    "id": 164,
+    "title": "物理实验方法",
+    "author": "朱书瑶",
+    "category": "物理与天文",
+    "cover_name": "131637a8eb5658166979c429e30ce28d.jpg",
+    "bytes": 26000
+  },
+  {
+    "id": 165,
+    "title": "化学实验安全",
+    "author": "高书瑶",
+    "category": "化学与材料",
+    "cover_name": "c6b527f8d17208914d9d8790ab4b8221.jpg",
+    "bytes": 26616
+  },
+  {
+    "id": 166,
+    "title": "微生物学入门",
+    "author": "梁书瑶",
+    "category": "生命与环境",
+    "cover_name": "dbb58444d2ca7a92cc6895f474588ef8.jpg",
+    "bytes": 25284
+  },
+  {
+    "id": 167,
+    "title": "传统文化与经典",
+    "author": "何书瑶",
+    "category": "中国文学",
+    "cover_name": "cf16338f1df66e6d634c805b3b89bd99.jpg",
+    "bytes": 27750
+  },
+  {
+    "id": 168,
+    "title": "文学与跨文化交流",
+    "author": "郭书瑶",
+    "category": "世界文学",
+    "cover_name": "3d184090f08c3719910b87494248e48b.jpg",
+    "bytes": 28713
+  },
+  {
+    "id": 169,
+    "title": "传统节日文化",
+    "author": "马书瑶",
+    "category": "历史与文化",
+    "cover_name": "74a09ba231bceba0645787af7e634364.jpg",
+    "bytes": 25423
+  },
+  {
+    "id": 170,
+    "title": "科学哲学导读",
+    "author": "罗书瑶",
+    "category": "哲学与心理",
+    "cover_name": "dd958f76d3aaab362a3152c98ea2dac4.jpg",
+    "bytes": 25458
+  },
+  {
+    "id": 171,
+    "title": "国际贸易基础",
+    "author": "郑书瑶",
+    "category": "经济与金融",
+    "cover_name": "d8825163987c2d680e69203c81e56c91.jpg",
+    "bytes": 25834
+  },
+  {
+    "id": 172,
+    "title": "创新创业基础",
+    "author": "谢书瑶",
+    "category": "管理与公共服务",
+    "cover_name": "fc6029b36b068e5ed0ccc1552b6173a2.jpg",
+    "bytes": 26781
+  },
+  {
+    "id": 173,
+    "title": "日语基础读本",
+    "author": "宋书瑶",
+    "category": "外语学习",
+    "cover_name": "20c8bbb373abb47782a4dbb8f3dd3ff3.jpg",
+    "bytes": 25945
+  },
+  {
+    "id": 174,
+    "title": "校园戏剧实践",
+    "author": "唐书瑶",
+    "category": "艺术与体育",
+    "cover_name": "a110834ab12c96bbd3e89fe3e6c78b5a.jpg",
+    "bytes": 26930
+  },
+  {
+    "id": 175,
+    "title": "自然观察笔记",
+    "author": "许书瑶",
+    "category": "综合科普",
+    "cover_name": "dac49f509430526b05665f43b7cba57d.jpg",
+    "bytes": 24879
+  },
+  {
+    "id": 176,
+    "title": "历史数据整理",
+    "author": "邓书瑶",
+    "category": "旧版文献",
+    "cover_name": "c583bf99d4715cd7d4f51aa592b11e09.jpg",
+    "bytes": 24734
+  },
+  {
+    "id": 177,
+    "title": "Java网络编程",
+    "author": "冯书瑶",
+    "category": "Java与Web开发",
+    "cover_name": "502d5b982373389c4754dcdf21a7a32d.jpg",
+    "bytes": 27533
+  },
+  {
+    "id": 178,
+    "title": "信息系统数据治理",
+    "author": "韩书瑶",
+    "category": "数据库与数据管理",
+    "cover_name": "072bfbd1e2e5bd2719be3532f26f19bc.jpg",
+    "bytes": 33462
+  },
+  {
+    "id": 179,
+    "title": "离散结构与算法",
+    "author": "曹书瑶",
+    "category": "算法与数据结构",
+    "cover_name": "a07114274a231c0d11675b3bee208dc1.jpg",
+    "bytes": 28378
+  },
+  {
+    "id": 180,
+    "title": "无线网络原理",
+    "author": "曾书瑶",
+    "category": "计算机网络",
+    "cover_name": "0030cfe29570bd339f53dcc317d9dac0.jpg",
+    "bytes": 26285
+  },
+  {
+    "id": 181,
+    "title": "系统性能分析",
+    "author": "陈星辰",
+    "category": "操作系统与Linux",
+    "cover_name": "eeeb50a9fc4f94950f3f36d38c70dfdc.jpg",
+    "bytes": 27782
+  },
+  {
+    "id": 182,
+    "title": "Web表单设计",
+    "author": "林星辰",
+    "category": "前端与交互设计",
+    "cover_name": "f6b37e20fe63ebb132198b5e5fbdc1d2.jpg",
+    "bytes": 27454
+  },
+  {
+    "id": 183,
+    "title": "智能应用工程",
+    "author": "黄星辰",
+    "category": "Python与人工智能",
+    "cover_name": "9cae88ef78fdfe2b5274f95ce4c0c6f6.jpg",
+    "bytes": 26614
+  },
+  {
+    "id": 184,
+    "title": "代码重构方法",
+    "author": "张星辰",
+    "category": "软件工程",
+    "cover_name": "9b91311dcdb838d39665cb3124d25210.jpg",
+    "bytes": 25971
+  },
+  {
+    "id": 185,
+    "title": "运筹学基础",
+    "author": "李星辰",
+    "category": "数学与统计",
+    "cover_name": "acc4c1723906121da8b3a898488372ab.jpg",
+    "bytes": 25053
+  },
+  {
+    "id": 186,
+    "title": "宇宙探索读本",
+    "author": "王星辰",
+    "category": "物理与天文",
+    "cover_name": "f105e102ce878e2a23de8c497987570a.jpg",
+    "bytes": 25273
+  },
+  {
+    "id": 187,
+    "title": "新能源材料概论",
+    "author": "刘星辰",
+    "category": "化学与材料",
+    "cover_name": "81f609a263a5df1c2b223b7852a8bb69.jpg",
+    "bytes": 29971
+  },
+  {
+    "id": 188,
+    "title": "生物多样性保护",
+    "author": "吴星辰",
+    "category": "生命与环境",
+    "cover_name": "e8f4224942ca0cc9597761ed6ad3b924.jpg",
+    "bytes": 27971
+  },
+  {
+    "id": 189,
+    "title": "当代文学观察",
+    "author": "赵星辰",
+    "category": "中国文学",
+    "cover_name": "e7a4085c4b3b92c425f8be619564c804.jpg",
+    "bytes": 25490
+  },
+  {
+    "id": 190,
+    "title": "经典作品研读",
+    "author": "周星辰",
+    "category": "世界文学",
+    "cover_name": "00b6d2ee06d22a2e14c1afd37adfa59a.jpg",
+    "bytes": 25864
+  },
+  {
+    "id": 191,
+    "title": "历史研究方法",
+    "author": "徐星辰",
+    "category": "历史与文化",
+    "cover_name": "f1a31e1656771ec96beeda71a39b3703.jpg",
+    "bytes": 26205
+  },
+  {
+    "id": 192,
+    "title": "社会心理学案例",
+    "author": "孙星辰",
+    "category": "哲学与心理",
+    "cover_name": "1be63a4fed948f3e6310b4e1b7280e91.jpg",
+    "bytes": 27084
+  },
+  {
+    "id": 193,
+    "title": "家庭理财常识",
+    "author": "胡星辰",
+    "category": "经济与金融",
+    "cover_name": "96c6a743b9fd0732a29a9fc35bd14885.jpg",
+    "bytes": 26221
+  },
+  {
+    "id": 194,
+    "title": "信息资源管理",
+    "author": "朱星辰",
+    "category": "管理与公共服务",
+    "cover_name": "9771248ada32d4259426f23270f372ba.jpg",
+    "bytes": 27236
+  },
+  {
+    "id": 195,
+    "title": "法语入门讲义",
+    "author": "高星辰",
+    "category": "外语学习",
+    "cover_name": "3a741403036214a209a4acca48002352.jpg",
+    "bytes": 26059
+  },
+  {
+    "id": 196,
+    "title": "书法入门",
+    "author": "梁星辰",
+    "category": "艺术与体育",
+    "cover_name": "294d61ed43824ed00f06d024e8f7b10b.jpg",
+    "bytes": 21618
+  },
+  {
+    "id": 197,
+    "title": "阅读与表达",
+    "author": "何星辰",
+    "category": "综合科普",
+    "cover_name": "55e8c720c33e3177d3a102a637c0666b.jpg",
+    "bytes": 22551
+  },
+  {
+    "id": 198,
+    "title": "经典教材导读",
+    "author": "郭星辰",
+    "category": "旧版文献",
+    "cover_name": "69766e06617f5a209fed8a055026f370.jpg",
+    "bytes": 25134
+  },
+  {
+    "id": 199,
+    "title": "Web项目工程实践",
+    "author": "马星辰",
+    "category": "Java与Web开发",
+    "cover_name": "19b852fdff390569232ebc2e86b9cf9d.jpg",
+    "bytes": 29083
+  },
+  {
+    "id": 200,
+    "title": "数据库课程设计",
+    "author": "罗星辰",
+    "category": "数据库与数据管理",
+    "cover_name": "8b518ded091e23925fa7f869297a4ed3.jpg",
+    "bytes": 31137
+  },
+  {
+    "id": 201,
+    "title": "高级数据结构",
+    "author": "郑星辰",
+    "category": "算法与数据结构",
+    "cover_name": "de14f64bf010c5cf1d098377e0a8955f.jpg",
+    "bytes": 27556
+  },
+  {
+    "id": 202,
+    "title": "网络系统工程",
+    "author": "谢星辰",
+    "category": "计算机网络",
+    "cover_name": "4efc8cfa3818d57d5731c408d35d9603.jpg",
+    "bytes": 25866
+  },
+  {
+    "id": 203,
+    "title": "操作系统实验",
+    "author": "宋星辰",
+    "category": "操作系统与Linux",
+    "cover_name": "ee9617deeaa5e977176d0e4e7f0190df.jpg",
+    "bytes": 28215
+  },
+  {
+    "id": 204,
+    "title": "前端性能优化",
+    "author": "唐星辰",
+    "category": "前端与交互设计",
+    "cover_name": "4feb59766cda475befa2295129580553.jpg",
+    "bytes": 28669
+  },
+  {
+    "id": 205,
+    "title": "科学计算基础",
+    "author": "许星辰",
+    "category": "Python与人工智能",
+    "cover_name": "f5c975401485ee84cce990e284f6d427.jpg",
+    "bytes": 26773
+  },
+  {
+    "id": 206,
+    "title": "团队协作工程",
+    "author": "邓星辰",
+    "category": "软件工程",
+    "cover_name": "e99d025399d2f68f85da22be9bd5aa6d.jpg",
+    "bytes": 25032
+  },
+  {
+    "id": 207,
+    "title": "统计推断导论",
+    "author": "冯星辰",
+    "category": "数学与统计",
+    "cover_name": "fff16e130efe142f3fb87fcc6d560176.jpg",
+    "bytes": 27282
+  },
+  {
+    "id": 208,
+    "title": "物理与日常生活",
+    "author": "韩星辰",
+    "category": "物理与天文",
+    "cover_name": "a42d1020666c88ef5ba79ab193ef936e.jpg",
+    "bytes": 26422
+  },
+  {
+    "id": 209,
+    "title": "生活中的化学",
+    "author": "曹星辰",
+    "category": "化学与材料",
+    "cover_name": "b074a72319294b9504790597279c79d2.jpg",
+    "bytes": 25352
+  },
+  {
+    "id": 210,
+    "title": "健康与生命",
+    "author": "曾星辰",
+    "category": "生命与环境",
+    "cover_name": "b3084c0d49b60c115e4160dd80cb16ae.jpg",
+    "bytes": 23904
+  },
+  {
+    "id": 211,
+    "title": "校园文学作品选",
+    "author": "陈安然",
+    "category": "中国文学",
+    "cover_name": "f31f0b8423860b060c19079c25e50b4b.jpg",
+    "bytes": 27381
+  },
+  {
+    "id": 212,
+    "title": "现代文学思潮",
+    "author": "林安然",
+    "category": "世界文学",
+    "cover_name": "c34848ab7c394d61f496bc154009257f.jpg",
+    "bytes": 26290
+  },
+  {
+    "id": 213,
+    "title": "城市文化记忆",
+    "author": "黄安然",
+    "category": "历史与文化",
+    "cover_name": "b70a68845c05ae207178418ffe44f316.jpg",
+    "bytes": 26150
+  },
+  {
+    "id": 214,
+    "title": "情绪与自我管理",
+    "author": "张安然",
+    "category": "哲学与心理",
+    "cover_name": "cfeb217da47825ac7c66125c268e8c16.jpg",
+    "bytes": 27261
+  },
+  {
+    "id": 215,
+    "title": "数字经济概论",
+    "author": "李安然",
+    "category": "经济与金融",
+    "cover_name": "bf89b6f2ffd01e2eb7b0b5982e21871b.jpg",
+    "bytes": 27332
+  },
+  {
+    "id": 216,
+    "title": "公共沟通方法",
+    "author": "王安然",
+    "category": "管理与公共服务",
+    "cover_name": "542860793a36372578e2404daf3c49b9.jpg",
+    "bytes": 27499
+  },
+  {
+    "id": 217,
+    "title": "科技英语阅读",
+    "author": "刘安然",
+    "category": "外语学习",
+    "cover_name": "d7a3e933a628b89cec52aaaea9b2e2ad.jpg",
+    "bytes": 27898
+  },
+  {
+    "id": 218,
+    "title": "视觉文化赏析",
+    "author": "吴安然",
+    "category": "艺术与体育",
+    "cover_name": "9e137ec2f0b6f0ae2eeb11ff72cbf451.jpg",
+    "bytes": 26406
+  },
+  {
+    "id": 219,
+    "title": "跨学科学习方法",
+    "author": "赵安然",
+    "category": "综合科普",
+    "cover_name": "6586dee45dce91c96e8267b304cf8c8d.jpg",
+    "bytes": 25781
+  },
+  {
+    "id": 220,
+    "title": "馆藏版本研究",
+    "author": "周安然",
+    "category": "旧版文献",
+    "cover_name": "1c381d3b8380600bfe76458d2e396c91.jpg",
+    "bytes": 24746
+  },
+  {
+    "id": 221,
+    "title": "Java语言基础（案例与实训版）",
+    "author": "徐安然",
+    "category": "Java与Web开发",
+    "cover_name": "b1d6c34377f85f05e5cf8ea96512e6ac.jpg",
+    "bytes": 37665
+  },
+  {
+    "id": 222,
+    "title": "关系数据库基础（案例与实训版）",
+    "author": "孙安然",
+    "category": "数据库与数据管理",
+    "cover_name": "5bd53d702783a2b6c0a94d74c2759560.jpg",
+    "bytes": 42162
+  },
+  {
+    "id": 223,
+    "title": "数据结构基础（案例与实训版）",
+    "author": "胡安然",
+    "category": "算法与数据结构",
+    "cover_name": "2e5b3158eeb33eea6496cc31bc2250f6.jpg",
+    "bytes": 37301
+  },
+  {
+    "id": 224,
+    "title": "计算机网络基础（案例与实训版）",
+    "author": "朱安然",
+    "category": "计算机网络",
+    "cover_name": "d632ccfdd7ad0b03047e1fd407ba8c00.jpg",
+    "bytes": 37001
+  },
+  {
+    "id": 225,
+    "title": "操作系统原理（案例与实训版）",
+    "author": "高安然",
+    "category": "操作系统与Linux",
+    "cover_name": "cc584988139bd9029859eea89d491d2e.jpg",
+    "bytes": 38082
+  },
+  {
+    "id": 226,
+    "title": "HTML与CSS基础（案例与实训版）",
+    "author": "梁安然",
+    "category": "前端与交互设计",
+    "cover_name": "1c1d5e3ee45767777cd27e8963e24079.jpg",
+    "bytes": 38146
+  },
+  {
+    "id": 227,
+    "title": "Python程序设计（案例与实训版）",
+    "author": "何安然",
+    "category": "Python与人工智能",
+    "cover_name": "1eaf41af448573aa866041a7a0252dd0.jpg",
+    "bytes": 38053
+  },
+  {
+    "id": 228,
+    "title": "软件工程导论（案例与实训版）",
+    "author": "郭安然",
+    "category": "软件工程",
+    "cover_name": "46e246cfb78061fd280414de847a56d4.jpg",
+    "bytes": 35612
+  },
+  {
+    "id": 229,
+    "title": "高等数学基础（案例与实训版）",
+    "author": "马安然",
+    "category": "数学与统计",
+    "cover_name": "659ee072daa1763cc72a6f48407a128a.jpg",
+    "bytes": 37548
+  },
+  {
+    "id": 230,
+    "title": "大学物理导论（案例与实训版）",
+    "author": "罗安然",
+    "category": "物理与天文",
+    "cover_name": "d377cb734b162cf43e4ac5b955c07bdf.jpg",
+    "bytes": 35194
+  },
+  {
+    "id": 231,
+    "title": "普通化学（案例与实训版）",
+    "author": "郑安然",
+    "category": "化学与材料",
+    "cover_name": "c7505d1c550c96bc74e8272f8c244067.jpg",
+    "bytes": 27268
+  },
+  {
+    "id": 232,
+    "title": "普通生物学（案例与实训版）",
+    "author": "谢安然",
+    "category": "生命与环境",
+    "cover_name": "e71cb53f67e8d47ce10f8cfcf457e6ac.jpg",
+    "bytes": 34555
+  },
+  {
+    "id": 233,
+    "title": "中国文学导读（案例与实训版）",
+    "author": "宋安然",
+    "category": "中国文学",
+    "cover_name": "05d7f275ab74b33e3e28bce76d13cce2.jpg",
+    "bytes": 35057
+  },
+  {
+    "id": 234,
+    "title": "世界文学概论（案例与实训版）",
+    "author": "唐安然",
+    "category": "世界文学",
+    "cover_name": "0ea6f8d04b4a49c5efca7ceea24bc77f.jpg",
+    "bytes": 35916
+  },
+  {
+    "id": 235,
+    "title": "中国通史读本（案例与实训版）",
+    "author": "许安然",
+    "category": "历史与文化",
+    "cover_name": "cb1fe2411265b68d0e0cd9d6fc6e6747.jpg",
+    "bytes": 36133
+  },
+  {
+    "id": 236,
+    "title": "哲学导论（案例与实训版）",
+    "author": "邓安然",
+    "category": "哲学与心理",
+    "cover_name": "6cbc861fae5d3adb2267db653f3973cb.jpg",
+    "bytes": 26027
+  },
+  {
+    "id": 237,
+    "title": "经济学原理（案例与实训版）",
+    "author": "冯安然",
+    "category": "经济与金融",
+    "cover_name": "307d0e7d6da037bb828dfcad2aa9ac46.jpg",
+    "bytes": 34569
+  },
+  {
+    "id": 238,
+    "title": "管理学基础（案例与实训版）",
+    "author": "韩安然",
+    "category": "管理与公共服务",
+    "cover_name": "245117fe6df0d78daae2913e94008dee.jpg",
+    "bytes": 35373
+  },
+  {
+    "id": 239,
+    "title": "大学英语阅读（案例与实训版）",
+    "author": "曹安然",
+    "category": "外语学习",
+    "cover_name": "0426c3b97e876da4678a2fb2cc07cb54.jpg",
+    "bytes": 37833
+  },
+  {
+    "id": 240,
+    "title": "艺术概论（案例与实训版）",
+    "author": "曾安然",
+    "category": "艺术与体育",
+    "cover_name": "78e679fcf4be28e36485df9686bd2fbc.jpg",
+    "bytes": 26640
+  },
+  {
+    "id": 241,
+    "title": "科学阅读方法（案例与实训版）",
+    "author": "陈景行",
+    "category": "综合科普",
+    "cover_name": "dc956c241fd68b11bc2661ec1ceedb03.jpg",
+    "bytes": 34144
+  },
+  {
+    "id": 242,
+    "title": "馆藏整理手册（案例与实训版）",
+    "author": "林景行",
+    "category": "旧版文献",
+    "cover_name": "2a4ccc447744dd1367784c85f7b3cc76.jpg",
+    "bytes": 33756
+  },
+  {
+    "id": 243,
+    "title": "Java Web程序设计（案例与实训版）",
+    "author": "黄景行",
+    "category": "Java与Web开发",
+    "cover_name": "b3b0ec93d69d94a307187e259dc6afa0.jpg",
+    "bytes": 37586
+  },
+  {
+    "id": 244,
+    "title": "MySQL数据库应用（案例与实训版）",
+    "author": "张景行",
+    "category": "数据库与数据管理",
+    "cover_name": "664a1a797ad78a1a7b65115f3dad9d0a.jpg",
+    "bytes": 39925
+  },
+  {
+    "id": 245,
+    "title": "算法设计与分析（案例与实训版）",
+    "author": "李景行",
+    "category": "算法与数据结构",
+    "cover_name": "04649b9ac9f8ae3d7ecdc5005de8195e.jpg",
+    "bytes": 36813
+  },
+  {
+    "id": 246,
+    "title": "TCP/IP协议分析（案例与实训版）",
+    "author": "王景行",
+    "category": "计算机网络",
+    "cover_name": "48600617e4c42dcc0943fff568c3841d.jpg",
+    "bytes": 34891
+  },
+  {
+    "id": 247,
+    "title": "Linux系统管理（案例与实训版）",
+    "author": "刘景行",
+    "category": "操作系统与Linux",
+    "cover_name": "6bc4eb9e18d8e8bebd8b6d5b9e8efc5b.jpg",
+    "bytes": 37025
+  },
+  {
+    "id": 248,
+    "title": "JavaScript程序设计（案例与实训版）",
+    "author": "吴景行",
+    "category": "前端与交互设计",
+    "cover_name": "4da225a848ab65c94271be6e3e9d2382.jpg",
+    "bytes": 37761
+  },
+  {
+    "id": 249,
+    "title": "机器学习基础（案例与实训版）",
+    "author": "赵景行",
+    "category": "Python与人工智能",
+    "cover_name": "f6aec2f5b5e6498b3fe3500ce02c8bc6.jpg",
+    "bytes": 37260
+  },
+  {
+    "id": 250,
+    "title": "软件需求分析（案例与实训版）",
+    "author": "周景行",
+    "category": "软件工程",
+    "cover_name": "1575281b1be24d6547cc189982f3e637.jpg",
+    "bytes": 36565
+  },
+  {
+    "id": 251,
+    "title": "线性代数应用（案例与实训版）",
+    "author": "徐景行",
+    "category": "数学与统计",
+    "cover_name": "b0ed8fab6b114e78d4946893ad2567eb.jpg",
+    "bytes": 37686
+  },
+  {
+    "id": 252,
+    "title": "力学基础（案例与实训版）",
+    "author": "孙景行",
+    "category": "物理与天文",
+    "cover_name": "bbbd9c7b4ad29861a31ab55dac9cdf9d.jpg",
+    "bytes": 25538
+  },
+  {
+    "id": 253,
+    "title": "有机化学基础（案例与实训版）",
+    "author": "胡景行",
+    "category": "化学与材料",
+    "cover_name": "9305983907930424355789169ebb05e4.jpg",
+    "bytes": 36836
+  },
+  {
+    "id": 254,
+    "title": "生态学导论（案例与实训版）",
+    "author": "朱景行",
+    "category": "生命与环境",
+    "cover_name": "55f777ac6a2c431f4a7d5556857740e0.jpg",
+    "bytes": 34059
+  },
+  {
+    "id": 255,
+    "title": "古典诗词赏读（案例与实训版）",
+    "author": "高景行",
+    "category": "中国文学",
+    "cover_name": "e746a353123f72a29b284c4e38080de6.jpg",
+    "bytes": 35580
+  },
+  {
+    "id": 256,
+    "title": "欧洲小说导读（案例与实训版）",
+    "author": "梁景行",
+    "category": "世界文学",
+    "cover_name": "4688ce0602c7800e06fdea3e647fcab9.jpg",
+    "bytes": 36001
+  },
+  {
+    "id": 257,
+    "title": "世界历史概览（案例与实训版）",
+    "author": "何景行",
+    "category": "历史与文化",
+    "cover_name": "c07dd9c5a0075499b252c789b2aae2f7.jpg",
+    "bytes": 36423
+  },
+  {
+    "id": 258,
+    "title": "逻辑学基础（案例与实训版）",
+    "author": "郭景行",
+    "category": "哲学与心理",
+    "cover_name": "7540fe0795f250f3dd78a7f9a98c9879.jpg",
+    "bytes": 34046
+  },
+  {
+    "id": 259,
+    "title": "宏观经济学入门（案例与实训版）",
+    "author": "马景行",
+    "category": "经济与金融",
+    "cover_name": "23bfd38c87f61fca662a3996aa08bbee.jpg",
+    "bytes": 36808
+  },
+  {
+    "id": 260,
+    "title": "组织行为学（案例与实训版）",
+    "author": "罗景行",
+    "category": "管理与公共服务",
+    "cover_name": "205ede75bdac63697723b0e4529595ca.jpg",
+    "bytes": 35004
+  },
+  {
+    "id": 261,
+    "title": "英语写作训练（案例与实训版）",
+    "author": "郑景行",
+    "category": "外语学习",
+    "cover_name": "c0da8657b6aae2b0dd8a8a0727536f17.jpg",
+    "bytes": 37444
+  },
+  {
+    "id": 262,
+    "title": "美术鉴赏基础（案例与实训版）",
+    "author": "谢景行",
+    "category": "艺术与体育",
+    "cover_name": "51fb51a680a8eea69ce2b93fae6aa052.jpg",
+    "bytes": 36461
+  },
+  {
+    "id": 263,
+    "title": "技术与社会（案例与实训版）",
+    "author": "宋景行",
+    "category": "综合科普",
+    "cover_name": "8af203c1062c89937a68605b0e0c5c8a.jpg",
+    "bytes": 31739
+  },
+  {
+    "id": 264,
+    "title": "历史期刊选编（案例与实训版）",
+    "author": "唐景行",
+    "category": "旧版文献",
+    "cover_name": "02814e11aa19f01a4936d1283b97bb14.jpg",
+    "bytes": 33066
+  },
+  {
+    "id": 265,
+    "title": "Servlet与JSP实战（案例与实训版）",
+    "author": "许景行",
+    "category": "Java与Web开发",
+    "cover_name": "25889c7193218daefa39c51e7792e109.jpg",
+    "bytes": 39145
+  },
+  {
+    "id": 266,
+    "title": "SQL查询与优化（案例与实训版）",
+    "author": "邓景行",
+    "category": "数据库与数据管理",
+    "cover_name": "78e99ed1f2bf54111f97cb7529a0d5a3.jpg",
+    "bytes": 39514
+  },
+  {
+    "id": 267,
+    "title": "图论算法入门（案例与实训版）",
+    "author": "冯景行",
+    "category": "算法与数据结构",
+    "cover_name": "991dcf9ff5ee882c72cb12c81a208f1b.jpg",
+    "bytes": 35866
+  },
+  {
+    "id": 268,
+    "title": "网络编程实践（案例与实训版）",
+    "author": "韩景行",
+    "category": "计算机网络",
+    "cover_name": "aedca70f83c7cc103c9776586f8a06d4.jpg",
+    "bytes": 36341
+  },
+  {
+    "id": 269,
+    "title": "Shell脚本编程（案例与实训版）",
+    "author": "曹景行",
+    "category": "操作系统与Linux",
+    "cover_name": "5a88b3ca292ce740ac591b74aad53490.jpg",
+    "bytes": 37000
+  },
+  {
+    "id": 270,
+    "title": "响应式页面设计（案例与实训版）",
+    "author": "曾景行",
+    "category": "前端与交互设计",
+    "cover_name": "5bffc11a99b0ba7c600b8b8542bc9a1a.jpg",
+    "bytes": 39816
+  },
+  {
+    "id": 271,
+    "title": "人工智能导论（案例与实训版）",
+    "author": "陈沐阳",
+    "category": "Python与人工智能",
+    "cover_name": "84cf00a931a7bc49c887ba23c29f6207.jpg",
+    "bytes": 36203
+  },
+  {
+    "id": 272,
+    "title": "系统架构设计（案例与实训版）",
+    "author": "林沐阳",
+    "category": "软件工程",
+    "cover_name": "d607d2c7f11612ac829682b20cd3f69b.jpg",
+    "bytes": 36706
+  },
+  {
+    "id": 273,
+    "title": "概率论入门（案例与实训版）",
+    "author": "黄沐阳",
+    "category": "数学与统计",
+    "cover_name": "d3fa06e425d037e9fac781c455f5eeb4.jpg",
+    "bytes": 35061
+  },
+  {
+    "id": 274,
+    "title": "电磁学入门（案例与实训版）",
+    "author": "张沐阳",
+    "category": "物理与天文",
+    "cover_name": "01d563356f968a7a07bcf9539f2c1ace.jpg",
+    "bytes": 32586
+  },
+  {
+    "id": 275,
+    "title": "无机化学实验（案例与实训版）",
+    "author": "李沐阳",
+    "category": "化学与材料",
+    "cover_name": "afd82e9b0de2d2d482c20ac09ae2781b.jpg",
+    "bytes": 37182
+  },
+  {
+    "id": 276,
+    "title": "遗传学基础（案例与实训版）",
+    "author": "王沐阳",
+    "category": "生命与环境",
+    "cover_name": "3b0fa2deb70430d5b29a9e66d5f2a2a0.jpg",
+    "bytes": 34731
+  },
+  {
+    "id": 277,
+    "title": "现代散文选读（案例与实训版）",
+    "author": "刘沐阳",
+    "category": "中国文学",
+    "cover_name": "67ee7958d08368b5be7331ab3b6751e2.jpg",
+    "bytes": 36485
+  },
+  {
+    "id": 278,
+    "title": "外国诗歌赏读（案例与实训版）",
+    "author": "吴沐阳",
+    "category": "世界文学",
+    "cover_name": "9ff80f12759a5f042a9ea0f161ad885b.jpg",
+    "bytes": 36155
+  },
+  {
+    "id": 279,
+    "title": "地方文化研究（案例与实训版）",
+    "author": "赵沐阳",
+    "category": "历史与文化",
+    "cover_name": "1314c5062d804f0bdbb3f2fade800ccf.jpg",
+    "bytes": 36113
+  },
+  {
+    "id": 280,
+    "title": "伦理学通识（案例与实训版）",
+    "author": "周沐阳",
+    "category": "哲学与心理",
+    "cover_name": "f1e1af3a7d4330782dedca40c03242c3.jpg",
+    "bytes": 33993
+  },
+  {
+    "id": 281,
+    "title": "微观经济学案例（案例与实训版）",
+    "author": "徐沐阳",
+    "category": "经济与金融",
+    "cover_name": "eed0eb20d6486e79aacd56dd0332ed67.jpg",
+    "bytes": 38528
+  },
+  {
+    "id": 282,
+    "title": "公共管理导论（案例与实训版）",
+    "author": "孙沐阳",
+    "category": "管理与公共服务",
+    "cover_name": "333f196476890b4e11cacff60ec0c482.jpg",
+    "bytes": 37304
+  },
+  {
+    "id": 283,
+    "title": "学术英语基础（案例与实训版）",
+    "author": "胡沐阳",
+    "category": "外语学习",
+    "cover_name": "d3a194d9a41297185072f1425cf2bde6.jpg",
+    "bytes": 37689
+  },
+  {
+    "id": 284,
+    "title": "音乐欣赏（案例与实训版）",
+    "author": "朱沐阳",
+    "category": "艺术与体育",
+    "cover_name": "e63143c3b57ebfac7840c14b9057c996.jpg",
+    "bytes": 26477
+  },
+  {
+    "id": 285,
+    "title": "信息素养基础（案例与实训版）",
+    "author": "高沐阳",
+    "category": "综合科普",
+    "cover_name": "54df2b05801d30d4f981879fe94a52cb.jpg",
+    "bytes": 33967
+  },
+  {
+    "id": 286,
+    "title": "旧版技术读本（案例与实训版）",
+    "author": "梁沐阳",
+    "category": "旧版文献",
+    "cover_name": "9a4c8280d6832284000267f843dedfba.jpg",
+    "bytes": 33089
+  },
+  {
+    "id": 287,
+    "title": "Java面向对象设计（案例与实训版）",
+    "author": "何沐阳",
+    "category": "Java与Web开发",
+    "cover_name": "d9212e67d38926cfd048b221166f37b2.jpg",
+    "bytes": 40538
+  },
+  {
+    "id": 288,
+    "title": "数据库设计方法（案例与实训版）",
+    "author": "郭沐阳",
+    "category": "数据库与数据管理",
+    "cover_name": "6239f43df37444807af26ce575ee725d.jpg",
+    "bytes": 41675
+  },
+  {
+    "id": 289,
+    "title": "程序设计竞赛训练（案例与实训版）",
+    "author": "马沐阳",
+    "category": "算法与数据结构",
+    "cover_name": "c8b08b697f32725da8795d30371d56e6.jpg",
+    "bytes": 39570
+  },
+  {
+    "id": 290,
+    "title": "网络安全基础（案例与实训版）",
+    "author": "罗沐阳",
+    "category": "计算机网络",
+    "cover_name": "d214b82ab7176bcf702c78b964f23f31.jpg",
+    "bytes": 35754
+  },
+  {
+    "id": 291,
+    "title": "进程与线程实践（案例与实训版）",
+    "author": "郑沐阳",
+    "category": "操作系统与Linux",
+    "cover_name": "af76b2346fb4a9443f2d197a8a75e881.jpg",
+    "bytes": 39821
+  },
+  {
+    "id": 292,
+    "title": "浏览器工作原理（案例与实训版）",
+    "author": "谢沐阳",
+    "category": "前端与交互设计",
+    "cover_name": "a19d4b526718f981d2bd8edab8c56461.jpg",
+    "bytes": 40305
+  },
+  {
+    "id": 293,
+    "title": "数据分析实践（案例与实训版）",
+    "author": "宋沐阳",
+    "category": "Python与人工智能",
+    "cover_name": "676f05dbe5d42aac271c82d3bc4d13d8.jpg",
+    "bytes": 38378
+  },
+  {
+    "id": 294,
+    "title": "软件测试技术（案例与实训版）",
+    "author": "唐沐阳",
+    "category": "软件工程",
+    "cover_name": "858562bceeb5aa3cfa60582b6d8b94cf.jpg",
+    "bytes": 36660
+  },
+  {
+    "id": 295,
+    "title": "数理统计实践（案例与实训版）",
+    "author": "许沐阳",
+    "category": "数学与统计",
+    "cover_name": "1b1f6e208adc2da2c40a23af4bbec350.jpg",
+    "bytes": 38126
+  },
+  {
+    "id": 296,
+    "title": "光学实验（案例与实训版）",
+    "author": "邓沐阳",
+    "category": "物理与天文",
+    "cover_name": "162f7242bbf0420dc237b2852b95dbe8.jpg",
+    "bytes": 26069
+  },
+  {
+    "id": 297,
+    "title": "分析化学方法（案例与实训版）",
+    "author": "冯沐阳",
+    "category": "化学与材料",
+    "cover_name": "3528013739cb21cc40a7f6fbc9eca4f3.jpg",
+    "bytes": 36926
+  },
+  {
+    "id": 298,
+    "title": "生命科学通识（案例与实训版）",
+    "author": "韩沐阳",
+    "category": "生命与环境",
+    "cover_name": "37838341e851a5a2b8d9055d7c532ef4.jpg",
+    "bytes": 36002
+  },
+  {
+    "id": 299,
+    "title": "小说阅读方法（案例与实训版）",
+    "author": "曹沐阳",
+    "category": "中国文学",
+    "cover_name": "e8db3644b0d45e767f50b343ba12e471.jpg",
+    "bytes": 35748
+  },
+  {
+    "id": 300,
+    "title": "戏剧阅读基础（案例与实训版）",
+    "author": "曾沐阳",
+    "category": "世界文学",
+    "cover_name": "ee43a41baa2bed2152d74264cc78ff39.jpg",
+    "bytes": 36460
+  },
+  {
+    "id": 301,
+    "title": "历史文献阅读（案例与实训版）",
+    "author": "陈知夏",
+    "category": "历史与文化",
+    "cover_name": "86ee2e1c484171312b1e3d1126a8a1c2.jpg",
+    "bytes": 36649
+  },
+  {
+    "id": 302,
+    "title": "心理学入门（案例与实训版）",
+    "author": "林知夏",
+    "category": "哲学与心理",
+    "cover_name": "4a3902f373e60c04aa55f91752279350.jpg",
+    "bytes": 32383
+  },
+  {
+    "id": 303,
+    "title": "金融学基础（案例与实训版）",
+    "author": "黄知夏",
+    "category": "经济与金融",
+    "cover_name": "c57cf2f3e4eafc82d21eae063355b9c4.jpg",
+    "bytes": 34252
+  },
+  {
+    "id": 304,
+    "title": "人力资源管理（案例与实训版）",
+    "author": "张知夏",
+    "category": "管理与公共服务",
+    "cover_name": "ba19ee6bf3a4b52742c393c2932855cc.jpg",
+    "bytes": 36690
+  },
+  {
+    "id": 305,
+    "title": "英语听说实践（案例与实训版）",
+    "author": "李知夏",
+    "category": "外语学习",
+    "cover_name": "3c1c25866af63b67e1a478e826c6829b.jpg",
+    "bytes": 38044
+  },
+  {
+    "id": 306,
+    "title": "摄影构图方法（案例与实训版）",
+    "author": "王知夏",
+    "category": "艺术与体育",
+    "cover_name": "4cba7ab3035dc099b32a361547ad8083.jpg",
+    "bytes": 36671
+  },
+  {
+    "id": 307,
+    "title": "图书馆利用指南（案例与实训版）",
+    "author": "刘知夏",
+    "category": "综合科普",
+    "cover_name": "ad7d36d7aa44fc0f106725b83b013320.jpg",
+    "bytes": 35498
+  },
+  {
+    "id": 308,
+    "title": "文献修复基础（案例与实训版）",
+    "author": "吴知夏",
+    "category": "旧版文献",
+    "cover_name": "c848667ec8b079c0ee2c39f8005e0bca.jpg",
+    "bytes": 33344
+  },
+  {
+    "id": 309,
+    "title": "Web应用安全入门（案例与实训版）",
+    "author": "赵知夏",
+    "category": "Java与Web开发",
+    "cover_name": "c0b23df731bc95b4dea4973c2eb149e7.jpg",
+    "bytes": 39004
+  },
+  {
+    "id": 310,
+    "title": "事务与并发控制（案例与实训版）",
+    "author": "周知夏",
+    "category": "数据库与数据管理",
+    "cover_name": "f3eaa64723922becf7e058216f77470e.jpg",
+    "bytes": 41122
+  },
+  {
+    "id": 311,
+    "title": "动态规划方法（案例与实训版）",
+    "author": "徐知夏",
+    "category": "算法与数据结构",
+    "cover_name": "adb5e3fab1b2cff49ea303b0d968b337.jpg",
+    "bytes": 36647
+  },
+  {
+    "id": 312,
+    "title": "局域网建设与维护（案例与实训版）",
+    "author": "孙知夏",
+    "category": "计算机网络",
+    "cover_name": "396549c1d20d0eaf112797df5c9f916e.jpg",
+    "bytes": 38269
+  },
+  {
+    "id": 313,
+    "title": "文件系统原理（案例与实训版）",
+    "author": "胡知夏",
+    "category": "操作系统与Linux",
+    "cover_name": "84e58b5c4b84d51472899351495c8f3f.jpg",
+    "bytes": 37593
+  },
+  {
+    "id": 314,
+    "title": "前端工程实践（案例与实训版）",
+    "author": "朱知夏",
+    "category": "前端与交互设计",
+    "cover_name": "d5047a835459c8841170c923782c509d.jpg",
+    "bytes": 38280
+  },
+  {
+    "id": 315,
+    "title": "自然语言处理入门（案例与实训版）",
+    "author": "高知夏",
+    "category": "Python与人工智能",
+    "cover_name": "2c063039a9386ff38e84b84e4852d24c.jpg",
+    "bytes": 39252
+  },
+  {
+    "id": 316,
+    "title": "面向对象分析（案例与实训版）",
+    "author": "梁知夏",
+    "category": "软件工程",
+    "cover_name": "f4dded652691a729d5ebaf34cc83f468.jpg",
+    "bytes": 35823
+  },
+  {
+    "id": 317,
+    "title": "离散数学（案例与实训版）",
+    "author": "何知夏",
+    "category": "数学与统计",
+    "cover_name": "2b9fbec66a9a7828c6c68587c4dca390.jpg",
+    "bytes": 27590
+  },
+  {
+    "id": 318,
+    "title": "热学与统计物理（案例与实训版）",
+    "author": "郭知夏",
+    "category": "物理与天文",
+    "cover_name": "1b4ce7161d30adb084e8f2417f4ce1da.jpg",
+    "bytes": 36825
+  },
+  {
+    "id": 319,
+    "title": "材料科学导论（案例与实训版）",
+    "author": "马知夏",
+    "category": "化学与材料",
+    "cover_name": "755fcaa57b82f277887394de293fd42b.jpg",
+    "bytes": 37000
+  },
+  {
+    "id": 320,
+    "title": "环境保护概论（案例与实训版）",
+    "author": "罗知夏",
+    "category": "生命与环境",
+    "cover_name": "2c80e6d487c35f9d25696a29f78e717a.jpg",
+    "bytes": 36586
+  },
+  {
+    "id": 321,
+    "title": "唐诗文化讲义（案例与实训版）",
+    "author": "郑知夏",
+    "category": "中国文学",
+    "cover_name": "96c75ea470e98ddbcaa919ef9a94ba47.jpg",
+    "bytes": 35622
+  },
+  {
+    "id": 322,
+    "title": "比较文学入门（案例与实训版）",
+    "author": "谢知夏",
+    "category": "世界文学",
+    "cover_name": "1b5478c92adb07a3c0497034c8a65391.jpg",
+    "bytes": 34953
+  },
+  {
+    "id": 323,
+    "title": "考古学通识（案例与实训版）",
+    "author": "宋知夏",
+    "category": "历史与文化",
+    "cover_name": "5885eb2ae6a1acccc2651f0940d68ba3.jpg",
+    "bytes": 34107
+  },
+  {
+    "id": 324,
+    "title": "认知心理学（案例与实训版）",
+    "author": "唐知夏",
+    "category": "哲学与心理",
+    "cover_name": "ee29ba4adbdbbe05916f815e323b374c.jpg",
+    "bytes": 33250
+  },
+  {
+    "id": 325,
+    "title": "会计学通识（案例与实训版）",
+    "author": "许知夏",
+    "category": "经济与金融",
+    "cover_name": "c9e2e4c40aae691867ef712fe22afd59.jpg",
+    "bytes": 33762
+  },
+  {
+    "id": 326,
+    "title": "市场营销案例（案例与实训版）",
+    "author": "邓知夏",
+    "category": "管理与公共服务",
+    "cover_name": "04d67ca574e05acd48321454c5516a05.jpg",
+    "bytes": 37315
+  },
+  {
+    "id": 327,
+    "title": "翻译方法入门（案例与实训版）",
+    "author": "冯知夏",
+    "category": "外语学习",
+    "cover_name": "ceb5828e8b39165e9c05f1f18f6502cb.jpg",
+    "bytes": 37357
+  },
+  {
+    "id": 328,
+    "title": "设计史导读（案例与实训版）",
+    "author": "韩知夏",
+    "category": "艺术与体育",
+    "cover_name": "01432a5a234ddf32be698d4d81aabcab.jpg",
+    "bytes": 34130
+  },
+  {
+    "id": 329,
+    "title": "学术规范入门（案例与实训版）",
+    "author": "曹知夏",
+    "category": "综合科普",
+    "cover_name": "e01776a8c5386835a5a7b4323e814795.jpg",
+    "bytes": 33017
+  },
+  {
+    "id": 330,
+    "title": "地方资料汇编（案例与实训版）",
+    "author": "曾知夏",
+    "category": "旧版文献",
+    "cover_name": "2e3197798979d469349227b3d26c720a.jpg",
+    "bytes": 33099
+  },
+  {
+    "id": 331,
+    "title": "JDBC数据访问技术（案例与实训版）",
+    "author": "陈若溪",
+    "category": "Java与Web开发",
+    "cover_name": "b37639023c6f9f77b13256da5f1986d9.jpg",
+    "bytes": 38964
+  },
+  {
+    "id": 332,
+    "title": "数据建模实践（案例与实训版）",
+    "author": "林若溪",
+    "category": "数据库与数据管理",
+    "cover_name": "c20e82cef81e4ff5ffa98917716de52c.jpg",
+    "bytes": 41259
+  },
+  {
+    "id": 333,
+    "title": "算法复杂度分析（案例与实训版）",
+    "author": "黄若溪",
+    "category": "算法与数据结构",
+    "cover_name": "502c35b612c7569c2098949e244f2db9.jpg",
+    "bytes": 37956
+  },
+  {
+    "id": 334,
+    "title": "HTTP协议应用（案例与实训版）",
+    "author": "张若溪",
+    "category": "计算机网络",
+    "cover_name": "299cf222a0a30fb5078ef972fe8fd17c.jpg",
+    "bytes": 34416
+  },
+  {
+    "id": 335,
+    "title": "Linux网络服务（案例与实训版）",
+    "author": "李若溪",
+    "category": "操作系统与Linux",
+    "cover_name": "155d4dfe73a6f0688e9d1c750f8ef7de.jpg",
+    "bytes": 37308
+  },
+  {
+    "id": 336,
+    "title": "交互设计基础（案例与实训版）",
+    "author": "王若溪",
+    "category": "前端与交互设计",
+    "cover_name": "82605aed64da6315343442df7c4c7798.jpg",
+    "bytes": 38504
+  },
+  {
+    "id": 337,
+    "title": "计算机视觉基础（案例与实训版）",
+    "author": "刘若溪",
+    "category": "Python与人工智能",
+    "cover_name": "0b9d94213cd78fb8419d4596a063e6a8.jpg",
+    "bytes": 39030
+  },
+  {
+    "id": 338,
+    "title": "项目管理实践（案例与实训版）",
+    "author": "吴若溪",
+    "category": "软件工程",
+    "cover_name": "ae239c7774ecb48e67d5f9fd97375026.jpg",
+    "bytes": 36084
+  },
+  {
+    "id": 339,
+    "title": "数学建模案例（案例与实训版）",
+    "author": "赵若溪",
+    "category": "数学与统计",
+    "cover_name": "5429623d5627acf1325705d42e7c28b0.jpg",
+    "bytes": 38610
+  },
+  {
+    "id": 340,
+    "title": "天文学通识（案例与实训版）",
+    "author": "周若溪",
+    "category": "物理与天文",
+    "cover_name": "ee9d655e5b56daa1d9c65844eebec98e.jpg",
+    "bytes": 33442
+  },
+  {
+    "id": 341,
+    "title": "高分子材料基础（案例与实训版）",
+    "author": "徐若溪",
+    "category": "化学与材料",
+    "cover_name": "29689ea626dd624471cd91fe68d3ecdb.jpg",
+    "bytes": 38099
+  },
+  {
+    "id": 342,
+    "title": "植物观察手册（案例与实训版）",
+    "author": "孙若溪",
+    "category": "生命与环境",
+    "cover_name": "3b054f575bc941e7975e4cea700539d0.jpg",
+    "bytes": 36860
+  },
+  {
+    "id": 343,
+    "title": "宋词赏析（案例与实训版）",
+    "author": "胡若溪",
+    "category": "中国文学",
+    "cover_name": "707e0219cec1c7d3c0a7356c56572eb4.jpg",
+    "bytes": 26260
+  },
+  {
+    "id": 344,
+    "title": "文学翻译赏析（案例与实训版）",
+    "author": "朱若溪",
+    "category": "世界文学",
+    "cover_name": "5dc99c36cbaef6af10003be88688e5ca.jpg",
+    "bytes": 36402
+  },
+  {
+    "id": 345,
+    "title": "文明交流史（案例与实训版）",
+    "author": "高若溪",
+    "category": "历史与文化",
+    "cover_name": "42ed391b1c481c5a6237b00a981d5078.jpg",
+    "bytes": 34683
+  },
+  {
+    "id": 346,
+    "title": "教育心理学（案例与实训版）",
+    "author": "梁若溪",
+    "category": "哲学与心理",
+    "cover_name": "34a67a2588591daf65be8d357d669f58.jpg",
+    "bytes": 33912
+  },
+  {
+    "id": 347,
+    "title": "经济统计应用（案例与实训版）",
+    "author": "何若溪",
+    "category": "经济与金融",
+    "cover_name": "b54fa8887ef060a684907c3223d5abc5.jpg",
+    "bytes": 35936
+  },
+  {
+    "id": 348,
+    "title": "服务管理实践（案例与实训版）",
+    "author": "郭若溪",
+    "category": "管理与公共服务",
+    "cover_name": "737451b47a66c74ec3cf0a1e12514933.jpg",
+    "bytes": 37871
+  },
+  {
+    "id": 349,
+    "title": "跨文化交际（案例与实训版）",
+    "author": "马若溪",
+    "category": "外语学习",
+    "cover_name": "61e7fc54de64e09016f70e8735895d4d.jpg",
+    "bytes": 35938
+  },
+  {
+    "id": 350,
+    "title": "体育与健康（案例与实训版）",
+    "author": "罗若溪",
+    "category": "艺术与体育",
+    "cover_name": "0a086a97f7e152a06e205c3b5ea0a928.jpg",
+    "bytes": 34223
+  },
+  {
+    "id": 351,
+    "title": "科学史故事（案例与实训版）",
+    "author": "郑若溪",
+    "category": "综合科普",
+    "cover_name": "ab222fe2556eac17c28a89c94db18c34.jpg",
+    "bytes": 32686
+  },
+  {
+    "id": 352,
+    "title": "早期课程讲义（案例与实训版）",
+    "author": "谢若溪",
+    "category": "旧版文献",
+    "cover_name": "f356763d4d6a5a2239e4c5aae036fda0.jpg",
+    "bytes": 33349
+  },
+  {
+    "id": 353,
+    "title": "Java并发编程基础（案例与实训版）",
+    "author": "宋若溪",
+    "category": "Java与Web开发",
+    "cover_name": "7c9a0c4df0b60eb15e262971d5732eed.jpg",
+    "bytes": 41398
+  },
+  {
+    "id": 354,
+    "title": "数据库运维入门（案例与实训版）",
+    "author": "唐若溪",
+    "category": "数据库与数据管理",
+    "cover_name": "6862e27c28195d99d7eff2a036a06386.jpg",
+    "bytes": 41346
+  },
+  {
+    "id": 355,
+    "title": "字符串算法实践（案例与实训版）",
+    "author": "许若溪",
+    "category": "算法与数据结构",
+    "cover_name": "0e494e2c2cedd51642df9fb490973c15.jpg",
+    "bytes": 38133
+  },
+  {
+    "id": 356,
+    "title": "网络故障排查（案例与实训版）",
+    "author": "邓若溪",
+    "category": "计算机网络",
+    "cover_name": "383aedde58f24377509518c28dfc87c8.jpg",
+    "bytes": 36148
+  },
+  {
+    "id": 357,
+    "title": "计算机系统基础（案例与实训版）",
+    "author": "冯若溪",
+    "category": "操作系统与Linux",
+    "cover_name": "05d9fea8a092b2d39d145935de5ff79c.jpg",
+    "bytes": 39101
+  },
+  {
+    "id": 358,
+    "title": "网页可访问性（案例与实训版）",
+    "author": "韩若溪",
+    "category": "前端与交互设计",
+    "cover_name": "e0bc57f584165d35baf928dc1ac77ed4.jpg",
+    "bytes": 38411
+  },
+  {
+    "id": 359,
+    "title": "Python自动化案例（案例与实训版）",
+    "author": "曹若溪",
+    "category": "Python与人工智能",
+    "cover_name": "24bc81199e94996c28637caa435a322f.jpg",
+    "bytes": 36967
+  },
+  {
+    "id": 360,
+    "title": "软件质量保障（案例与实训版）",
+    "author": "曾若溪",
+    "category": "软件工程",
+    "cover_name": "746750eb6aa7eede665cca8a6faa58e5.jpg",
+    "bytes": 36282
+  },
+  {
+    "id": 361,
+    "title": "微积分方法（案例与实训版）",
+    "author": "陈修远",
+    "category": "数学与统计",
+    "cover_name": "823817e00c9cfa5a6bc6515d0a35ff96.jpg",
+    "bytes": 35922
+  },
+  {
+    "id": 362,
+    "title": "现代物理概论（案例与实训版）",
+    "author": "林修远",
+    "category": "物理与天文",
+    "cover_name": "2c85eda614e2f1fe40351499cd95665e.jpg",
+    "bytes": 36243
+  },
+  {
+    "id": 363,
+    "title": "环境化学入门（案例与实训版）",
+    "author": "黄修远",
+    "category": "化学与材料",
+    "cover_name": "0446cc53249f027d4f0e4a8841659565.jpg",
+    "bytes": 36264
+  },
+  {
+    "id": 364,
+    "title": "动物行为导读（案例与实训版）",
+    "author": "张修远",
+    "category": "生命与环境",
+    "cover_name": "7ebf5d091d1b79295751d4ea5583520b.jpg",
+    "bytes": 35979
+  },
+  {
+    "id": 365,
+    "title": "文学写作基础（案例与实训版）",
+    "author": "李修远",
+    "category": "中国文学",
+    "cover_name": "cb5e84d14804ae708fd7a85f25bd0010.jpg",
+    "bytes": 35020
+  },
+  {
+    "id": 366,
+    "title": "世界短篇小说选读（案例与实训版）",
+    "author": "王修远",
+    "category": "世界文学",
+    "cover_name": "87314137881ac1999ca9c9eba200fc4b.jpg",
+    "bytes": 39404
+  },
+  {
+    "id": 367,
+    "title": "近现代社会变迁（案例与实训版）",
+    "author": "刘修远",
+    "category": "历史与文化",
+    "cover_name": "22bc2e03a17080a739fbabf6b6694faa.jpg",
+    "bytes": 38095
+  },
+  {
+    "id": 368,
+    "title": "思维与表达（案例与实训版）",
+    "author": "吴修远",
+    "category": "哲学与心理",
+    "cover_name": "c96ee09574117e2e4b3e8f3d61eb2653.jpg",
+    "bytes": 33536
+  },
+  {
+    "id": 369,
+    "title": "公共财政导读（案例与实训版）",
+    "author": "赵修远",
+    "category": "经济与金融",
+    "cover_name": "9cbc3668f621bb4b4230199d270a5ab8.jpg",
+    "bytes": 36062
+  },
+  {
+    "id": 370,
+    "title": "校园治理研究（案例与实训版）",
+    "author": "周修远",
+    "category": "管理与公共服务",
+    "cover_name": "9c8b3a20d282cfbdae0c4ccbb2b82a9f.jpg",
+    "bytes": 37838
+  },
+  {
+    "id": 371,
+    "title": "商务英语案例（案例与实训版）",
+    "author": "徐修远",
+    "category": "外语学习",
+    "cover_name": "c44c0098161f687d495d74da844d56cf.jpg",
+    "bytes": 38283
+  },
+  {
+    "id": 372,
+    "title": "运动训练基础（案例与实训版）",
+    "author": "孙修远",
+    "category": "艺术与体育",
+    "cover_name": "8b0bbb4e345dcf38abdd53c159c56d39.jpg",
+    "bytes": 36375
+  },
+  {
+    "id": 373,
+    "title": "数字生活指南（案例与实训版）",
+    "author": "胡修远",
+    "category": "综合科普",
+    "cover_name": "9703ee3a4c2d77866976ba5eec4350f2.jpg",
+    "bytes": 34078
+  },
+  {
+    "id": 374,
+    "title": "年度资料索引（案例与实训版）",
+    "author": "朱修远",
+    "category": "旧版文献",
+    "cover_name": "b58daf7ced472aaa68dafd240aeff247.jpg",
+    "bytes": 33156
+  },
+  {
+    "id": 375,
+    "title": "企业应用开发案例（案例与实训版）",
+    "author": "高修远",
+    "category": "Java与Web开发",
+    "cover_name": "297c1e78f0e49ac564d45f7b304c248c.jpg",
+    "bytes": 40938
+  },
+  {
+    "id": 376,
+    "title": "数据仓库基础（案例与实训版）",
+    "author": "梁修远",
+    "category": "数据库与数据管理",
+    "cover_name": "f20fb2ce510b7ce3043b971a56adfdd9.jpg",
+    "bytes": 40381
+  },
+  {
+    "id": 377,
+    "title": "计算思维训练（案例与实训版）",
+    "author": "何修远",
+    "category": "算法与数据结构",
+    "cover_name": "9a6962a75e35d8080e42593d0cb3113f.jpg",
+    "bytes": 36386
+  },
+  {
+    "id": 378,
+    "title": "路由与交换技术（案例与实训版）",
+    "author": "郭修远",
+    "category": "计算机网络",
+    "cover_name": "505f039546eb6b99ebab249e9001e9e3.jpg",
+    "bytes": 36785
+  },
+  {
+    "id": 379,
+    "title": "服务器运维案例（案例与实训版）",
+    "author": "马修远",
+    "category": "操作系统与Linux",
+    "cover_name": "b25307dcafb9d9e2903ba38616430360.jpg",
+    "bytes": 40067
+  },
+  {
+    "id": 380,
+    "title": "CSS布局案例（案例与实训版）",
+    "author": "罗修远",
+    "category": "前端与交互设计",
+    "cover_name": "e09f5cabe26cf3654ebe1374e6f133f7.jpg",
+    "bytes": 37770
+  },
+  {
+    "id": 381,
+    "title": "统计学习方法导读（案例与实训版）",
+    "author": "郑修远",
+    "category": "Python与人工智能",
+    "cover_name": "ef7d789daf2dfb31051fec7c54ef0fb8.jpg",
+    "bytes": 40269
+  },
+  {
+    "id": 382,
+    "title": "设计模式入门（案例与实训版）",
+    "author": "谢修远",
+    "category": "软件工程",
+    "cover_name": "06fb9d1058ccf45dfe7da9e3e336c89a.jpg",
+    "bytes": 35228
+  },
+  {
+    "id": 383,
+    "title": "应用回归分析（案例与实训版）",
+    "author": "宋修远",
+    "category": "数学与统计",
+    "cover_name": "0a3a79c023681ba566c8e12d7aadaa9a.jpg",
+    "bytes": 36136
+  },
+  {
+    "id": 384,
+    "title": "物理实验方法（案例与实训版）",
+    "author": "唐修远",
+    "category": "物理与天文",
+    "cover_name": "3a398d18af3cca32ac1cecbdf1480610.jpg",
+    "bytes": 35584
+  },
+  {
+    "id": 385,
+    "title": "化学实验安全（案例与实训版）",
+    "author": "许修远",
+    "category": "化学与材料",
+    "cover_name": "15e8571e081986071a8d55be18f1ce28.jpg",
+    "bytes": 37263
+  },
+  {
+    "id": 386,
+    "title": "微生物学入门（案例与实训版）",
+    "author": "邓修远",
+    "category": "生命与环境",
+    "cover_name": "f954a32a0e7039dd9d46f61fc86085b2.jpg",
+    "bytes": 35569
+  },
+  {
+    "id": 387,
+    "title": "传统文化与经典（案例与实训版）",
+    "author": "冯修远",
+    "category": "中国文学",
+    "cover_name": "e9e096741d9b2cceab9234d90be4d277.jpg",
+    "bytes": 37073
+  },
+  {
+    "id": 388,
+    "title": "文学与跨文化交流（案例与实训版）",
+    "author": "韩修远",
+    "category": "世界文学",
+    "cover_name": "8141982f29f19b825fc4e8da84f62d2c.jpg",
+    "bytes": 38655
+  },
+  {
+    "id": 389,
+    "title": "传统节日文化（案例与实训版）",
+    "author": "曹修远",
+    "category": "历史与文化",
+    "cover_name": "d07296048644b47cd44ab20cbf08cabb.jpg",
+    "bytes": 35823
+  },
+  {
+    "id": 390,
+    "title": "科学哲学导读（案例与实训版）",
+    "author": "曾修远",
+    "category": "哲学与心理",
+    "cover_name": "bdcba4d26086a48ec0cd2a0fc93882a6.jpg",
+    "bytes": 35666
+  },
+  {
+    "id": 391,
+    "title": "国际贸易基础（案例与实训版）",
+    "author": "陈一诺",
+    "category": "经济与金融",
+    "cover_name": "8fa8d46e1c6de7efe9a4cbcba2341e47.jpg",
+    "bytes": 35365
+  },
+  {
+    "id": 392,
+    "title": "创新创业基础（案例与实训版）",
+    "author": "林一诺",
+    "category": "管理与公共服务",
+    "cover_name": "3ebfdece3bce5b18aeca3f92ba29cc11.jpg",
+    "bytes": 37098
+  },
+  {
+    "id": 393,
+    "title": "日语基础读本（案例与实训版）",
+    "author": "黄一诺",
+    "category": "外语学习",
+    "cover_name": "41575a1d93bba42e94ef3e676caf6250.jpg",
+    "bytes": 37067
+  },
+  {
+    "id": 394,
+    "title": "校园戏剧实践（案例与实训版）",
+    "author": "张一诺",
+    "category": "艺术与体育",
+    "cover_name": "bd61738f8587ed9376e5ec885984e04f.jpg",
+    "bytes": 36620
+  },
+  {
+    "id": 395,
+    "title": "自然观察笔记（案例与实训版）",
+    "author": "李一诺",
+    "category": "综合科普",
+    "cover_name": "5ebf38e0d2d995d475cec3f1ff5ac9d2.jpg",
+    "bytes": 33779
+  },
+  {
+    "id": 396,
+    "title": "历史数据整理（案例与实训版）",
+    "author": "王一诺",
+    "category": "旧版文献",
+    "cover_name": "cff1e1c1f522b0c47eae11a43de522a8.jpg",
+    "bytes": 33470
+  },
+  {
+    "id": 397,
+    "title": "Java网络编程（案例与实训版）",
+    "author": "刘一诺",
+    "category": "Java与Web开发",
+    "cover_name": "6060fe647c31877e36883717901efd85.jpg",
+    "bytes": 38095
+  },
+  {
+    "id": 398,
+    "title": "信息系统数据治理（案例与实训版）",
+    "author": "吴一诺",
+    "category": "数据库与数据管理",
+    "cover_name": "f475287eb928bc6df31d01e94e906567.jpg",
+    "bytes": 43829
+  },
+  {
+    "id": 399,
+    "title": "离散结构与算法（案例与实训版）",
+    "author": "赵一诺",
+    "category": "算法与数据结构",
+    "cover_name": "8d49cfdc0a91fd68c2d04a779b826845.jpg",
+    "bytes": 37798
+  },
+  {
+    "id": 400,
+    "title": "无线网络原理（案例与实训版）",
+    "author": "周一诺",
+    "category": "计算机网络",
+    "cover_name": "a1ca00592344d60988425bb42026a54e.jpg",
+    "bytes": 35659
+  },
+  {
+    "id": 401,
+    "title": "系统性能分析（案例与实训版）",
+    "author": "徐一诺",
+    "category": "操作系统与Linux",
+    "cover_name": "ef88986c1e32c510631028ea1edc71ab.jpg",
+    "bytes": 37730
+  },
+  {
+    "id": 402,
+    "title": "Web表单设计（案例与实训版）",
+    "author": "孙一诺",
+    "category": "前端与交互设计",
+    "cover_name": "d4b92d13c600ec2bc0d5cd08e4ae4360.jpg",
+    "bytes": 37917
+  },
+  {
+    "id": 403,
+    "title": "智能应用工程（案例与实训版）",
+    "author": "胡一诺",
+    "category": "Python与人工智能",
+    "cover_name": "075c02c2670f278e2c15035a8b881ddb.jpg",
+    "bytes": 36504
+  },
+  {
+    "id": 404,
+    "title": "代码重构方法（案例与实训版）",
+    "author": "朱一诺",
+    "category": "软件工程",
+    "cover_name": "6386925ec39c0b55010ea84e8dacbb42.jpg",
+    "bytes": 35801
+  },
+  {
+    "id": 405,
+    "title": "运筹学基础（案例与实训版）",
+    "author": "高一诺",
+    "category": "数学与统计",
+    "cover_name": "9690da77a6d39991644345428153c5ee.jpg",
+    "bytes": 35508
+  },
+  {
+    "id": 406,
+    "title": "宇宙探索读本（案例与实训版）",
+    "author": "梁一诺",
+    "category": "物理与天文",
+    "cover_name": "99312766bd7b98bb43f3742854a2df00.jpg",
+    "bytes": 35265
+  },
+  {
+    "id": 407,
+    "title": "新能源材料概论（案例与实训版）",
+    "author": "何一诺",
+    "category": "化学与材料",
+    "cover_name": "bb8ff5a060f170d3ba3e00463d304b89.jpg",
+    "bytes": 40289
+  },
+  {
+    "id": 408,
+    "title": "生物多样性保护（案例与实训版）",
+    "author": "郭一诺",
+    "category": "生命与环境",
+    "cover_name": "b7a56d7fa0ebdf48644502c465aa9a51.jpg",
+    "bytes": 37208
+  },
+  {
+    "id": 409,
+    "title": "当代文学观察（案例与实训版）",
+    "author": "马一诺",
+    "category": "中国文学",
+    "cover_name": "56fba8985bf80aeeaa545eb16eb025de.jpg",
+    "bytes": 35284
+  },
+  {
+    "id": 410,
+    "title": "经典作品研读（案例与实训版）",
+    "author": "罗一诺",
+    "category": "世界文学",
+    "cover_name": "c2002f49db22b21be87c19d709b66ef2.jpg",
+    "bytes": 35515
+  },
+  {
+    "id": 411,
+    "title": "历史研究方法（案例与实训版）",
+    "author": "郑一诺",
+    "category": "历史与文化",
+    "cover_name": "1f6f41cc6effd766ff964ea598b5dc27.jpg",
+    "bytes": 36151
+  },
+  {
+    "id": 412,
+    "title": "社会心理学案例（案例与实训版）",
+    "author": "谢一诺",
+    "category": "哲学与心理",
+    "cover_name": "6bf439a6b3b5c4c56c053430c954a517.jpg",
+    "bytes": 36731
+  },
+  {
+    "id": 413,
+    "title": "家庭理财常识（案例与实训版）",
+    "author": "宋一诺",
+    "category": "经济与金融",
+    "cover_name": "71f63c99e6321b359dde4575a6ec43e5.jpg",
+    "bytes": 35852
+  },
+  {
+    "id": 414,
+    "title": "信息资源管理（案例与实训版）",
+    "author": "唐一诺",
+    "category": "管理与公共服务",
+    "cover_name": "a4fac5b20938afab01933373de17e14c.jpg",
+    "bytes": 37092
+  },
+  {
+    "id": 415,
+    "title": "法语入门讲义（案例与实训版）",
+    "author": "许一诺",
+    "category": "外语学习",
+    "cover_name": "3f57685d2aa453dd806713439d0731ec.jpg",
+    "bytes": 36623
+  },
+  {
+    "id": 416,
+    "title": "书法入门（案例与实训版）",
+    "author": "邓一诺",
+    "category": "艺术与体育",
+    "cover_name": "6484be8ecd77fffe1599f27a4cddf730.jpg",
+    "bytes": 25474
+  },
+  {
+    "id": 417,
+    "title": "阅读与表达（案例与实训版）",
+    "author": "冯一诺",
+    "category": "综合科普",
+    "cover_name": "91637badbf9a3769793f75fb3db050a3.jpg",
+    "bytes": 31814
+  },
+  {
+    "id": 418,
+    "title": "经典教材导读（案例与实训版）",
+    "author": "韩一诺",
+    "category": "旧版文献",
+    "cover_name": "3f1b6d25b12841a518d72f15a5acbe7f.jpg",
+    "bytes": 33716
+  },
+  {
+    "id": 419,
+    "title": "Web项目工程实践（案例与实训版）",
+    "author": "曹一诺",
+    "category": "Java与Web开发",
+    "cover_name": "1c959c98bd4d48c708dd20823c105518.jpg",
+    "bytes": 39204
+  },
+  {
+    "id": 420,
+    "title": "数据库课程设计（案例与实训版）",
+    "author": "曾一诺",
+    "category": "数据库与数据管理",
+    "cover_name": "49ff528022e837c02729872d05623f02.jpg",
+    "bytes": 41837
+  },
+  {
+    "id": 421,
+    "title": "高级数据结构（案例与实训版）",
+    "author": "陈念初",
+    "category": "算法与数据结构",
+    "cover_name": "b6fbbf5c151acc032b862f2e556dc5dd.jpg",
+    "bytes": 37011
+  },
+  {
+    "id": 422,
+    "title": "网络系统工程（案例与实训版）",
+    "author": "林念初",
+    "category": "计算机网络",
+    "cover_name": "d7cba92644de0488f9c92681e1776813.jpg",
+    "bytes": 35776
+  },
+  {
+    "id": 423,
+    "title": "操作系统实验（案例与实训版）",
+    "author": "黄念初",
+    "category": "操作系统与Linux",
+    "cover_name": "273f104bd56af439a2583213d29f5da2.jpg",
+    "bytes": 38353
+  },
+  {
+    "id": 424,
+    "title": "前端性能优化（案例与实训版）",
+    "author": "张念初",
+    "category": "前端与交互设计",
+    "cover_name": "29ccb081d5bff1b956a39aa1c3ec77f6.jpg",
+    "bytes": 39212
+  },
+  {
+    "id": 425,
+    "title": "科学计算基础（案例与实训版）",
+    "author": "李念初",
+    "category": "Python与人工智能",
+    "cover_name": "b9b480b80cebce9379ca38c4b73f723e.jpg",
+    "bytes": 37301
+  },
+  {
+    "id": 426,
+    "title": "团队协作工程（案例与实训版）",
+    "author": "王念初",
+    "category": "软件工程",
+    "cover_name": "903f09035780f3d1568c3dca66351687.jpg",
+    "bytes": 35105
+  },
+  {
+    "id": 427,
+    "title": "统计推断导论（案例与实训版）",
+    "author": "刘念初",
+    "category": "数学与统计",
+    "cover_name": "de8adf6234cfe41688b87e78a1cd3f81.jpg",
+    "bytes": 37924
+  },
+  {
+    "id": 428,
+    "title": "物理与日常生活（案例与实训版）",
+    "author": "吴念初",
+    "category": "物理与天文",
+    "cover_name": "0774f7a7bcbe8570b89e4ae5e97a03ae.jpg",
+    "bytes": 35637
+  },
+  {
+    "id": 429,
+    "title": "生活中的化学（案例与实训版）",
+    "author": "赵念初",
+    "category": "化学与材料",
+    "cover_name": "7cd1138cb8117b92be05d9c8d8d314a2.jpg",
+    "bytes": 36639
+  },
+  {
+    "id": 430,
+    "title": "健康与生命（案例与实训版）",
+    "author": "周念初",
+    "category": "生命与环境",
+    "cover_name": "c8a43962b06cd713ebf656ada6787fc6.jpg",
+    "bytes": 33970
+  },
+  {
+    "id": 431,
+    "title": "校园文学作品选（案例与实训版）",
+    "author": "徐念初",
+    "category": "中国文学",
+    "cover_name": "68eba521b3b1589c516928f077ac6a84.jpg",
+    "bytes": 37428
+  },
+  {
+    "id": 432,
+    "title": "现代文学思潮（案例与实训版）",
+    "author": "孙念初",
+    "category": "世界文学",
+    "cover_name": "87e247cd57b0e9b77dd991d4ac4b945b.jpg",
+    "bytes": 36194
+  },
+  {
+    "id": 433,
+    "title": "城市文化记忆（案例与实训版）",
+    "author": "胡念初",
+    "category": "历史与文化",
+    "cover_name": "cb08a11bf2063ad4148a47fd8d98f1fa.jpg",
+    "bytes": 36176
+  },
+  {
+    "id": 434,
+    "title": "情绪与自我管理（案例与实训版）",
+    "author": "朱念初",
+    "category": "哲学与心理",
+    "cover_name": "710a2a76aaf670951271c7e056664498.jpg",
+    "bytes": 36835
+  },
+  {
+    "id": 435,
+    "title": "数字经济概论（案例与实训版）",
+    "author": "高念初",
+    "category": "经济与金融",
+    "cover_name": "f9c2ce9d3de41353d057e44e611da5ae.jpg",
+    "bytes": 37025
+  },
+  {
+    "id": 436,
+    "title": "公共沟通方法（案例与实训版）",
+    "author": "梁念初",
+    "category": "管理与公共服务",
+    "cover_name": "1948bd3c58a344e295fe97a6e2c28bba.jpg",
+    "bytes": 37666
+  },
+  {
+    "id": 437,
+    "title": "科技英语阅读（案例与实训版）",
+    "author": "何念初",
+    "category": "外语学习",
+    "cover_name": "ae55c09cf310bcd4b27b99bb324feb8c.jpg",
+    "bytes": 38564
+  },
+  {
+    "id": 438,
+    "title": "视觉文化赏析（案例与实训版）",
+    "author": "郭念初",
+    "category": "艺术与体育",
+    "cover_name": "e49ee6eedaf1f9ab5458bb35c615877a.jpg",
+    "bytes": 36224
+  },
+  {
+    "id": 439,
+    "title": "跨学科学习方法（案例与实训版）",
+    "author": "马念初",
+    "category": "综合科普",
+    "cover_name": "7626de3844ad34a01a994740ff20aca1.jpg",
+    "bytes": 34943
+  },
+  {
+    "id": 440,
+    "title": "馆藏版本研究（案例与实训版）",
+    "author": "罗念初",
+    "category": "旧版文献",
+    "cover_name": "e82d5fa3e530b0dea1ed3eb5d978e484.jpg",
+    "bytes": 33672
+  },
+  {
+    "id": 441,
+    "title": "Java语言基础（第2版）",
+    "author": "郑念初",
+    "category": "Java与Web开发",
+    "cover_name": "c7885ff495e92db5be5ee0dcf0d81f86.jpg",
+    "bytes": 27038
+  },
+  {
+    "id": 442,
+    "title": "关系数据库基础（第2版）",
+    "author": "谢念初",
+    "category": "数据库与数据管理",
+    "cover_name": "dc96354440b96f9ad45601ebfdfa0587.jpg",
+    "bytes": 29523
+  },
+  {
+    "id": 443,
+    "title": "数据结构基础（第2版）",
+    "author": "宋念初",
+    "category": "算法与数据结构",
+    "cover_name": "7c179123f1ce1c774c0225e7d7629934.jpg",
+    "bytes": 27228
+  },
+  {
+    "id": 444,
+    "title": "计算机网络基础（第2版）",
+    "author": "唐念初",
+    "category": "计算机网络",
+    "cover_name": "4131bd67c31bdb5d3c0bd9b196ed8f5e.jpg",
+    "bytes": 25558
+  },
+  {
+    "id": 445,
+    "title": "操作系统原理（第2版）",
+    "author": "许念初",
+    "category": "操作系统与Linux",
+    "cover_name": "bd8e4429377fe48771443f26e0103016.jpg",
+    "bytes": 27813
+  },
+  {
+    "id": 446,
+    "title": "HTML与CSS基础（第2版）",
+    "author": "邓念初",
+    "category": "前端与交互设计",
+    "cover_name": "145a27a7b806f22570726f8742e7c26a.jpg",
+    "bytes": 32857
+  },
+  {
+    "id": 447,
+    "title": "Python程序设计（第2版）",
+    "author": "冯念初",
+    "category": "Python与人工智能",
+    "cover_name": "03b208141d07c58b9751a485808cfbbe.jpg",
+    "bytes": 32984
+  },
+  {
+    "id": 448,
+    "title": "软件工程导论（第2版）",
+    "author": "韩念初",
+    "category": "软件工程",
+    "cover_name": "231fbff8c048afa57e489292bdcea33e.jpg",
+    "bytes": 26114
+  },
+  {
+    "id": 449,
+    "title": "高等数学基础（第2版）",
+    "author": "曹念初",
+    "category": "数学与统计",
+    "cover_name": "334d60650b3dee4f0c8c04a422755963.jpg",
+    "bytes": 27276
+  },
+  {
+    "id": 450,
+    "title": "大学物理导论（第2版）",
+    "author": "曾念初",
+    "category": "物理与天文",
+    "cover_name": "6b64cf0486ef12f9d732c0639241a63a.jpg",
+    "bytes": 25555
+  },
+  {
+    "id": 451,
+    "title": "普通化学（第2版）",
+    "author": "陈清越",
+    "category": "化学与材料",
+    "cover_name": "0d0c03e84d7c74ca928c8b5f28a5c467.jpg",
+    "bytes": 27910
+  },
+  {
+    "id": 452,
+    "title": "普通生物学（第2版）",
+    "author": "林清越",
+    "category": "生命与环境",
+    "cover_name": "7351a2d2165f75d939a69ff997f0abe5.jpg",
+    "bytes": 26502
+  },
+  {
+    "id": 453,
+    "title": "中国文学导读（第2版）",
+    "author": "黄清越",
+    "category": "中国文学",
+    "cover_name": "da4e6d83652c4087ceb05f90453ae7c2.jpg",
+    "bytes": 25600
+  },
+  {
+    "id": 454,
+    "title": "世界文学概论（第2版）",
+    "author": "张清越",
+    "category": "世界文学",
+    "cover_name": "f0651b31b34d91e4c5e435d122286eb0.jpg",
+    "bytes": 26031
+  },
+  {
+    "id": 455,
+    "title": "中国通史读本（第2版）",
+    "author": "李清越",
+    "category": "历史与文化",
+    "cover_name": "b071bc206bf7f65e2c7f137e34265472.jpg",
+    "bytes": 26119
+  },
+  {
+    "id": 456,
+    "title": "哲学导论（第2版）",
+    "author": "王清越",
+    "category": "哲学与心理",
+    "cover_name": "5e2c028f8032136c61eaf0388e704381.jpg",
+    "bytes": 26433
+  },
+  {
+    "id": 457,
+    "title": "经济学原理（第2版）",
+    "author": "刘清越",
+    "category": "经济与金融",
+    "cover_name": "c0a47caf56d0cea46ce745cedb59d24b.jpg",
+    "bytes": 26562
+  },
+  {
+    "id": 458,
+    "title": "管理学基础（第2版）",
+    "author": "吴清越",
+    "category": "管理与公共服务",
+    "cover_name": "1dbd91158ff0d2ae7b118c179627a50c.jpg",
+    "bytes": 27358
+  },
+  {
+    "id": 459,
+    "title": "大学英语阅读（第2版）",
+    "author": "赵清越",
+    "category": "外语学习",
+    "cover_name": "e28098ce97860b2fd270c20bb6f4ed24.jpg",
+    "bytes": 27730
+  },
+  {
+    "id": 460,
+    "title": "艺术概论（第2版）",
+    "author": "周清越",
+    "category": "艺术与体育",
+    "cover_name": "5f3b3f01c832f28dbf7fcb45afcd3dee.jpg",
+    "bytes": 27136
+  },
+  {
+    "id": 461,
+    "title": "科学阅读方法（第2版）",
+    "author": "徐清越",
+    "category": "综合科普",
+    "cover_name": "eb57fd93d201aa3407665b3ee043740c.jpg",
+    "bytes": 24941
+  },
+  {
+    "id": 462,
+    "title": "馆藏整理手册（第2版）",
+    "author": "孙清越",
+    "category": "旧版文献",
+    "cover_name": "bce0f5eaf3cb1dc0ab586ac3786bb91d.jpg",
+    "bytes": 24794
+  },
+  {
+    "id": 463,
+    "title": "Java Web程序设计（第2版）",
+    "author": "胡清越",
+    "category": "Java与Web开发",
+    "cover_name": "77999f01b0bcbfd806184c53c4bbff8c.jpg",
+    "bytes": 35686
+  },
+  {
+    "id": 464,
+    "title": "MySQL数据库应用（第2版）",
+    "author": "朱清越",
+    "category": "数据库与数据管理",
+    "cover_name": "a951c685c6d4b946f7b02cf93dc4a962.jpg",
+    "bytes": 37637
+  },
+  {
+    "id": 465,
+    "title": "算法设计与分析（第2版）",
+    "author": "高清越",
+    "category": "算法与数据结构",
+    "cover_name": "e77ee51d9ef80d9a237294848a53af09.jpg",
+    "bytes": 26433
+  },
+  {
+    "id": 466,
+    "title": "TCP/IP协议分析（第2版）",
+    "author": "梁清越",
+    "category": "计算机网络",
+    "cover_name": "4505cf081e937442d246528cfeb879e0.jpg",
+    "bytes": 30316
+  },
+  {
+    "id": 467,
+    "title": "Linux系统管理（第2版）",
+    "author": "何清越",
+    "category": "操作系统与Linux",
+    "cover_name": "18c3d95c1570f81f699f566f6dad1476.jpg",
+    "bytes": 26948
+  },
+  {
+    "id": 468,
+    "title": "JavaScript程序设计（第2版）",
+    "author": "郭清越",
+    "category": "前端与交互设计",
+    "cover_name": "31f148dc40e175823b06f2aa8b3b2e85.jpg",
+    "bytes": 36709
+  },
+  {
+    "id": 469,
+    "title": "机器学习基础（第2版）",
+    "author": "马清越",
+    "category": "Python与人工智能",
+    "cover_name": "f3b7afeea65d77b015c01082dc450703.jpg",
+    "bytes": 27539
+  },
+  {
+    "id": 470,
+    "title": "软件需求分析（第2版）",
+    "author": "罗清越",
+    "category": "软件工程",
+    "cover_name": "10838658eb6e1daf9d86c1ef298874ef.jpg",
+    "bytes": 26542
+  },
+  {
+    "id": 471,
+    "title": "线性代数应用（第2版）",
+    "author": "郑清越",
+    "category": "数学与统计",
+    "cover_name": "7992bf728ddeff3db627368e9a2c3aec.jpg",
+    "bytes": 27368
+  },
+  {
+    "id": 472,
+    "title": "力学基础（第2版）",
+    "author": "谢清越",
+    "category": "物理与天文",
+    "cover_name": "bc7b7e38728d94ce491f832f32391d67.jpg",
+    "bytes": 26358
+  },
+  {
+    "id": 473,
+    "title": "有机化学基础（第2版）",
+    "author": "宋清越",
+    "category": "化学与材料",
+    "cover_name": "26258bddcf0b5c4ea9ca4ec52d79bb76.jpg",
+    "bytes": 26720
+  },
+  {
+    "id": 474,
+    "title": "生态学导论（第2版）",
+    "author": "唐清越",
+    "category": "生命与环境",
+    "cover_name": "627b6b7194420aad062c87f137a53ce2.jpg",
+    "bytes": 26356
+  },
+  {
+    "id": 475,
+    "title": "古典诗词赏读（第2版）",
+    "author": "许清越",
+    "category": "中国文学",
+    "cover_name": "eabbc0e0142e60a6019523ab439824c3.jpg",
+    "bytes": 26107
+  },
+  {
+    "id": 476,
+    "title": "欧洲小说导读（第2版）",
+    "author": "邓清越",
+    "category": "世界文学",
+    "cover_name": "303c942fc79eb30333984df112a47420.jpg",
+    "bytes": 26201
+  },
+  {
+    "id": 477,
+    "title": "世界历史概览（第2版）",
+    "author": "冯清越",
+    "category": "历史与文化",
+    "cover_name": "7fe792071586a8175339854df4f04aa0.jpg",
+    "bytes": 26693
+  },
+  {
+    "id": 478,
+    "title": "逻辑学基础（第2版）",
+    "author": "韩清越",
+    "category": "哲学与心理",
+    "cover_name": "2f975e59afa9265b44ca935267483e66.jpg",
+    "bytes": 26287
+  },
+  {
+    "id": 479,
+    "title": "宏观经济学入门（第2版）",
+    "author": "曹清越",
+    "category": "经济与金融",
+    "cover_name": "c0a3762244610af3cd6f1a3999eac28e.jpg",
+    "bytes": 26039
+  },
+  {
+    "id": 480,
+    "title": "组织行为学（第2版）",
+    "author": "曾清越",
+    "category": "管理与公共服务",
+    "cover_name": "345822ae956c15bc835ddd6cf69961b8.jpg",
+    "bytes": 27204
+  }
+]
