@@ -9,8 +9,41 @@
     <div><h1>${empty form.id ? '新增图书' : '编辑图书'}</h1><p>填写图书基础信息、分类与库存，提交后完成入库</p></div>
     <a class="book-form-back" href="${pageContext.request.contextPath}/admin/books">返回列表</a>
   </div>
+  <c:if test="${not empty sessionScope.flash}"><div class="book-form-flash" role="status"><c:out value="${sessionScope.flash}"/></div><c:remove var="flash" scope="session"/></c:if>
   <c:if test="${not empty message}"><div class="book-form-alert" role="alert"><c:out value="${message}"/></div></c:if>
   <c:if test="${not empty fieldErrors.id}"><div class="book-form-alert" role="alert"><c:out value="${fieldErrors.id}"/></div></c:if>
+  <c:if test="${not empty form.id}">
+  <section class="book-form-card book-cover-card" aria-labelledby="cover-title">
+    <h2 id="cover-title">封面</h2>
+    <div class="book-cover-body">
+      <div class="book-cover-preview">
+        <c:choose>
+          <c:when test="${not empty coverUrl}"><img src="${pageContext.request.contextPath}${coverUrl}" alt="《<c:out value='${form.title}'/>》当前封面"></c:when>
+          <c:otherwise>
+            <span class="book-cover-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16"/></svg></span>
+            <span class="book-cover-tip">未设置封面</span>
+          </c:otherwise>
+        </c:choose>
+      </div>
+      <div class="book-cover-side">
+        <form class="book-cover-form" method="post" enctype="multipart/form-data" action="${pageContext.request.contextPath}/admin/book/cover">
+          <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>">
+          <input type="hidden" name="bookId" value="<c:out value='${form.id}'/>">
+          <input class="book-cover-file" type="file" name="file" accept="image/jpeg,image/png" required aria-label="选择封面图片">
+          <button class="book-btn-primary" type="submit">${empty coverUrl ? '上传封面' : '更换封面'}</button>
+        </form>
+        <c:if test="${not empty coverUrl}">
+        <form method="post" action="${pageContext.request.contextPath}/admin/book/cover/remove" data-confirm="确认移除《<c:out value='${form.title}'/>》的封面？图片文件会保留在服务器上。">
+          <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>">
+          <input type="hidden" name="id" value="<c:out value='${form.id}'/>">
+          <button class="book-btn-ghost is-danger" type="submit">移除封面</button>
+        </form>
+        </c:if>
+        <p class="book-cover-hint">支持 JPG / PNG，单张不超过 2 MB；上传后立即生效</p>
+      </div>
+    </div>
+  </section>
+  </c:if>
   <form class="book-form-card" method="post" action="${pageContext.request.contextPath}/admin/book/save" novalidate>
     <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="id" value="<c:out value='${form.id}'/>">
     <section class="book-form-section">

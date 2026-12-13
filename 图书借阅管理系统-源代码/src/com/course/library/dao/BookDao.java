@@ -32,6 +32,14 @@ public interface BookDao {
     int update(Connection connection, Book entity) throws SQLException;
     /**
      * @param connection Service拥有的事务连接；DAO不得提交或关闭
+     * @param id 目标图书主键
+     * @param coverName 服务端生成的封面文件名；DAO不校验格式也不拼接路径
+     * @return 更新影响行数，调用方必须检查
+     * @throws SQLException 数据访问失败，事务由Service回滚
+     */
+    int updateCover(Connection connection, long id, String coverName) throws SQLException;
+    /**
+     * @param connection Service拥有的事务连接；DAO不得提交或关闭
      * @param query 分页筛选，须由Service补齐角色及对象范围
      * @return 经过权限过滤的分页结果
      * @throws SQLException 数据访问失败，事务由Service回滚

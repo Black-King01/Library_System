@@ -50,6 +50,23 @@ public final class JdbcBookService implements BookService {
             if(references==0)dao.delete(c,id);else dao.status(c,id,BookStatus.OFF_SHELF,true);return id;
         },"delete");
     }
+    @Override public void updateCover(SessionPrincipal actor,long id,String coverName) {
+        if(coverName==null||!coverName.matches("[a-f0-9]{32}\\.(jpg|png)"))
+            throw new BusinessException(400,"封面名称不合法");
+        transaction(c->{
+            require(c,actor,true,true);existing(c,id,true);
+            if(dao.updateCover(c,id,coverName)!=1)throw new SQLException("Cover update failed");
+            return id;
+        },"cover");
+    }
+    @Override public void removeCover(SessionPrincipal actor,long id) {
+        transaction(c->{
+            require(c,actor,true,true);existing(c,id,true);
+            // 只清空 cover_name；磁盘文件按约定保留，不在此事务内删除。
+            if(dao.updateCover(c,id,null)!=1)throw new SQLException("Cover clear failed");
+            return id;
+        },"cover-remove");
+    }
     @Override public PageResult<BookView> search(SessionPrincipal actor,BookQuery input) {
         return read(c->{
             require(c,actor,false,false);

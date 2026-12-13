@@ -31,7 +31,7 @@
         <tbody>
         <c:forEach var="book" items="${result.items}"><tr data-book-id="${book.id}">
           <td class="books-id">${book.id}</td>
-          <td><span class="books-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 17.5h14"/></svg></span></td>
+          <td><c:choose><c:when test="${not empty book.coverUrl}"><img class="books-cover-img" src="${pageContext.request.contextPath}${book.coverUrl}" alt="《<c:out value='${book.title}'/>》封面" loading="lazy"></c:when><c:otherwise><span class="books-cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 17.5h14"/></svg></span></c:otherwise></c:choose></td>
           <td class="books-title"><c:out value="${book.title}"/></td>
           <td><c:out value="${book.author}"/></td>
           <td><c:out value="${book.publisher}"/></td>

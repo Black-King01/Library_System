@@ -15,7 +15,6 @@ public final class BookServlet extends HttpServlet {
             throws ServletException, IOException {
         if(!HttpResponses.validateMethod(request,response))return;
         String path=HttpResponses.path(request);
-        if(path.equals("/admin/book/cover")){HttpResponses.notImplemented(request,response);return;}
         JdbcBookService service=(JdbcBookService)getServletContext().getAttribute(JdbcBookService.class.getName());
         SessionPrincipal actor=(SessionPrincipal)request.getAttribute("principal");
         Map<String,String> form=null;
@@ -23,6 +22,7 @@ public final class BookServlet extends HttpServlet {
             if(service==null)throw new BusinessException(500,"图书服务暂时不可用");
             if("GET".equals(request.getMethod())){show(request,response,service,actor,path.equals("/admin/books"));return;}
             if(actor==null||actor.getRole()!=Role.ADMIN)throw new BusinessException(403,"仅管理员可维护图书");
+            if(path.equals("/admin/book/cover")){uploadCover(request,response,service,actor);return;}
             String type=request.getContentType();
             if(type==null||!type.split(";",2)[0].trim().equalsIgnoreCase("application/x-www-form-urlencoded"))throw new BusinessException(415,"请使用页面表单提交");
             FormParameters.csrf(request);
@@ -40,6 +40,13 @@ public final class BookServlet extends HttpServlet {
                     service.changeStatus(actor,FormParameters.id(request,"id"),status);request.getSession().setAttribute("flash",status==BookStatus.ON_SHELF?"上架成功":"下架成功");
                 }
                 case "/admin/book/delete" -> {FormParameters.allow(request,"id","csrfToken");service.delete(actor,FormParameters.id(request,"id"));request.getSession().setAttribute("flash","删除成功");}
+                case "/admin/book/cover/remove" -> {
+                    FormParameters.allow(request,"id","csrfToken");long coverId=FormParameters.id(request,"id");
+                    service.removeCover(actor,coverId);request.getSession().setAttribute("flash","封面已移除");
+                    response.setStatus(303);
+                    response.setHeader("Location",request.getContextPath()+"/admin/books?mode=edit&id="+coverId);
+                    return;
+                }
                 default -> {HttpResponses.notImplemented(request,response);return;}
             }
             response.setStatus(303);response.setHeader("Location",request.getContextPath()+"/admin/books");
@@ -54,6 +61,44 @@ public final class BookServlet extends HttpServlet {
             org.slf4j.LoggerFactory.getLogger(BookServlet.class).error("Book request failed; exceptionType={}",ex.getClass().getSimpleName());
             HttpResponses.error(request,response,500,"INTERNAL_ERROR","服务暂时不可用，请稍后核对操作结果");
         }
+    }
+    /** 完整请求上限 3 MB，给 multipart 表单开销留余量（接口规范 7.4）。 */
+    private static final long MAX_COVER_REQUEST = 3L*1024*1024;
+    /**
+     * BOOK-06 封面上传：multipart/form-data，字段 bookId、file、csrfToken。
+     * 文件写入与数据库更新不是跨资源事务：失败时记录可能的孤立文件名，不虚构原子性。
+     */
+    private void uploadCover(HttpServletRequest request,HttpServletResponse response,JdbcBookService service,SessionPrincipal actor)
+            throws ServletException,IOException {
+        String type=request.getContentType();
+        if(type==null||!type.toLowerCase(Locale.ROOT).startsWith("multipart/form-data"))throw new BusinessException(415,"请使用图片上传表单提交");
+        if(request.getContentLengthLong()>MAX_COVER_REQUEST)throw new BusinessException(413,"上传内容过大，请压缩图片后重试");
+        Collection<Part> parts;
+        try{parts=request.getParts();}
+        catch(IllegalStateException ex){throw new BusinessException(413,"上传内容过大，请压缩图片后重试");}
+        catch(ServletException|IOException ex){throw new BusinessException(400,"上传内容不合法，请重新选择图片");}
+
+        Part file=null;int files=0;
+        for(Part part:parts){
+            String name=part.getName();
+            if("file".equals(name)){files++;file=part;continue;}
+            if(!Set.of("bookId","csrfToken").contains(name))throw new BusinessException(400,"请求包含未声明的参数");
+        }
+        if(files!=1)throw new BusinessException(400,"必须且只能上传一张封面图片");
+        FormParameters.allow(request,"bookId","csrfToken");
+        FormParameters.csrf(request);
+        long id=FormParameters.id(request,"bookId");
+
+        String coverName=CoverStorage.from(getServletContext()).save(file);
+        try{service.updateCover(actor,id,coverName);}
+        catch(RuntimeException ex){
+            // 图片已落盘但数据库未更新，按规范记录可能的孤立文件后原样抛给统一错误处理。
+            org.slf4j.LoggerFactory.getLogger(BookServlet.class).error("Cover file may be orphaned; bookId={}, coverName={}",id,coverName);
+            throw ex;
+        }
+        request.getSession().setAttribute("flash","封面已更新");
+        response.setStatus(303);
+        response.setHeader("Location",request.getContextPath()+"/admin/books?mode=edit&id="+id);
     }
     private void show(HttpServletRequest request,HttpServletResponse response,JdbcBookService service,SessionPrincipal actor,boolean admin)throws ServletException,IOException {
         FormParameters.allow(request,"keyword","categoryId","status","page","pageSize","mode","id");
@@ -81,6 +126,12 @@ public final class BookServlet extends HttpServlet {
     }
     private void showForm(HttpServletRequest request,HttpServletResponse response,JdbcBookService service,SessionPrincipal actor,Map<String,String> form,Map<String,String> errors)throws ServletException,IOException {
         request.setAttribute("form",form);request.setAttribute("fieldErrors",errors);request.setAttribute("categories",service.categories(actor,true));
+        // 编辑页需要回显当前封面；新增页没有编号，也就不展示封面上传区。
+        String formId=form.get("id");
+        if(formId!=null&&formId.matches("[0-9]{1,18}")){
+            try{request.setAttribute("coverUrl",service.find(actor,Long.parseLong(formId),false).getCoverUrl());}
+            catch(BusinessException ex){request.setAttribute("coverUrl",null);}
+        }
         request.getRequestDispatcher("/WEB-INF/views/books/form.jsp").forward(request,response);
     }
 }

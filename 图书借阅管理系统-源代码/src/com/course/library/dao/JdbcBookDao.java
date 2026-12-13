@@ -32,6 +32,11 @@ public final class JdbcBookDao implements BookDao {
             metadata(s,b);s.setLong(9,b.getId());return s.executeUpdate();
         }
     }
+    @Override public int updateCover(Connection c,long id,String coverName)throws SQLException {
+        try(PreparedStatement s=c.prepareStatement("UPDATE book SET cover_name=? WHERE id=? AND deleted=0")) {
+            s.setString(1,coverName);s.setLong(2,id);return s.executeUpdate();
+        }
+    }
     private void metadata(PreparedStatement s,Book b)throws SQLException {
         s.setString(1,b.getIsbn());s.setString(2,b.getTitle());s.setString(3,b.getAuthor());s.setString(4,b.getPublisher());
         s.setLong(5,b.getCategoryId());s.setInt(6,b.getTotalStock());s.setInt(7,b.getAvailableStock());s.setString(8,b.getStatus().name());

@@ -88,3 +88,10 @@ Desktop.ini
 /task_plan.md
 /findings.md
 /progress.md
+
+# 早期骨架遗留目录（本地搭建，从未入库）。根级 web/ 是旧版 JAR 副本，
+# 工程内 图书借阅管理系统-源代码/web/ 才是真正源码，必须继续跟踪。
+# 根级 docs/ 是同一份依赖说明的本地加长版，正式版在工程内 docs/。
+/web/
+/test-lib/
+/docs/

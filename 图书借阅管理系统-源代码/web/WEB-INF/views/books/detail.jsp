@@ -12,7 +12,7 @@
     </div>
   </div>
   <section class="detail-card detail-summary">
-    <div class="detail-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16"/></svg><span class="detail-cover-badge ${book.availableStock gt 0 and book.status == 'ON_SHELF' ? '' : 'is-off'}">${book.availableStock gt 0 and book.status == 'ON_SHELF' ? '可借' : '不可借'}</span></div>
+    <div class="detail-cover"><c:choose><c:when test="${not empty book.coverUrl}"><img src="${pageContext.request.contextPath}${book.coverUrl}" alt="《<c:out value='${book.title}'/>》封面"></c:when><c:otherwise><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 4v16"/></svg></c:otherwise></c:choose><span class="detail-cover-badge ${book.availableStock gt 0 and book.status == 'ON_SHELF' ? '' : 'is-off'}">${book.availableStock gt 0 and book.status == 'ON_SHELF' ? '可借' : '不可借'}</span></div>
     <div class="detail-main">
       <h2><c:out value="${book.title}"/></h2>
       <p class="detail-sub">作者：<c:out value="${book.author}"/></p>
