@@ -30,6 +30,7 @@
 .reader-borrows .rb-badge.borrow{background:#dcfce7;color:#15803d}
 .reader-borrows .rb-badge.overdue{background:#fee2e2;color:#b91c1c}
 .reader-borrows .rb-badge.returned{background:#eef2f1;color:#64748b}
+.reader-borrows .rb-badge.returning{background:#fef3c7;color:#b45309}
 .reader-borrows .rb-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .reader-borrows .rb-actions a,.reader-borrows .rb-actions button{font-size:16px;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .reader-borrows .rb-actions a{color:#0d5c5a}
@@ -38,6 +39,10 @@
 .reader-borrows .rb-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;font-size:16px;color:#4b5563}
 .reader-borrows .rb-pagination a{color:#0d5c5a;text-decoration:none;font-weight:600}
 .reader-borrows .rb-empty{text-align:center;padding:40px 20px;color:#4b5563}
+.reader-borrows .rb-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 18px;border:1px solid #fecaca;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:16px}
+.reader-borrows .rb-notice strong{font-size:18px}
+.reader-borrows .rb-notice-link{color:#b91c1c;font-weight:600;text-decoration:none;white-space:nowrap}
+.reader-borrows .rb-overdue-tip{margin:0 0 12px;padding:10px 14px;border-left:4px solid #b91c1c;background:#fef2f2;color:#991b1b;font-size:16px}
 @media (max-width:760px){.reader-borrows .rb-head{flex-direction:column;align-items:flex-start}.reader-borrows .rb-filter-actions{margin-left:0}}
 </style>
 </head>
@@ -50,21 +55,24 @@
 <c:choose>
 <c:when test="${not empty borrow}">
 <div class="workspace-heading"><div><h1>借阅详情</h1><p class="workspace-subtitle">借阅编号 <c:out value="${borrow.borrowId}"/></p></div><a class="workspace-button" href="${pageContext.request.contextPath}/reader/borrows">返回我的借阅</a></div>
-<section class="workspace-panel" aria-label="本人借阅记录详情"><dl class="borrow-detail">
+<section class="workspace-panel" aria-label="本人借阅记录详情"><c:if test="${borrow.state == 'BORROWING' and borrow.overdueDays gt 0}"><p class="rb-overdue-tip">本记录已逾期 <c:out value="${borrow.overdueDays}"/> 天，请尽快归还<c:if test="${borrow.fineEnabled}">，估算罚金 ¥<c:out value="${borrow.estimatedFine}"/></c:if></p></c:if><dl class="borrow-detail">
 <div><dt>图书</dt><dd><c:out value="${borrow.bookTitle}"/> <small>图书编号 <c:out value="${borrow.bookId}"/></small></dd></div>
 <div><dt>借出时间</dt><dd><c:out value="${borrow.borrowTimeText}"/></dd></div><div><dt>应还日期</dt><dd><c:out value="${borrow.dueDate}"/></dd></div>
 <div><dt>归还时间</dt><dd><c:choose><c:when test="${not empty borrow.returnTime}"><c:out value="${borrow.returnTimeText}"/></c:when><c:otherwise>尚未归还</c:otherwise></c:choose></dd></div>
-<div><dt>状态</dt><dd><c:choose><c:when test="${borrow.state == 'BORROWING' and borrow.overdueDays gt 0}">逾期，已逾期 <c:out value="${borrow.overdueDays}"/> 天</c:when><c:when test="${borrow.state == 'BORROWING'}">借阅中</c:when><c:otherwise>已归还</c:otherwise></c:choose></dd></div>
-<div><dt>续借次数</dt><dd><c:out value="${borrow.renewCount}"/></dd></div><div><dt>罚金估算</dt><dd>¥<c:out value="${borrow.estimatedFine}"/></dd></div>
+<div><dt>状态</dt><dd><c:choose><c:when test="${borrow.state == 'BORROWING' and borrow.overdueDays gt 0}">逾期，已逾期 <c:out value="${borrow.overdueDays}"/> 天</c:when><c:when test="${borrow.state == 'BORROWING'}">借阅中</c:when><c:when test="${borrow.state == 'RETURNING'}">待确认归还</c:when><c:otherwise>已归还</c:otherwise></c:choose></dd></div>
+<div><dt>续借次数</dt><dd><c:out value="${borrow.renewCount}"/></dd></div><div><dt>罚金估算</dt><dd><c:choose><c:when test="${borrow.overdueDays le 0}">—</c:when><c:when test="${not borrow.fineEnabled}">未开启计费</c:when><c:when test="${borrow.state == 'RETURNED'}">¥<c:out value="${borrow.estimatedFine}"/>（按归还时规则）</c:when><c:otherwise>¥<c:out value="${borrow.estimatedFine}"/>（估算·逾期 <c:out value="${borrow.overdueDays}"/> 天）</c:otherwise></c:choose></dd></div>
 </dl><c:if test="${borrow.state == 'BORROWING'}"><div class="workspace-actions">
-<form method="post" action="${pageContext.request.contextPath}/reader/return"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${borrow.borrowId}"><button class="primary" type="submit">归还图书</button></form>
+<form method="post" action="${pageContext.request.contextPath}/reader/return"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${borrow.borrowId}"><button class="primary" type="submit">申请归还</button></form>
 <c:if test="${canRenew}"><form method="post" action="${pageContext.request.contextPath}/reader/renew"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${borrow.borrowId}"><button type="submit">续借</button></form></c:if>
+</div></c:if><c:if test="${borrow.state == 'RETURNING'}"><p class="rb-overdue-tip">已提交归还申请，请尽快到馆交还；管理员确认前逾期天数仍会累计。</p><div class="workspace-actions">
+<form method="post" action="${pageContext.request.contextPath}/reader/return/cancel"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${borrow.borrowId}"><button type="submit">取消申请</button></form>
 </div></c:if></section>
 </c:when>
 <c:otherwise>
 <div class="rb-head"><div><h1>我的借阅</h1><p class="rb-sub">查看当前借出、续借和历史借阅记录</p></div><a class="rb-browse" href="${pageContext.request.contextPath}/books">浏览图书</a></div>
+<c:if test="${not empty overdueSummary and (overdueSummary.overdueCount gt 0 or not empty overdueSummary.dueSoon)}"><div class="rb-notice" role="status"><c:choose><c:when test="${overdueSummary.overdueCount gt 0}"><span>您有 <strong><c:out value="${overdueSummary.overdueCount}"/></strong> 本图书已逾期，最长 <c:out value="${overdueSummary.maxOverdueDays}"/> 天<c:if test="${not empty overdueSummary.fineTotal}">，估算罚金 ¥<c:out value="${overdueSummary.fineTotal}"/></c:if>。</span><a class="rb-notice-link" href="${pageContext.request.contextPath}/reader/borrows?overdueOnly=true">只看逾期</a></c:when><c:otherwise><c:forEach var="due" items="${overdueSummary.dueSoon}"><span>《<c:out value="${due.bookTitle}"/>》将于 <c:out value="${due.dueDate}"/> 到期，<c:choose><c:when test="${due.renewable}">可续借</c:when><c:otherwise>请及时归还</c:otherwise></c:choose></span></c:forEach></c:otherwise></c:choose></div></c:if>
 <form class="rb-filter" method="get" action="${pageContext.request.contextPath}/reader/borrows">
-<label class="rb-field"><span>借阅状态</span><select name="state"><option value="">全部状态</option><option value="BORROWING" ${query.state == 'BORROWING' ? 'selected' : ''}>借阅中</option><option value="RETURNED" ${query.state == 'RETURNED' ? 'selected' : ''}>已归还</option></select></label>
+<label class="rb-field"><span>借阅状态</span><select name="state"><option value="">全部状态</option><option value="BORROWING" ${query.state == 'BORROWING' ? 'selected' : ''}>借阅中</option><option value="RETURNING" ${query.state == 'RETURNING' ? 'selected' : ''}>待确认归还</option><option value="RETURNED" ${query.state == 'RETURNED' ? 'selected' : ''}>已归还</option></select></label>
 <label class="rb-field"><span>逾期筛选</span><select name="overdueOnly"><option value="false" ${not query.overdueOnly ? 'selected' : ''}>全部记录</option><option value="true" ${query.overdueOnly ? 'selected' : ''}>当前逾期</option></select></label>
 <label class="rb-field"><span>每页条数</span><select name="pageSize"><option value="5" ${result.pageSize == 5 ? 'selected' : ''}>5</option><option value="10" ${result.pageSize == 10 ? 'selected' : ''}>10</option><option value="20" ${result.pageSize == 20 ? 'selected' : ''}>20</option></select></label>
 <div class="rb-filter-actions"><button class="rb-btn primary" type="submit">查询</button><a class="rb-btn ghost" href="${pageContext.request.contextPath}/reader/borrows">重置</a></div>
@@ -77,12 +85,12 @@
 <td><c:out value="${item.borrowTimeText}"/></td>
 <td><c:out value="${item.dueDate}"/></td>
 <td><c:choose><c:when test="${not empty item.returnTime}"><c:out value="${item.returnTimeText}"/></c:when><c:otherwise>—</c:otherwise></c:choose></td>
-<td><c:choose><c:when test="${item.state == 'BORROWING' and item.overdueDays gt 0}"><span class="rb-badge overdue">逾期 <c:out value="${item.overdueDays}"/> 天</span></c:when><c:when test="${item.state == 'BORROWING'}"><span class="rb-badge borrow">借出</span></c:when><c:otherwise><span class="rb-badge returned">已归还</span></c:otherwise></c:choose></td>
+<td><c:choose><c:when test="${item.state == 'BORROWING' and item.overdueDays gt 0}"><span class="rb-badge overdue">逾期 <c:out value="${item.overdueDays}"/> 天</span></c:when><c:when test="${item.state == 'BORROWING'}"><span class="rb-badge borrow">借出</span></c:when><c:when test="${item.state == 'RETURNING'}"><span class="rb-badge returning">待确认归还</span></c:when><c:otherwise><span class="rb-badge returned">已归还</span></c:otherwise></c:choose></td>
 <td><div class="rb-actions"><a href="${pageContext.request.contextPath}/reader/borrows?mode=detail&amp;id=${item.borrowId}">详情</a>
-<c:if test="${item.state == 'BORROWING'}"><form method="post" action="${pageContext.request.contextPath}/reader/return"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link return" type="submit">归还登记</button></form>
+<c:if test="${item.state == 'BORROWING'}"><form method="post" action="${pageContext.request.contextPath}/reader/return"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link return" type="submit">申请归还</button></form>
 <c:if test="${canRenew}"><form method="post" action="${pageContext.request.contextPath}/reader/renew"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link renew" type="submit">续借</button></form></c:if>
-</c:if></div></td>
-<td><c:choose><c:when test="${item.overdueDays gt 0}"><strong style="color:#b45309">¥<c:out value="${item.estimatedFine}"/></strong></c:when><c:otherwise>—</c:otherwise></c:choose></td>
+</c:if><c:if test="${item.state == 'RETURNING'}"><form method="post" action="${pageContext.request.contextPath}/reader/return/cancel"><input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.csrfToken}'/>"><input type="hidden" name="borrowId" value="${item.borrowId}"><button class="rb-link return" type="submit">取消申请</button></form></c:if></div></td>
+<td><c:choose><c:when test="${item.overdueDays le 0}">—</c:when><c:when test="${not item.fineEnabled}"><span style="color:#6b7280">未开启计费</span></c:when><c:when test="${item.state == 'RETURNED'}"><strong style="color:#b45309">¥<c:out value="${item.estimatedFine}"/></strong><small style="color:#6b7280">（按归还时规则）</small></c:when><c:otherwise><strong style="color:#b45309">¥<c:out value="${item.estimatedFine}"/></strong><small style="color:#6b7280">（估算·逾期 <c:out value="${item.overdueDays}"/> 天）</small></c:otherwise></c:choose></td>
 </tr></c:forEach>
 <c:if test="${empty result.items}"><tr><td class="rb-empty" colspan="7"><div><strong>当前筛选下没有借阅记录</strong><p>可前往图书检索查看上架图书。</p><a class="rb-btn primary" href="${pageContext.request.contextPath}/books">图书检索</a></div></td></tr></c:if>
 </tbody></table></div>

@@ -16,6 +16,8 @@ public class BorrowQuery {
     private boolean overdueOnly = false;
     /** 归档筛选，仅管理员可选 */
     private boolean archived = false;
+    /** 关键字搜索：书名/ISBN/读者姓名模糊 + 借阅编号精确 */
+    private String keyword;
     /** 由Service注入的上海业务日期，不接受请求参数。 */
     private LocalDate today = LocalDate.now(java.time.ZoneId.of("Asia/Shanghai"));
     public PageQuery getPage() { return page; }
@@ -28,6 +30,8 @@ public class BorrowQuery {
     public void setOverdueOnly(boolean overdueOnly) { this.overdueOnly = overdueOnly; }
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
+    public String getKeyword() { return keyword; }
+    public void setKeyword(String keyword) { this.keyword = keyword; }
     public LocalDate getToday() { return today; }
     public void setToday(LocalDate today) { this.today = today; }
 }

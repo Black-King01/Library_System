@@ -48,8 +48,10 @@ public final class BorrowServlet extends HttpServlet {
                     request.getSession().setAttribute("flash","借书办理成功");
                 }
                 case "/admin/return" -> {
-                    FormParameters.allow(request,"borrowId","csrfToken");service.returnBook(actor,FormParameters.id(request,"borrowId"));
-                    request.getSession().setAttribute("flash","归还办理成功");
+                    FormParameters.allow(request,"borrowId","action","csrfToken");
+                    long borrowId=FormParameters.id(request,"borrowId");String action=FormParameters.text(request,"action");
+                    if("reject".equals(action)){service.rejectReturn(actor,borrowId);request.getSession().setAttribute("flash","已拒绝归还申请");}
+                    else {service.confirmReturn(actor,borrowId);request.getSession().setAttribute("flash","归还已确认，图书已入库");}
                 }
                 case "/admin/renew" -> {
                     FormParameters.allow(request,"borrowId","csrfToken");service.renew(actor,FormParameters.id(request,"borrowId"));
@@ -87,12 +89,13 @@ public final class BorrowServlet extends HttpServlet {
             FormParameters.allow(request,"mode");showCreate(request,response,service,actor,Map.of());return;
         }
         if(!"list".equals(mode))throw new BusinessException(400,"借阅页面模式不合法");
-        FormParameters.allow(request,"state","overdueOnly","readerId","archived","page","pageSize","mode");
+        FormParameters.allow(request,"state","overdueOnly","readerId","archived","page","pageSize","mode","keyword");
         BorrowQuery query=new BorrowQuery();query.setPage(page(request));
         String state=FormParameters.text(request,"state");if(!state.isEmpty())try{query.setState(BorrowState.valueOf(state));}catch(IllegalArgumentException ex){throw new BusinessException(400,"借阅状态不合法");}
         if(!FormParameters.text(request,"readerId").isEmpty())query.setReaderId(FormParameters.id(request,"readerId"));
         if(request.getParameter("overdueOnly")!=null)query.setOverdueOnly(FormParameters.bool(request,"overdueOnly"));
         if(request.getParameter("archived")!=null)query.setArchived(FormParameters.bool(request,"archived"));
+        query.setKeyword(FormParameters.text(request,"keyword"));
         request.setAttribute("query",query);request.setAttribute("result",service.search(actor,query));
         request.getRequestDispatcher("/WEB-INF/views/admin/borrows.jsp").forward(request,response);
     }
@@ -127,7 +130,8 @@ public final class BorrowServlet extends HttpServlet {
             FormParameters.csrf(request);
             switch(path) {
                 case "/reader/borrow" -> {FormParameters.allow(request,"bookId","csrfToken");service.borrow(actor,0,FormParameters.id(request,"bookId"));request.getSession().setAttribute("flash","借书办理成功");}
-                case "/reader/return" -> {FormParameters.allow(request,"borrowId","csrfToken");service.returnBook(actor,FormParameters.id(request,"borrowId"));request.getSession().setAttribute("flash","归还办理成功");}
+                case "/reader/return" -> {FormParameters.allow(request,"borrowId","csrfToken");service.applyReturn(actor,FormParameters.id(request,"borrowId"));request.getSession().setAttribute("flash","已提交归还申请，请尽快到馆交还；管理员确认前逾期天数仍会累计。");}
+                case "/reader/return/cancel" -> {FormParameters.allow(request,"borrowId","csrfToken");service.cancelReturn(actor,FormParameters.id(request,"borrowId"));request.getSession().setAttribute("flash","已取消归还申请");}
                 case "/reader/renew" -> {FormParameters.allow(request,"borrowId","csrfToken");service.renew(actor,FormParameters.id(request,"borrowId"));request.getSession().setAttribute("flash","续借办理成功");}
                 default -> {HttpResponses.notImplemented(request,response);return;}
             }
@@ -154,6 +158,7 @@ public final class BorrowServlet extends HttpServlet {
         if(!state.isEmpty())try{query.setState(BorrowState.valueOf(state));}catch(IllegalArgumentException ex){throw new BusinessException(400,"借阅状态不合法");}
         if(request.getParameter("overdueOnly")!=null)query.setOverdueOnly(FormParameters.bool(request,"overdueOnly"));
         request.setAttribute("query",query);request.setAttribute("result",service.search(actor,query));
+        request.setAttribute("overdueSummary",service.overdueSummary(actor));
         request.getRequestDispatcher("/WEB-INF/views/reader/borrows.jsp").forward(request,response);
     }
 }

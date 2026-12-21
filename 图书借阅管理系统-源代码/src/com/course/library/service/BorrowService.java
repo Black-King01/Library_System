@@ -14,11 +14,23 @@ public interface BorrowService {
      */
     long borrow(SessionPrincipal actor, long targetReaderId, long bookId);
     /**
-     * @param actor 已验证的当前操作者，业务实现仍须复核权限
+     * 读者申请归还：仅 BORROWING 可申请，转为 RETURNING，库存与额度不变。
+     * @param actor 已验证的当前操作者（须为读者本人）
      * @param borrowId 目标借阅ID
-     * @throws IllegalArgumentException 参数不满足契约；业务实现还须定义规则冲突处理
      */
-    void returnBook(SessionPrincipal actor, long borrowId);
+    void applyReturn(SessionPrincipal actor, long borrowId);
+    /**
+     * 读者取消归还申请：仅 RETURNING 可取消，回到 BORROWING，库存与额度不变。
+     */
+    void cancelReturn(SessionPrincipal actor, long borrowId);
+    /**
+     * 管理员确认归还：BORROWING/RETURNING → RETURNED，库存 +1，return_time 写确认时刻。
+     */
+    void confirmReturn(SessionPrincipal actor, long borrowId);
+    /**
+     * 管理员拒绝归还申请：仅 RETURNING 可拒绝，回到 BORROWING，库存与额度不变。
+     */
+    void rejectReturn(SessionPrincipal actor, long borrowId);
     /**
      * @param actor 已验证的当前操作者，业务实现仍须复核权限
      * @param borrowId 目标借阅ID
@@ -38,6 +50,9 @@ public interface BorrowService {
      * @throws IllegalArgumentException 参数不满足契约；业务实现还须定义规则冲突处理
      */
     PageResult<BorrowView> search(SessionPrincipal actor, BorrowQuery query);
+
+    /** 读者「我的借阅」顶部逾期/临期汇总。 */
+    OverdueSummary overdueSummary(SessionPrincipal actor);
 
     /** 管理借阅列表的单条详情，管理员可查看归档历史。 */
     BorrowView detail(SessionPrincipal actor, long borrowId);

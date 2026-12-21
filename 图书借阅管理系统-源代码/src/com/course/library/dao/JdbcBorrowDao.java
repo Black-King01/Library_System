@@ -13,6 +13,7 @@ public final class JdbcBorrowDao implements BorrowDao {
     private static final String RECORD_COLUMNS="id,book_id,reader_id,borrow_operator_id,return_operator_id,borrow_time,due_date,return_time,state,renew_count,renew_days_snapshot,renew_limit_snapshot,fine_enabled_snapshot,fine_rate_snapshot,archived";
     private static final String VIEW_COLUMNS="r.id AS borrow_id,r.book_id,r.reader_id,b.title AS book_title,rd.name AS reader_name,"
         +"r.borrow_time,r.due_date,r.return_time,r.state,r.renew_count,r.fine_enabled_snapshot,r.fine_rate_snapshot,r.archived";
+    private final JdbcBorrowRuleDao rules=new JdbcBorrowRuleDao();
 
     @Override public Optional<BorrowRecord> findById(Connection c,long id,boolean forUpdate)throws SQLException {
         try(PreparedStatement s=c.prepareStatement("SELECT "+RECORD_COLUMNS+" FROM borrow_record WHERE id=?"+(forUpdate?" FOR UPDATE":""))) {
@@ -23,8 +24,9 @@ public final class JdbcBorrowDao implements BorrowDao {
         return findById(c,id,false);
     }
     @Override public Optional<BorrowView> findViewById(Connection c,long id,LocalDate today)throws SQLException {
+        BorrowRule currentRule=currentRule(c);
         String sql="SELECT "+VIEW_COLUMNS+" FROM borrow_record r JOIN book b ON b.id=r.book_id JOIN reader rd ON rd.id=r.reader_id WHERE r.id=?";
-        try(PreparedStatement s=c.prepareStatement(sql)) {s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(view(r,today)):Optional.empty();}}
+        try(PreparedStatement s=c.prepareStatement(sql)) {s.setLong(1,id);try(ResultSet r=s.executeQuery()){return r.next()?Optional.of(view(r,today,currentRule)):Optional.empty();}}
     }
     @Override public Optional<Long> findReaderUserId(Connection c,long readerId)throws SQLException {
         try(PreparedStatement s=c.prepareStatement("SELECT user_id FROM reader WHERE id=?")) {
@@ -79,7 +81,7 @@ public final class JdbcBorrowDao implements BorrowDao {
     }
     @Override public List<BorrowRecord> findCurrentByReader(Connection c,long readerId,boolean forUpdate)throws SQLException {
         List<BorrowRecord> rows=new ArrayList<>();
-        try(PreparedStatement s=c.prepareStatement("SELECT "+RECORD_COLUMNS+" FROM borrow_record WHERE reader_id=? AND state='BORROWING' ORDER BY id"+(forUpdate?" FOR UPDATE":""))) {
+        try(PreparedStatement s=c.prepareStatement("SELECT "+RECORD_COLUMNS+" FROM borrow_record WHERE reader_id=? AND state IN ('BORROWING','RETURNING') ORDER BY id"+(forUpdate?" FOR UPDATE":""))) {
             s.setLong(1,readerId);try(ResultSet r=s.executeQuery()){while(r.next())rows.add(record(r));}
         }return rows;
     }
@@ -88,18 +90,30 @@ public final class JdbcBorrowDao implements BorrowDao {
         if(query.getReaderId()!=null){where.append(" AND r.reader_id=?");params.add(query.getReaderId());}
         if(query.getState()!=null){where.append(" AND r.state=?");params.add(query.getState().name());}
         LocalDate today=query.getToday();
-        if(query.isOverdueOnly()){where.append(" AND r.state='BORROWING' AND r.due_date<?");params.add(java.sql.Date.valueOf(today));}
+        if(query.isOverdueOnly()){where.append(" AND r.state IN ('BORROWING','RETURNING') AND r.due_date<?");params.add(java.sql.Date.valueOf(today));}
+        String keyword=query.getKeyword()==null?"":query.getKeyword().trim();
+        if(!keyword.isEmpty()) {
+            String like="%"+keyword+"%";
+            where.append(" AND (b.title LIKE ? OR b.isbn LIKE ? OR rd.name LIKE ?");
+            params.add(like);params.add(like);params.add(like);
+            if(keyword.matches("\\d+")){where.append(" OR r.id=?");params.add(Long.parseLong(keyword));}
+            where.append(")");
+        }
+        String from=" FROM borrow_record r JOIN book b ON b.id=r.book_id JOIN reader rd ON rd.id=r.reader_id";
         long total;
-        try(PreparedStatement s=c.prepareStatement("SELECT COUNT(*) FROM borrow_record r"+where)) {
+        try(PreparedStatement s=c.prepareStatement("SELECT COUNT(*)"+from+where)) {
             bind(s,params);try(ResultSet r=s.executeQuery()){r.next();total=r.getLong(1);}
         }
         List<BorrowView> items=new ArrayList<>();
+        BorrowRule currentRule=currentRule(c);
         if(query.getPage().getOffset()<total) {
-            String sql="SELECT "+VIEW_COLUMNS+" FROM borrow_record r JOIN book b ON b.id=r.book_id JOIN reader rd ON rd.id=r.reader_id"
-                +where+" ORDER BY r.borrow_time DESC,r.id DESC LIMIT ? OFFSET ?";
+            String sql="SELECT "+VIEW_COLUMNS+from+where+" ORDER BY CASE WHEN r.state IN ('BORROWING','RETURNING') AND r.due_date<? THEN 0 ELSE 1 END, r.due_date ASC, r.borrow_time DESC, r.id DESC LIMIT ? OFFSET ?";
             try(PreparedStatement s=c.prepareStatement(sql)) {
-                bind(s,params);s.setInt(params.size()+1,query.getPage().getPageSize());s.setLong(params.size()+2,query.getPage().getOffset());
-                try(ResultSet r=s.executeQuery()){while(r.next())items.add(view(r,today));}
+                bind(s,params);
+                int idx=params.size()+1;
+                s.setDate(idx,java.sql.Date.valueOf(today));
+                s.setInt(idx+1,query.getPage().getPageSize());s.setLong(idx+2,query.getPage().getOffset());
+                try(ResultSet r=s.executeQuery()){while(r.next())items.add(view(r,today,currentRule));}
             }
         }
         return new PageResult<>(query.getPage(),total,items);
@@ -126,12 +140,54 @@ public final class JdbcBorrowDao implements BorrowDao {
         b.setState(BorrowState.valueOf(r.getString("state")));b.setRenewCount(r.getInt("renew_count"));b.setRenewDaysSnapshot(r.getInt("renew_days_snapshot"));
         b.setRenewLimitSnapshot(r.getInt("renew_limit_snapshot"));b.setFineEnabledSnapshot(r.getBoolean("fine_enabled_snapshot"));b.setFineRateSnapshot(r.getBigDecimal("fine_rate_snapshot"));b.setArchived(r.getBoolean("archived"));return b;
     }
-    private BorrowView view(ResultSet r,LocalDate today)throws SQLException {
+    private BorrowView view(ResultSet r,LocalDate today,BorrowRule currentRule)throws SQLException {
         BorrowView v=new BorrowView();v.setBorrowId(r.getLong("borrow_id"));v.setBookId(r.getLong("book_id"));v.setReaderId(r.getLong("reader_id"));v.setBookTitle(r.getString("book_title"));v.setReaderName(r.getString("reader_name"));
         v.setBorrowTime(r.getTimestamp("borrow_time").toLocalDateTime());v.setDueDate(r.getDate("due_date").toLocalDate());Timestamp returned=r.getTimestamp("return_time");
         if(returned!=null)v.setReturnTime(returned.toLocalDateTime());v.setState(BorrowState.valueOf(r.getString("state")));v.setRenewCount(r.getInt("renew_count"));v.setArchived(r.getBoolean("archived"));
         LocalDate end=v.getReturnTime()==null?today:v.getReturnTime().toLocalDate();long overdue=BorrowPolicy.overdueDays(v.getDueDate(),end);v.setOverdueDays(overdue);
-        BigDecimal rate=r.getBigDecimal("fine_rate_snapshot");v.setEstimatedFine(BorrowPolicy.estimatedFine(r.getBoolean("fine_enabled_snapshot"),rate,overdue));return v;
+        if(v.getState()==BorrowState.RETURNED) {
+            boolean enabled=r.getBoolean("fine_enabled_snapshot");v.setFineEnabled(enabled);v.setFineSource("SNAPSHOT");
+            v.setEstimatedFine(BorrowPolicy.estimatedFine(enabled,r.getBigDecimal("fine_rate_snapshot"),overdue));
+        } else {
+            boolean enabled=currentRule.isFineEnabled();v.setFineEnabled(enabled);v.setFineSource("CURRENT");
+            v.setEstimatedFine(BorrowPolicy.estimatedFine(enabled,currentRule.getDailyFine(),overdue));
+        }
+        return v;
+    }
+    private BorrowRule currentRule(Connection c)throws SQLException {
+        return rules.findCurrent(c,false).orElseGet(BorrowRule::new);
+    }
+    /** 读者逾期/临期只读汇总：逾期本数、最长天数、估算罚金合计、临期记录。 */
+    public OverdueSummary overdueSummary(Connection c,long readerId,LocalDate today,BorrowRule currentRule)throws SQLException {
+        OverdueSummary summary=new OverdueSummary();
+        String countSql="SELECT COUNT(*), COALESCE(MAX(DATEDIFF(?,due_date)),0) FROM borrow_record WHERE reader_id=? AND state IN ('BORROWING','RETURNING') AND due_date<?";
+        try(PreparedStatement s=c.prepareStatement(countSql)) {
+            s.setDate(1,java.sql.Date.valueOf(today));s.setLong(2,readerId);s.setDate(3,java.sql.Date.valueOf(today));
+            try(ResultSet r=s.executeQuery()){r.next();summary.setOverdueCount(r.getInt(1));summary.setMaxOverdueDays(r.getLong(2));}
+        }
+        if(currentRule.isFineEnabled()&&summary.getOverdueCount()>0) {
+            String fineSql="SELECT COALESCE(SUM(LEAST(?,DATEDIFF(?,due_date)*?)),0.00) FROM borrow_record WHERE reader_id=? AND state IN ('BORROWING','RETURNING') AND due_date<?";
+            try(PreparedStatement s=c.prepareStatement(fineSql)) {
+                s.setBigDecimal(1,BorrowPolicy.FINE_CAP);s.setDate(2,java.sql.Date.valueOf(today));s.setBigDecimal(3,currentRule.getDailyFine());
+                s.setLong(4,readerId);s.setDate(5,java.sql.Date.valueOf(today));
+                try(ResultSet r=s.executeQuery()){r.next();summary.setFineTotal(r.getBigDecimal(1));}
+            }
+        }
+        String dueSoonSql="SELECT b.title,r.due_date,(r.renew_count<r.renew_limit_snapshot AND r.state='BORROWING') AS renewable FROM borrow_record r JOIN book b ON b.id=r.book_id "
+            +"WHERE r.reader_id=? AND r.state IN ('BORROWING','RETURNING') AND r.due_date>=? AND r.due_date<=? ORDER BY r.due_date ASC";
+        List<OverdueSummary.DueSoon> dueSoon=new ArrayList<>();
+        try(PreparedStatement s=c.prepareStatement(dueSoonSql)) {
+            s.setLong(1,readerId);s.setDate(2,java.sql.Date.valueOf(today));s.setDate(3,java.sql.Date.valueOf(today.plusDays(3)));
+            try(ResultSet r=s.executeQuery()) {
+                while(r.next()) {
+                    OverdueSummary.DueSoon d=new OverdueSummary.DueSoon();
+                    d.setBookTitle(r.getString("title"));d.setDueDate(r.getDate("due_date").toLocalDate());d.setRenewable(r.getBoolean("renewable"));
+                    dueSoon.add(d);
+                }
+            }
+        }
+        summary.setDueSoon(dueSoon);
+        return summary;
     }
     public record ReaderState(long userId,boolean enabled,boolean deleted,String approvalStatus,Integer maxBorrowOverride) { }
 }

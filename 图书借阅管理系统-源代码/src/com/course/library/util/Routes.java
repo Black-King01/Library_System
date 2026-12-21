@@ -23,7 +23,7 @@ public final class Routes {
         Map.entry("/admin/rules/save", Set.of("POST")), Map.entry("/admin/rules/reset", Set.of("POST")),
         Map.entry("/reader/borrows", Set.of("GET")), Map.entry("/admin/borrows", Set.of("GET")),
         Map.entry("/reader/borrow", Set.of("POST")), Map.entry("/admin/borrow", Set.of("POST")),
-        Map.entry("/reader/return", Set.of("POST")), Map.entry("/admin/return", Set.of("POST")),
+        Map.entry("/reader/return", Set.of("POST")), Map.entry("/reader/return/cancel", Set.of("POST")), Map.entry("/admin/return", Set.of("POST")),
         Map.entry("/reader/renew", Set.of("POST")), Map.entry("/admin/renew", Set.of("POST")),
         Map.entry("/admin/borrow/archive", Set.of("POST")), Map.entry("/admin/stats", Set.of("GET")),
         Map.entry("/api/books", Set.of("GET")), Map.entry("/api/admin/stats", Set.of("GET"))

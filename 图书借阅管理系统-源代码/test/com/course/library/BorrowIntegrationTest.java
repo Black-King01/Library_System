@@ -74,10 +74,10 @@ public final class BorrowIntegrationTest {
 
         execute(jdbc,"UPDATE reader SET enabled=0 WHERE id="+readerOne);
         books.changeStatus(admin,firstBook,BookStatus.OFF_SHELF);
-        service.returnBook(admin,firstLoan);
+        service.confirmReturn(admin,firstLoan);
         check(scalar(jdbc,"SELECT available_stock FROM book WHERE id="+firstBook)==5,"Admin can return for disabled reader and off-shelf book");
         check(service.detail(admin,firstLoan).getReturnTimeText().equals("2026-12-04 00:30:00"),"Return timestamp uses the interface's fixed display format");
-        expect(409,()->service.returnBook(admin,firstLoan));
+        expect(409,()->service.confirmReturn(admin,firstLoan));
         check(scalar(jdbc,"SELECT available_stock FROM book WHERE id="+firstBook)==5,"Repeated return does not increase stock twice");
         expect(404,()->service.archive(admin,firstLoan+999999));
         service.archive(admin,firstLoan);service.archive(admin,firstLoan);
@@ -93,7 +93,7 @@ public final class BorrowIntegrationTest {
         long quotaLoan=service.borrow(admin,readerTwo,secondBook);long limitedStock=scalar(jdbc,"SELECT available_stock FROM book WHERE id="+limitedBook);
         expect(409,()->service.borrow(admin,readerTwo,limitedBook));
         check(scalar(jdbc,"SELECT available_stock FROM book WHERE id="+limitedBook)==limitedStock,"Quota rejection leaves stock unchanged");
-        service.returnBook(admin,quotaLoan);service.archive(admin,quotaLoan);execute(jdbc,"UPDATE reader SET max_borrow_override=NULL WHERE id="+readerTwo);
+        service.confirmReturn(admin,quotaLoan);service.archive(admin,quotaLoan);execute(jdbc,"UPDATE reader SET max_borrow_override=NULL WHERE id="+readerTwo);
 
         long renewLoan=service.borrow(admin,readerTwo,secondBook);
         LocalDate initialDue=LocalDate.of(2027,1,3);
@@ -125,7 +125,7 @@ public final class BorrowIntegrationTest {
                 &&scalar(jdbc,"SELECT COUNT(*) FROM borrow_record WHERE book_id="+limitedBook+" AND state='BORROWING'")==1,
             "Concurrent stock invariant matches persisted borrow rows");
         long pagingBook=books.save(admin,book(4,10));
-        for(int i=0;i<6;i++){long id=service.borrow(admin,readerTwo,pagingBook);service.returnBook(admin,id);}
+        for(int i=0;i<6;i++){long id=service.borrow(admin,readerTwo,pagingBook);service.confirmReturn(admin,id);}
         BorrowQuery paging=new BorrowQuery();paging.setPage(new PageQuery(1,5));
         PageResult<BorrowView> firstPage=service.search(admin,paging);paging.setPage(new PageQuery(2,5));PageResult<BorrowView> secondPage=service.search(admin,paging);
         check(firstPage.getTotal()==8&&firstPage.getTotalPages()==2&&firstPage.getItems().size()==5
@@ -142,12 +142,19 @@ public final class BorrowIntegrationTest {
             "Reader search enforces own scope and unarchived visibility regardless of supplied filters");
         check(service.detail(readerOnePrincipal,selfLoan).getReaderId()==readerOne,"Reader can view own loan detail");
         expect(403,()->service.detail(readerTwoPrincipal,selfLoan));
-        expect(403,()->service.returnBook(readerTwoPrincipal,selfLoan));
-        service.returnBook(readerOnePrincipal,selfLoan);expect(409,()->service.returnBook(readerOnePrincipal,selfLoan));
+        expect(403,()->service.applyReturn(readerTwoPrincipal,selfLoan));
+        service.applyReturn(readerOnePrincipal,selfLoan);expect(409,()->service.applyReturn(readerOnePrincipal,selfLoan));
         long selfRenewal=service.borrow(readerOnePrincipal,readerTwo,selfBook);service.renew(readerOnePrincipal,selfRenewal);
         check(scalar(jdbc,"SELECT reader_id="+readerOne+" AND renew_count=1 AND due_date='2027-01-18' FROM borrow_record WHERE id="+selfRenewal)==1,
             "Reader can renew own loan while server retains ownership and rule snapshot");
-        service.returnBook(readerOnePrincipal,selfRenewal);service.archive(admin,selfRenewal);
+        service.applyReturn(readerOnePrincipal,selfRenewal);
+        check(scalar(jdbc,"SELECT state='RETURNING' FROM borrow_record WHERE id="+selfRenewal)==1,"Reader applying for return leaves record awaiting confirmation");
+        expect(409,()->service.renew(readerOnePrincipal,selfRenewal));
+        service.rejectReturn(admin,selfRenewal);
+        check(scalar(jdbc,"SELECT state='BORROWING' FROM borrow_record WHERE id="+selfRenewal)==1,"Admin rejecting a return application restores borrowing");
+        service.applyReturn(readerOnePrincipal,selfRenewal);service.cancelReturn(readerOnePrincipal,selfRenewal);
+        check(scalar(jdbc,"SELECT state='BORROWING' FROM borrow_record WHERE id="+selfRenewal)==1,"Reader cancelling a return application restores borrowing");
+        service.applyReturn(readerOnePrincipal,selfRenewal);service.confirmReturn(admin,selfRenewal);service.archive(admin,selfRenewal);
         expect(404,()->service.detail(readerOnePrincipal,selfRenewal));
         SessionPrincipal pendingPrincipal=readerPrincipal(jdbc,pendingReader,"reader_pending");
         expect(409,()->service.borrow(pendingPrincipal,readerOne,selfBook));

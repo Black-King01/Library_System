@@ -58,25 +58,65 @@ public final class JdbcBorrowService implements BorrowService {
         },"borrow");
     }
 
-    @Override public void returnBook(SessionPrincipal actor,long borrowId) {
-        requirePositiveId(borrowId,"借阅");transaction(c->{
-            requireBorrowActor(actor);BorrowRecord target=borrows.findLockTargets(c,borrowId).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));
-            long targetUserId=borrows.findReaderUserId(c,target.getReaderId()).orElseThrow(()->new BusinessException(404,"读者不存在"));
-            boolean admin=actor.getRole()==Role.ADMIN;
-            if(!admin&&targetUserId!=actor.getUserId())throw new BusinessException(403,"不能归还他人的借阅记录");
-            Map<Long,ReaderAccountDao.UserState> lockedUsers=readers.lockUsers(c,actor.getUserId(),targetUserId);
-            if(admin)requireActiveAdmin(lockedUsers,actor.getUserId());else requireActiveReaderUser(lockedUsers,actor.getUserId());
-            rules.findCurrent(c,false).orElseThrow(()->new BusinessException(500,"借阅规则未初始化"));
-            JdbcBorrowDao.ReaderState reader=borrows.findReaderState(c,target.getReaderId(),true).orElseThrow(()->new BusinessException(404,"读者不存在"));
-            if(reader.userId()!=targetUserId)throw new BusinessException(409,"读者档案已变化，请刷新后重试");
-            Book book=books.findById(c,target.getBookId(),true).orElseThrow(()->new BusinessException(404,"图书不存在"));
-            BorrowRecord record=borrows.findById(c,borrowId,true).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));
-            if(record.getState()!=BorrowState.BORROWING)throw new BusinessException(409,"该借阅记录已归还");
+    @Override public void applyReturn(SessionPrincipal actor,long borrowId) {
+        requirePositiveId(borrowId,"借阅");if(actor==null||actor.getRole()!=Role.READER)throw new BusinessException(403,"仅读者可申请归还");
+        transaction(c->{
+            BorrowRecord record=lockForReturn(c,actor,borrowId);
+            if(record.getState()!=BorrowState.BORROWING)throw new BusinessException(409,"当前状态不能申请归还，可能已提交归还申请");
+            record.setState(BorrowState.RETURNING);
+            if(borrows.update(c,record)!=1)throw new BusinessException(409,"借阅记录已变化，请刷新后重试");
+            return borrowId;
+        },"applyReturn");
+    }
+
+    @Override public void cancelReturn(SessionPrincipal actor,long borrowId) {
+        requirePositiveId(borrowId,"借阅");if(actor==null||actor.getRole()!=Role.READER)throw new BusinessException(403,"仅读者可取消申请");
+        transaction(c->{
+            BorrowRecord record=lockForReturn(c,actor,borrowId);
+            if(record.getState()!=BorrowState.RETURNING)throw new BusinessException(409,"当前状态不能取消申请");
+            record.setState(BorrowState.BORROWING);
+            if(borrows.update(c,record)!=1)throw new BusinessException(409,"借阅记录已变化，请刷新后重试");
+            return borrowId;
+        },"cancelReturn");
+    }
+
+    @Override public void confirmReturn(SessionPrincipal actor,long borrowId) {
+        requirePositiveId(borrowId,"借阅");if(actor==null||actor.getRole()!=Role.ADMIN)throw new BusinessException(403,"仅管理员可确认归还");
+        transaction(c->{
+            BorrowRecord record=lockForReturn(c,actor,borrowId);
+            if(record.getState()!=BorrowState.BORROWING&&record.getState()!=BorrowState.RETURNING)throw new BusinessException(409,"该借阅记录已归还");
+            Book book=books.findById(c,record.getBookId(),true).orElseThrow(()->new BusinessException(404,"图书不存在"));
             if(book.getAvailableStock()<0||book.getAvailableStock()>=book.getTotalStock())throw new BusinessException(409,"图书库存数据异常，无法归还入库");
             record.setState(BorrowState.RETURNED);record.setReturnTime(LocalDateTime.now(clock.withZone(BUSINESS_ZONE)));record.setReturnOperatorId(actor.getUserId());
             if(borrows.update(c,record)!=1||borrows.returnOne(c,book.getId())!=1)throw new BusinessException(409,"归还状态或库存已变化，请刷新后重试");
             return borrowId;
-        },"return");
+        },"confirmReturn");
+    }
+
+    @Override public void rejectReturn(SessionPrincipal actor,long borrowId) {
+        requirePositiveId(borrowId,"借阅");if(actor==null||actor.getRole()!=Role.ADMIN)throw new BusinessException(403,"仅管理员可拒绝归还申请");
+        transaction(c->{
+            BorrowRecord record=lockForReturn(c,actor,borrowId);
+            if(record.getState()!=BorrowState.RETURNING)throw new BusinessException(409,"当前状态不能拒绝申请");
+            record.setState(BorrowState.BORROWING);
+            if(borrows.update(c,record)!=1)throw new BusinessException(409,"借阅记录已变化，请刷新后重试");
+            return borrowId;
+        },"rejectReturn");
+    }
+
+    /** 归还类操作的统一加锁与鉴权：按 sys_user→reader→book→borrow_record 固定顺序加锁，返回已锁定记录。 */
+    private BorrowRecord lockForReturn(Connection c,SessionPrincipal actor,long borrowId)throws SQLException {
+        requireBorrowActor(actor);BorrowRecord target=borrows.findLockTargets(c,borrowId).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));
+        long targetUserId=borrows.findReaderUserId(c,target.getReaderId()).orElseThrow(()->new BusinessException(404,"读者不存在"));
+        boolean admin=actor.getRole()==Role.ADMIN;
+        if(!admin&&targetUserId!=actor.getUserId())throw new BusinessException(403,"不能操作他人的借阅记录");
+        Map<Long,ReaderAccountDao.UserState> lockedUsers=readers.lockUsers(c,actor.getUserId(),targetUserId);
+        if(admin)requireActiveAdmin(lockedUsers,actor.getUserId());else requireActiveReaderUser(lockedUsers,actor.getUserId());
+        rules.findCurrent(c,false).orElseThrow(()->new BusinessException(500,"借阅规则未初始化"));
+        JdbcBorrowDao.ReaderState reader=borrows.findReaderState(c,target.getReaderId(),true).orElseThrow(()->new BusinessException(404,"读者不存在"));
+        if(reader.userId()!=targetUserId)throw new BusinessException(409,"读者档案已变化，请刷新后重试");
+        books.findById(c,target.getBookId(),true).orElseThrow(()->new BusinessException(404,"图书不存在"));
+        return borrows.findById(c,borrowId,true).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));
     }
 
     @Override public void renew(SessionPrincipal actor,long borrowId) {
@@ -94,6 +134,7 @@ public final class JdbcBorrowService implements BorrowService {
             Book book=books.findById(c,target.getBookId(),true).filter(b->!b.isDeleted()).orElseThrow(()->new BusinessException(404,"图书不存在"));
             if(book.getStatus()!=BookStatus.ON_SHELF)throw new BusinessException(409,"图书已下架，不能续借");
             BorrowRecord record=borrows.findById(c,borrowId,true).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));
+            if(record.getState()==BorrowState.RETURNING)throw new BusinessException(409,"待确认归还记录不能续借");
             if(record.getState()!=BorrowState.BORROWING)throw new BusinessException(409,"已归还记录不能续借");
             if(record.getRenewCount()>=record.getRenewLimitSnapshot())throw new BusinessException(409,"该借阅记录已达到续借次数上限");
             if(record.getDueDate().isBefore(today())&&!rule.isAllowRenewWhenOverdue())throw new BusinessException(409,"当前规则不允许逾期续借");
@@ -120,7 +161,7 @@ public final class JdbcBorrowService implements BorrowService {
     @Override public PageResult<BorrowView> search(SessionPrincipal actor,BorrowQuery input) {
         return read(c->{if(input==null||input.getPage()==null)throw new BusinessException(400,"分页参数不合法");
             BorrowQuery query=new BorrowQuery();query.setPage(input.getPage());query.setState(input.getState());query.setOverdueOnly(input.isOverdueOnly());query.setToday(today());
-            if(actor!=null&&actor.getRole()==Role.ADMIN){requireAdmin(c,actor);if(input.getReaderId()!=null&&input.getReaderId()<1)throw new BusinessException(400,"读者编号不合法");query.setReaderId(input.getReaderId());query.setArchived(input.isArchived());}
+            if(actor!=null&&actor.getRole()==Role.ADMIN){requireAdmin(c,actor);if(input.getReaderId()!=null&&input.getReaderId()<1)throw new BusinessException(400,"读者编号不合法");query.setReaderId(input.getReaderId());query.setArchived(input.isArchived());query.setKeyword(input.getKeyword());}
             else if(actor!=null&&actor.getRole()==Role.READER){requireReader(c,actor);query.setReaderId(borrows.findReaderIdByUserId(c,actor.getUserId()).orElseThrow(()->new BusinessException(404,"读者档案不存在")));query.setArchived(false);}
             else throw new BusinessException(403,"无权查询借阅记录");
             return borrows.search(c,query);});
@@ -134,6 +175,15 @@ public final class JdbcBorrowService implements BorrowService {
                 if(record.isArchived())throw new BusinessException(404,"借阅记录不存在");
             } else throw new BusinessException(403,"无权查看借阅记录");
             return borrows.findViewById(c,borrowId,today()).orElseThrow(()->new BusinessException(404,"借阅记录不存在"));});
+    }
+    @Override public OverdueSummary overdueSummary(SessionPrincipal actor) {
+        return read(c->{
+            if(actor==null||actor.getRole()!=Role.READER)throw new BusinessException(403,"无权查看借阅汇总");
+            requireReader(c,actor);
+            long readerId=borrows.findReaderIdByUserId(c,actor.getUserId()).orElseThrow(()->new BusinessException(404,"读者档案不存在"));
+            BorrowRule rule=rules.findCurrent(c,false).orElseGet(BorrowRule::new);
+            return borrows.overdueSummary(c,readerId,today(),rule);
+        });
     }
     @Override public List<ReaderAccountView> eligibleReaders(SessionPrincipal actor) {return read(c->{requireAdmin(c,actor);return borrows.eligibleReaders(c);});}
     @Override public List<BookView> borrowableBooks(SessionPrincipal actor) {return read(c->{requireAdmin(c,actor);return borrows.borrowableBooks(c);});}

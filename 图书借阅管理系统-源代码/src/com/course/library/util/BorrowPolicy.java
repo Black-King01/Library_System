@@ -12,11 +12,17 @@ public final class BorrowPolicy {
     public static long overdueDays(LocalDate dueDate, LocalDate endDate) {
         return Math.max(0, ChronoUnit.DAYS.between(Objects.requireNonNull(dueDate), Objects.requireNonNull(endDate)));
     }
+    /** 单笔罚金估算封顶，避免历史误填日费率导致的夸张金额。 */
+    public static final BigDecimal FINE_CAP = new BigDecimal("20.00");
+    /** 日罚金费率上限（元/天），前后端同步收紧。 */
+    public static final BigDecimal FINE_RATE_MAX = new BigDecimal("5.00");
     public static BigDecimal estimatedFine(boolean enabled, BigDecimal dailyRate, long days) {
-        if (dailyRate == null || dailyRate.signum() < 0 || dailyRate.compareTo(new BigDecimal("100.00")) > 0
+        if (dailyRate == null || dailyRate.signum() < 0 || dailyRate.compareTo(FINE_RATE_MAX) > 0
                 || days < 0) throw new IllegalArgumentException("Invalid fine parameters");
-        return enabled ? dailyRate.multiply(BigDecimal.valueOf(days)).setScale(2, RoundingMode.UNNECESSARY)
-                : new BigDecimal("0.00");
+        if (!enabled) return new BigDecimal("0.00");
+        BigDecimal fine = dailyRate.multiply(BigDecimal.valueOf(days));
+        if (fine.compareTo(FINE_CAP) > 0) fine = FINE_CAP;
+        return fine.setScale(2, RoundingMode.UNNECESSARY);
     }
     public static int effectiveQuota(Integer override, int global) {
         if (global < 1 || global > 50 || (override != null && (override < 1 || override > 50)))

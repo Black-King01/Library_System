@@ -47,9 +47,9 @@ public final class RuleValidation {
         String value=clean(form.get(name));
         try {
             if(!value.matches("[0-9]{1,3}(?:\\.[0-9]{1,2})?"))throw new NumberFormatException();
-            BigDecimal parsed=new BigDecimal(value);if(parsed.compareTo(BigDecimal.ZERO)<0||parsed.compareTo(new BigDecimal("100.00"))>0)throw new NumberFormatException();
+            BigDecimal parsed=new BigDecimal(value);if(parsed.compareTo(BigDecimal.ZERO)<0||parsed.compareTo(new BigDecimal("5.00"))>0)throw new NumberFormatException();
             return parsed.setScale(2);
-        } catch(NumberFormatException ex){errors.put(name,"金额范围为0.00—100.00，最多两位小数");return new BigDecimal("0.00");}
+        } catch(NumberFormatException ex){errors.put(name,"金额范围为0.00—5.00，最多两位小数");return new BigDecimal("0.00");}
     }
     private static int version(String value,Map<String,String> errors) {
         String text=clean(value);

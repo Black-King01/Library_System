@@ -32,6 +32,10 @@ public class BorrowView {
     private long overdueDays;
     /** 借阅展示字段 */
     private BigDecimal estimatedFine;
+    /** 罚金估算是否启用（用于三态展示） */
+    private boolean fineEnabled;
+    /** 罚金来源：CURRENT 当前规则 / SNAPSHOT 借出快照 */
+    private String fineSource;
     /** 管理员列表可查看历史归档标记 */
     private boolean archived;
     public long getBorrowId() { return borrowId; }
@@ -60,6 +64,10 @@ public class BorrowView {
     public void setOverdueDays(long overdueDays) { this.overdueDays = overdueDays; }
     public BigDecimal getEstimatedFine() { return estimatedFine; }
     public void setEstimatedFine(BigDecimal estimatedFine) { this.estimatedFine = estimatedFine; }
+    public boolean isFineEnabled() { return fineEnabled; }
+    public void setFineEnabled(boolean fineEnabled) { this.fineEnabled = fineEnabled; }
+    public String getFineSource() { return fineSource; }
+    public void setFineSource(String fineSource) { this.fineSource = fineSource; }
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
 }

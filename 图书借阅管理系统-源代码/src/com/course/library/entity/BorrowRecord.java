@@ -22,7 +22,7 @@ public class BorrowRecord {
     private LocalDate dueDate;
     /** 首次归还写入 */
     private LocalDateTime returnTime;
-    /** BORROWING/RETURNED，无OVERDUE存储态 */
+    /** BORROWING/RETURNING/RETURNED，无OVERDUE存储态 */
     private BorrowState state = BorrowState.BORROWING;
     /** 已续借次数 */
     private int renewCount = 0;

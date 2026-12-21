@@ -22,7 +22,7 @@ public class BorrowRule {
     private boolean allowRenewWhenOverdue = false;
     /** 对新借阅启用估算 */
     private boolean fineEnabled = false;
-    /** 0.00—100.00 */
+    /** 0.00—5.00 */
     private BigDecimal dailyFine = new BigDecimal("0.20");
     /** 每次成功修改加1 */
     private int version = 0;

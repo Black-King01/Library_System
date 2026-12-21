@@ -83,7 +83,7 @@ public final class JdbcBookDao implements BookDao {
     public int references(Connection c,long id)throws SQLException {
         int count=0;
         try(PreparedStatement s=c.prepareStatement("SELECT id,state FROM borrow_record WHERE book_id=? ORDER BY id FOR UPDATE")) {
-            s.setLong(1,id);try(ResultSet r=s.executeQuery()){while(r.next()){if("BORROWING".equals(r.getString("state")))return -1;count++;}}
+            s.setLong(1,id);try(ResultSet r=s.executeQuery()){while(r.next()){String st=r.getString("state");if("BORROWING".equals(st)||"RETURNING".equals(st))return -1;count++;}}
         }return count;
     }
     public void delete(Connection c,long id)throws SQLException {
@@ -92,8 +92,8 @@ public final class JdbcBookDao implements BookDao {
     public record BorrowCounts(long currentBorrowed,long overdueCount,long totalBorrowCount) { }
     /** 全量借阅计数；today由Service按上海时区捕获，不能依赖数据库服务器默认时区。 */
     public BorrowCounts borrowCounts(Connection c,LocalDate today)throws SQLException {
-        String sql="SELECT COALESCE(SUM(CASE WHEN state='BORROWING' THEN 1 ELSE 0 END),0) AS current_borrowed,"
-            +"COALESCE(SUM(CASE WHEN state='BORROWING' AND due_date<? THEN 1 ELSE 0 END),0) AS overdue_count,COUNT(*) AS total_borrow_count FROM borrow_record";
+        String sql="SELECT COALESCE(SUM(CASE WHEN state IN ('BORROWING','RETURNING') THEN 1 ELSE 0 END),0) AS current_borrowed,"
+            +"COALESCE(SUM(CASE WHEN state IN ('BORROWING','RETURNING') AND due_date<? THEN 1 ELSE 0 END),0) AS overdue_count,COUNT(*) AS total_borrow_count FROM borrow_record";
         try(PreparedStatement s=c.prepareStatement(sql)) {
             s.setDate(1,java.sql.Date.valueOf(today));try(ResultSet r=s.executeQuery()) {
                 if(!r.next())throw new SQLException("Missing aggregate row");return new BorrowCounts(r.getLong("current_borrowed"),r.getLong("overdue_count"),r.getLong("total_borrow_count"));
